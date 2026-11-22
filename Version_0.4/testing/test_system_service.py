@@ -55,6 +55,17 @@ class SystemHttpTests(unittest.TestCase):
         return self.request("POST", path, iter([body[:100], body[100:]]) if chunked else body,
                             headers, chunked=chunked)
 
+    def completed_job(self, path, headers=None):
+        deadline = monotonic() + 10
+        while True:
+            status, _, job = self.request("GET", path, headers=headers)
+            self.assertEqual(status, 200)
+            if job["status"] == "completed":
+                return job
+            self.assertIn(job["status"], ("queued", "processing"), job)
+            self.assertLess(monotonic(), deadline)
+            sleep(0.03)
+
     def test_upload_limit_checks_actual_bytes_on_both_routes(self):
         for path in ("/watermark-jobs", "/detect"):
             for chunked in (True, False):
@@ -82,6 +93,19 @@ class SystemHttpTests(unittest.TestCase):
                 for operation in methods.values():
                     self.assertIn(session_ref, operation["parameters"])
 
+        def check_type_arrays(value, path=""):
+            if isinstance(value, dict):
+                if isinstance(value.get("type"), list):
+                    self.assertTrue(all(isinstance(item, str) for item in value["type"]),
+                                    f"Non-string JSON Schema type at {path}/type")
+                for key, item in value.items():
+                    check_type_arrays(item, path + "/" + str(key))
+            elif isinstance(value, list):
+                for index, item in enumerate(value):
+                    check_type_arrays(item, path + "/" + str(index))
+
+        check_type_arrays(schema)
+
     def test_invalid_media_and_payload(self):
         for path in ("/watermark-jobs", "/detect"):
             status, _, body = self.upload(path, b"unrecognized", "test.gif")
@@ -106,15 +130,7 @@ class SystemHttpTests(unittest.TestCase):
             self.assertEqual(headers["location"], "/pod/system" + location)
             self.assertEqual(self.request("GET", location + "/result", headers=session)[0], 409)
             self.assertEqual(self.request("GET", location)[0], 404)
-        deadline = monotonic() + 10
-        while True:
-            status, _, job = self.request("GET", location, headers=session)
-            self.assertEqual(status, 200)
-            if job["status"] == "completed":
-                break
-            self.assertIn(job["status"], ("queued", "processing"))
-            self.assertLess(monotonic(), deadline)
-            sleep(0.03)
+        job = self.completed_job(location, headers=session)
         self.assertEqual(job["resultUrl"], "/pod/system" + location + "/result")
         status, headers, marked = self.request("GET", location + "/result", headers=session)
         self.assertEqual((status, headers["content-type"]), (200, "image/png"))
@@ -123,3 +139,63 @@ class SystemHttpTests(unittest.TestCase):
         status, _, report = self.request("GET", "/test/report?session_id=http-system-test")
         self.assertEqual(status, 200)
         self.assertIsNone(report["coverage"]["code"]["covered"])
+
+    def test_external_sessions_and_anonymous_jobs_keep_separate_results(self):
+        callers = []
+        for identifier, payload in (("external-alpha", "caller alpha"),
+                                    ("external-beta", "caller beta: \u03bc")):
+            status, _, setup = self.request(
+                "POST", "/test/setup", json.dumps({"session_id": identifier, "setup": {}}),
+                {"Content-Type": "application/json"},
+            )
+            self.assertEqual(status, 201)
+            self.assertEqual(setup, {"session_id": identifier})
+            callers.append(({"X-Test-Session-Id": identifier}, payload))
+        # Preparing external sessions must not attach an unrelated, header-free
+        # client to the most recently prepared session.
+        callers.append((None, "anonymous caller"))
+        submitted = []
+        for headers, payload in callers:
+            status, response_headers, job = self.upload(
+                "/watermark-jobs", self.image, fields=[("payload", payload)], headers=headers,
+            )
+            self.assertEqual(status, 202)
+            location = "/watermark-jobs/" + job["id"]
+            self.assertEqual(response_headers["location"], "/pod/system" + location)
+            submitted.append((headers, payload, location, job["id"]))
+        self.assertEqual(len({job_id for _, _, _, job_id in submitted}), len(callers))
+
+        # Submit every job before downloading any. Fetch in reverse order so a
+        # shared "last result" implementation cannot satisfy the round trips.
+        for headers, payload, location, job_id in reversed(submitted):
+            with self.subTest(payload=payload):
+                job = self.completed_job(location, headers=headers)
+                self.assertEqual(job["id"], job_id)
+                self.assertEqual(job["resultUrl"], "/pod/system" + location + "/result")
+                status, response_headers, marked = self.request("GET", location + "/result", headers=headers)
+                self.assertEqual((status, response_headers["content-type"]), (200, "image/png"))
+                status, _, detected = self.upload("/detect", marked, headers=headers)
+                self.assertEqual((status, detected["detected"], detected["payload"]), (200, True, payload))
+                for other_headers, _other_payload in callers:
+                    if other_headers == headers:
+                        continue
+                    for path in (location, location + "/result"):
+                        status, _, error = self.request("GET", path, headers=other_headers)
+                        self.assertEqual((status, error["code"]), (404, "job_not_found"))
+
+        for headers, _payload in callers[:2]:
+            identifier = headers["X-Test-Session-Id"]
+            status, _, report = self.request("GET", "/test/report?session_id=" + identifier)
+            self.assertEqual(status, 200)
+            self.assertEqual(report["session_id"], identifier)
+            self.assertIsNone(report["coverage"]["code"]["covered"])
+            self.assertIsNone(report["coverage"]["code"]["total"])
+            self.assertTrue(report["coverage"]["code"]["basis"])
+
+    def test_unknown_external_session_header_is_not_registered_implicitly(self):
+        headers = {"X-Test-Session-Id": "external-not-prepared"}
+        status, _, error = self.request("GET", "/health", headers=headers)
+        self.assertEqual((status, error["code"]), (404, "unknown_session"))
+        status, _, error = self.upload("/watermark-jobs", self.image, headers=headers)
+        self.assertEqual((status, error["code"]), (404, "unknown_session"))
+        self.assertEqual(self.request("GET", "/test/report?session_id=external-not-prepared")[0], 404)

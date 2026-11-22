@@ -1,0 +1,8 @@
+HTTP/1.1 202 Accepted
+Server: nginx
+Date: Sat, 21 Nov 2026 16:44:53 GMT
+Content-Type: application/json
+Content-Length: 130
+Connection: keep-alive
+location: /system/watermark-jobs/ae66bfeb-1a41-4c52-893a-cac428a6bbe7
+

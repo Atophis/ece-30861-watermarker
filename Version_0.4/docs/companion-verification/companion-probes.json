@@ -1,0 +1,788 @@
+[
+  {
+    "label": "setup",
+    "method": "POST",
+    "path": "/test/setup",
+    "status": 201,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:06 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "54",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff"
+    },
+    "response": {
+      "session_id": "568c358f-e83b-4bbc-b9c4-b6da892b2615"
+    }
+  },
+  {
+    "label": "text-contract-PNG",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:06 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "code": "bad_request",
+      "message": "Custom text payload is not supported."
+    }
+  },
+  {
+    "label": "survey-PNG",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 202,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:06 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "131",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Location": "/watermark-jobs/138b6814-19fb-4419-bc05-5bb7a13efcba",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:06.814869+00:00",
+      "id": "138b6814-19fb-4419-bc05-5bb7a13efcba",
+      "mediaKind": "image",
+      "status": "queued"
+    }
+  },
+  {
+    "label": "job-PNG",
+    "method": "GET",
+    "path": "/watermark-jobs/138b6814-19fb-4419-bc05-5bb7a13efcba",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:06 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "208",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:06.814869+00:00",
+      "id": "138b6814-19fb-4419-bc05-5bb7a13efcba",
+      "mediaKind": "image",
+      "resultUrl": "/watermark-jobs/138b6814-19fb-4419-bc05-5bb7a13efcba/result",
+      "status": "completed"
+    }
+  },
+  {
+    "label": "text-contract-JPEG",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:07 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "code": "bad_request",
+      "message": "Custom text payload is not supported."
+    }
+  },
+  {
+    "label": "survey-JPEG",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 202,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:07 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "131",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Location": "/watermark-jobs/2378786e-a135-4b0e-8c61-58adc8b2a857",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:07.242439+00:00",
+      "id": "2378786e-a135-4b0e-8c61-58adc8b2a857",
+      "mediaKind": "image",
+      "status": "queued"
+    }
+  },
+  {
+    "label": "job-JPEG",
+    "method": "GET",
+    "path": "/watermark-jobs/2378786e-a135-4b0e-8c61-58adc8b2a857",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:07 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "208",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:07.242439+00:00",
+      "id": "2378786e-a135-4b0e-8c61-58adc8b2a857",
+      "mediaKind": "image",
+      "resultUrl": "/watermark-jobs/2378786e-a135-4b0e-8c61-58adc8b2a857/result",
+      "status": "completed"
+    }
+  },
+  {
+    "label": "text-contract-WAV",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:08 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "code": "bad_request",
+      "message": "Custom text payload is not supported."
+    }
+  },
+  {
+    "label": "file-only-WAV",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 202,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:08 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "131",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Location": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "queued"
+    }
+  },
+  {
+    "label": "job-WAV",
+    "method": "GET",
+    "path": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:08 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-WAV",
+    "method": "GET",
+    "path": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:09 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-WAV",
+    "method": "GET",
+    "path": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:11 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-WAV",
+    "method": "GET",
+    "path": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:12 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-WAV",
+    "method": "GET",
+    "path": "/watermark-jobs/9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:13 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "216",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:08.589716+00:00",
+      "error": "The processed audio failed watermark verification. Try a longer recording.",
+      "id": "9c7c7cc1-d035-42e9-89d1-1ebf0fd17563",
+      "mediaKind": "audio",
+      "status": "failed"
+    }
+  },
+  {
+    "label": "text-contract-MP3",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "code": "bad_request",
+      "message": "Custom text payload is not supported."
+    }
+  },
+  {
+    "label": "file-only-MP3",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 202,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:14 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "131",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Location": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "queued"
+    }
+  },
+  {
+    "label": "job-MP3",
+    "method": "GET",
+    "path": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:15 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP3",
+    "method": "GET",
+    "path": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:16 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP3",
+    "method": "GET",
+    "path": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:17 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP3",
+    "method": "GET",
+    "path": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:18 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP3",
+    "method": "GET",
+    "path": "/watermark-jobs/977108fb-72ec-475b-94ec-be003437024f",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:19 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "216",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:14.882306+00:00",
+      "error": "The processed audio failed watermark verification. Try a longer recording.",
+      "id": "977108fb-72ec-475b-94ec-be003437024f",
+      "mediaKind": "audio",
+      "status": "failed"
+    }
+  },
+  {
+    "label": "text-contract-MP4",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 400,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:20 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "73",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "code": "bad_request",
+      "message": "Custom text payload is not supported."
+    }
+  },
+  {
+    "label": "survey-MP4",
+    "method": "POST",
+    "path": "/watermark-jobs",
+    "status": 202,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:21 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "131",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Location": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "queued"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:21 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:22 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:23 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:24 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:25 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:27 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:28 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:29 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:30 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  },
+  {
+    "label": "job-MP4",
+    "method": "GET",
+    "path": "/watermark-jobs/707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+    "status": 200,
+    "content_type": "application/json",
+    "headers": {
+      "Date": "Sat, 21 Nov 2026 17:03:31 GMT",
+      "Content-Type": "application/json",
+      "Content-Length": "135",
+      "Connection": "close",
+      "Server": "gunicorn",
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Access-Control-Allow-Origin": "http://127.0.0.1:5500",
+      "Vary": "Origin"
+    },
+    "response": {
+      "createdAt": "2026-11-21T17:03:21.026847+00:00",
+      "id": "707be80b-d3f5-472c-ae47-6b9e857ec0f3",
+      "mediaKind": "video",
+      "status": "processing"
+    }
+  }
+]

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Automatic Tester | AI Watermarking</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    
+    
+
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <a href="/system" class="brand" aria-label="AI Watermarking home">
+            <span class="brand-mark">AI</span>
+            <span>Watermarking</span>
+        </a>
+        
+        <nav class="mode-nav" aria-label="Service modes">
+            <a href="/system" class="button button--nav" >Watermark mode</a>
+            <a href="/detection" class="button button--nav" >Detection mode</a>
+            <a href="/tester" class="button button--nav" aria-current="page">Automatic tester</a>
+        </nav>
+    </header>
+    <main id="main-content" class="page-shell">
+        
+    <section class="panel panel--intro">
+        <p class="mode-label">Tester mode</p>
+        <h2>Automatic Tester</h2>
+        <p>Check that watermarking, detection, and the website workflow work together.</p>
+        <p>The tester generates its own sample files. It does not use your uploaded files or change your current download.</p>
+        <div class="button-row">
+            <a href="/system" class="button button--secondary">Back to watermark mode</a>
+            <a href="/detection" class="button button--secondary">Detection mode</a>
+        </div>
+    </section>
+
+    
+
+    
+    <section class="panel panel--success" role="status">
+        
+        <h3>All checks passed</h3>
+        
+        <p>Mode: Full</p>
+        <p>All automatic checks passed.</p>
+
+        
+        <table class="results-table">
+            <tbody>
+                <tr><th scope="row">Test groups run</th><td>21</td></tr>
+                <tr><th scope="row">Failures</th><td>0</td></tr>
+                <tr><th scope="row">Errors</th><td>0</td></tr>
+                <tr><th scope="row">Skipped</th><td>0</td></tr>
+                <tr><th scope="row">Elapsed time</th><td>11.52 seconds</td></tr>
+            </tbody>
+        </table>
+        <p class="help-text">Counts describe test groups; each group may check several formats or cases.</p>
+        
+
+        
+        <div class="button-row">
+            <a href="/tester/report/943007efb4504909ac12863b4e7077b5" class="button">Download JSON report</a>
+        </div>
+        
+    </section>
+    
+
+    <section class="panel">
+        <form action="/tester/run" method="POST">
+            <div class="field">
+                <label for="tester-mode">Choose checks:</label>
+                <select id="tester-mode" name="mode" >
+                    <option value="full" selected>Full: images, audio, video, and website checks</option>
+                    <option value="quick" >Quick: images and website checks</option>
+                </select>
+            </div>
+            <button type="submit" class="button" >
+                Run tester again
+            </button>
+        </form>
+        <p class="help-text">Full mode checks every supported format. Quick mode skips audio and video processing.</p>
+        <p class="help-text">The checks use small sample files; they do not perform a 500 MiB upload test.</p>
+    </section>
+
+    
+        
+        
+    <details class="panel">
+        <summary>Test output</summary>
+        <pre class="tester-output">Running full tests against /var/app/current
+Local application checks; no live AWS requests or 500 MiB load test.
+test_file_api_preserves_original_and_refuses_overwrite (testing.legacy_cases.ImageTests.test_file_api_preserves_original_and_refuses_overwrite) ... ok
+test_invalid_inputs_raise_instead_of_returning_false (testing.legacy_cases.ImageTests.test_invalid_inputs_raise_instead_of_returning_false) ... ok
+test_jpeg_recompression (testing.legacy_cases.ImageTests.test_jpeg_recompression) ... ok
+test_small_images_and_transparency (testing.legacy_cases.ImageTests.test_small_images_and_transparency) ... ok
+test_stock_image_roundtrips (testing.legacy_cases.ImageTests.test_stock_image_roundtrips) ... ok
+test_supported_image_formats (testing.legacy_cases.ImageTests.test_supported_image_formats) ... ok
+test_file_size_boundary_with_scaled_limits (testing.legacy_cases.WebTests.test_file_size_boundary_with_scaled_limits) ... ok
+test_invalid_uploads_and_download_state (testing.legacy_cases.WebTests.test_invalid_uploads_and_download_state) ... ok
+test_navigation_and_result_links (testing.legacy_cases.WebTests.test_navigation_and_result_links) ... ok
+test_oversized_request_headers_return_413 (testing.legacy_cases.WebTests.test_oversized_request_headers_return_413) ... ok
+test_tester_navigation_and_start (testing.legacy_cases.WebTests.test_tester_navigation_and_start) ... ok
+test_tester_results_and_report (testing.legacy_cases.WebTests.test_tester_results_and_report) ... ok
+test_watermark_download_and_detection_results (testing.legacy_cases.WebTests.test_watermark_download_and_detection_results) ... ok
+test_flask_and_nginx_size_settings_agree (testing.legacy_cases.ConfigurationTests.test_flask_and_nginx_size_settings_agree) ... ok
+test_wsgi_entry_point (testing.legacy_cases.ConfigurationTests.test_wsgi_entry_point) ... ok
+test_watermark_and_detection_commands (testing.legacy_cases.CommandLineTests.test_watermark_and_detection_commands) ... ok
+test_audio_formats (testing.legacy_cases.MediaTests.test_audio_formats) ... ok
+test_invalid_audio_and_video_are_errors (testing.legacy_cases.MediaTests.test_invalid_audio_and_video_are_errors) ... ok
+test_short_audio_is_padded (testing.legacy_cases.MediaTests.test_short_audio_is_padded) ... ok
+test_stock_video_roundtrips (testing.legacy_cases.MediaTests.test_stock_video_roundtrips) ... ok
+test_video_formats_and_optional_audio (testing.legacy_cases.MediaTests.test_video_formats_and_optional_audio) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 11.519s
+
+OK
+JSON report: /tmp/ece30861-tester-950c8562d777/943007efb4504909ac12863b4e7077b5/report.json
+</pre>
+    </details>
+        
+    
+
+    </main>
+    <footer class="site-footer">Background image: Pawel Czerwinski</footer>
+</body>
+</html>

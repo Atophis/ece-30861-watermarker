@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AIMArk HTTP commands and verification guide</title><style>
+:root{color-scheme:light;--ink:#17263b;--blue:#145abd;--line:#dce3ee;--muted:#526277}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
+.top{background:#112944;color:white;padding:30px max(28px,calc((100vw - 1400px)/2));display:flex;justify-content:space-between;align-items:center;gap:24px}
+.top strong{font-size:22px;letter-spacing:.02em}.top small{display:block;color:#c5d5ea;margin-top:4px}
+button,.download{font:inherit;border:1px solid #abc1dc;border-radius:7px;padding:8px 13px;background:white;color:#123d74;cursor:pointer;text-decoration:none;white-space:nowrap}
+.top-actions{display:flex;gap:10px}.layout{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;padding:34px 30px}
+aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:4px 0 14px}
+aside a{display:block;padding:7px 10px;margin:2px 0;color:#314765;text-decoration:none;border-left:2px solid transparent}
+aside a:hover{color:var(--blue);border-color:var(--blue);background:#e6eef9}
+main{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;padding:36px 42px;box-shadow:0 4px 14px #182e4b06}
+h1{font-size:35px;line-height:1.2;letter-spacing:-.02em;margin:0 0 24px;max-width:800px}
+h2{font-size:25px;line-height:1.3;border-top:1px solid var(--line);padding-top:32px;margin:42px 0 18px}
+h3{font-size:19px;line-height:1.4;margin:28px 0 13px}p{margin:0 0 18px}a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3f9;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}
+.code-block{border:1px solid #ccd8e8;border-radius:8px;overflow:hidden;margin:19px 0 25px;break-inside:avoid}
+.code-caption{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#edf3fa;color:#345371;font-size:12px;font-weight:600;letter-spacing:.03em}
+.copy{font-size:12px;padding:3px 9px;letter-spacing:0}.code-block pre{margin:0;padding:17px 18px;background:#13253a;color:#e7eef7;overflow-x:auto;font-size:13px;line-height:1.65;tab-size:4}
+pre code{background:none;padding:0;color:inherit;border-radius:0;overflow-wrap:normal}
+.table-wrap{overflow-x:auto;margin:20px 0 28px;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}th{text-align:left;background:#eaf0f7;color:#263f5e;font-weight:650}td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}tr:last-child td{border-bottom:0}td:first-child{font-weight:500}td code{font-size:12.5px}ol{padding-left:25px}li{margin-bottom:10px}.footer{color:var(--muted);font-size:12px;margin:32px 0 0}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;gap:20px;padding:22px 16px}aside{position:static;max-height:none;display:none}main{padding:26px 24px}.top{padding:22px 24px}h1{font-size:29px}}
+@media(max-width:600px){body{font-size:15px}.top{display:block}.top-actions{margin-top:18px}main{padding:24px 17px}.layout{padding:14px 10px}h1{font-size:26px}table{font-size:12px}}
+@media print{body{background:white;font-size:10pt;color:#111}.top,aside,.copy{display:none}.layout{display:block;padding:0;max-width:none}main{padding:0;border:0;box-shadow:none}h1{font-size:24pt}h2{font-size:17pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}a{color:#173d77}.code-block{break-inside:auto;overflow:visible}.code-block pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f7;color:#111;font-size:8pt}.table-wrap{overflow:visible}table{font-size:8pt}th,td{padding:6px;min-width:0}tr{break-inside:avoid}.footer{font-size:8pt}@page{margin:16mm}}
+</style></head><body><header class="top"><div><strong>AIMArk service access</strong><small>Windows and Unix command reference · Verified November 21, 2026</small></div><div class="top-actions"><a class="download" href="README.md" download>Markdown</a><button type="button" onclick="window.print()">Print or save PDF</button></div></header><div class="layout"><aside aria-label="Contents"><h2>Contents</h2><a href="#files-and-quick-start">Files and quick start</a><a href="#choose-the-correct-workflow">Choose the correct workflow</a><a href="#manual-api-commands">Manual API commands</a><a href="#tester-api-commands">Tester API commands</a><a href="#optional-system-test-sessions">Optional system test sessions</a><a href="#html-pages-and-browser-workflows">HTML pages and browser workflows</a><a href="#api-endpoint-reference">API endpoint reference</a><a href="#errors-timeouts-and-troubleshooting">Errors timeouts and troubleshooting</a><a href="#verification-scope-and-agent-instructions">Verification scope and agent instructions</a></aside><main><h1 id="aimark-http-commands-and-verification-guide">AIMArk HTTP commands and verification guide</h1>
+<p>The deployed watermarking service, browser pages, and tester services were accessible over HTTP on <strong>November 21, 2026</strong>. Five API media round trips passed; the tester API passed <strong>10 of 10 cases</strong>, and the browser full tester passed <strong>21 of 21 test groups</strong> with no failures, errors, or skips. The independent HTTP verification recorded <strong>49 passing checks across 58 requests</strong>. These counts describe different checks and should not be added together.</p>
+<p>Website root: <a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com">AIMArk Elastic Beanstalk deployment</a>.</p>
+<p>Use the job API for scripts and concurrent clients. Use the browser workflow when you need HTML upload and detection results. They use <strong>different watermark formats</strong>, so each output must be sent to its matching detector.</p>
+<h2 id="files-and-quick-start">Files and quick start</h2>
+<div class="table-wrap"><table><thead><tr><th>File</th><th>Purpose</th></tr></thead><tbody><tr><td><a href="README.html">README.html</a></td><td>Searchable, printable human guide. Open locally in a browser; Print to PDF is available through the browser.</td></tr><tr><td><a href="README.md">README.md</a></td><td>Same guide as portable Markdown for editors and agents.</td></tr><tr><td><a href="verification-report.html">verification-report.html</a></td><td>Readable check results with links to the saved HTTP bodies.</td></tr><tr><td><a href="watermark.ps1">watermark.ps1</a></td><td>Windows PowerShell client: submit, poll, download, and verify.</td></tr><tr><td><a href="watermark.sh">watermark.sh</a></td><td>Bash client for Linux, macOS, and WSL: same workflow.</td></tr><tr><td><a href="agent-guide.json">agent-guide.json</a></td><td>Endpoint inventory, workflow rules, limits, errors, and evidence for AI agents.</td></tr><tr><td><a href="system.openapi.json">system.openapi.json</a></td><td>Importable system API contract, with the deployed server address.</td></tr><tr><td><a href="tester.openapi.json">tester.openapi.json</a></td><td>Importable tester API contract, with the deployed server address.</td></tr><tr><td><code>evidence/verification-results.json</code></td><td>Request status, response headers, timestamps, hashes, and check results.</td></tr><tr><td><code>evidence/responses/</code></td><td>Actual saved HTML, JSON, and binary HTTP response bodies.</td></tr><tr><td><code>evidence/samples/</code></td><td>Small generated samples and marked copies used for live verification.</td></tr><tr><td><a href="verify_live.py">verify_live.py</a></td><td>Reproduction utility for the verification, requiring Python, Pillow, and FFmpeg.</td></tr></tbody></table></div>
+<p>Extract the ZIP before running commands. Start in the extracted <code>aimark-http-guide</code> directory. Ordinary commands below use <code>sample.png</code> as an example filename; substitute your own file or copy the included sample into the current directory. Each example writes its named output files in the current directory and may replace files with those names. The packaged client scripts instead require a new output directory.</p>
+<h3 id="windows-powershell">Windows PowerShell</h3>
+<p>Requires Windows PowerShell 5.1 or PowerShell 7 and <code>curl.exe</code>. Use <strong>`curl.exe`</strong>, because <code>curl</code> can be an alias for a different command in Windows PowerShell.</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$base = &#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com&#x27;
+$system = &quot;$base/system&quot;
+$tester = &quot;$base/tester&quot;
+Copy-Item -LiteralPath &#x27;.\evidence\samples\sample.png&#x27; -Destination &#x27;.\sample.png&#x27;
+Invoke-RestMethod -Uri &quot;$system/health&quot;</code></pre></div>
+<p>Expected health response: <code>status = ok</code>.</p>
+<p>Run a complete watermark workflow:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>.\watermark.ps1 -InputFile &#x27;.\sample.png&#x27; -Payload &#x27;ECE30861 demo&#x27;
+.\watermark.ps1 -InputFile &#x27;C:\Media\photo with spaces.jpg&#x27; -Payload &#x27;Team 7&#x27;
+.\watermark.ps1 -InputFile &#x27;C:\Media\clip.mp4&#x27; -OutputDirectory &#x27;.\new-video-results&#x27;
+.\watermark.ps1 -InputFile &#x27;.\sample.png&#x27; -Payload &#x27;&#x27; -OutputDirectory &#x27;.\empty-text-results&#x27;</code></pre></div>
+<p>Omitting <code>-Payload</code> creates a marker whose recovered payload is JSON <code>null</code>. Passing <code>-Payload &#x27;&#x27;</code> requests an empty text payload. The script saves <code>watermarked.&lt;extension&gt;</code>, response JSON and headers, and <code>summary.json</code>; it prints the output directory. It retains the original file and stages a separate input copy.</p>
+<p>If local policy blocks <code>.ps1</code> files, use the interactive PowerShell commands in the next section. The verification machine blocked script-file execution; no execution policy was changed. The PowerShell script passed syntax and argument-escaping checks, but its complete live execution was not verified on that machine.</p>
+<h3 id="linux-macos-and-wsl">Linux macOS and WSL</h3>
+<p>Requires <strong>Bash, curl, and Python 3</strong>. The script uses Python&#x27;s standard library to parse JSON; <code>jq</code> is not required. Invoke it with Bash, not <code>sh</code>.</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>BASE=&#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com&#x27;
+SYSTEM=&quot;$BASE/system&quot;
+TESTER=&quot;$BASE/tester&quot;
+cp evidence/samples/sample.png ./sample.png
+curl --fail --silent --show-error --connect-timeout 10 --max-time 20 &quot;$SYSTEM/health&quot;
+bash ./watermark.sh &#x27;./sample.png&#x27; &#x27;ECE30861 demo&#x27;
+bash ./watermark.sh &#x27;/home/me/Media/photo with spaces.jpg&#x27; &#x27;Team 7&#x27; &#x27;./new-photo-results&#x27;
+bash ./watermark.sh &#x27;./clip.mp4&#x27;
+bash ./watermark.sh &#x27;./sample.png&#x27; &#x27;&#x27; &#x27;./empty-text-results&#x27;</code></pre></div>
+<p>Positional arguments are <code>FILE [PAYLOAD] [OUTPUT_DIRECTORY]</code>. An omitted payload becomes <code>null</code>; <code>&#x27;&#x27;</code> becomes empty text. To set a custom output directory with a null payload, use the PowerShell client or the manual workflow. <code>BASE_URL</code> sets a different website root; <code>POLL_TIMEOUT_SECONDS</code> sets the poll deadline, from 1 through 3600 seconds. The default is 120 seconds.</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>BASE_URL=&quot;$BASE&quot; POLL_TIMEOUT_SECONDS=180 bash ./watermark.sh &#x27;./recording.wav&#x27; &#x27;Audio demo&#x27;</code></pre></div>
+<h2 id="choose-the-correct-workflow">Choose the correct workflow</h2>
+<div class="table-wrap"><table><thead><tr><th>Detail</th><th>System job API</th><th>Browser HTML workflow</th></tr></thead><tbody><tr><td>Insert request</td><td><code>POST /system/watermark-jobs</code></td><td><code>POST /insert_submit</code></td></tr><tr><td>Multipart file field</td><td><code>file</code></td><td><code>user-file</code></td></tr><tr><td>Extra text</td><td>Optional <code>payload</code>, at most 64 Unicode characters</td><td>No payload field</td></tr><tr><td>Marker</td><td>Versioned metadata record</td><td>Fixed visual or audible marker</td></tr><tr><td>Detection request</td><td><code>POST /system/detect</code></td><td><code>POST /detection</code></td></tr><tr><td>Result</td><td>Job JSON and an individual binary download</td><td>HTML page and shared <code>/download</code></td></tr><tr><td>Formats</td><td>PNG, JPEG, WAV, MP3, MP4</td><td>PNG/JPEG, M4A/MP3/WAV, MP4/AVI/MOV, MPEG-2 extensions</td></tr><tr><td>File limit from backend</td><td>100,000,000 bytes, decimal 100 MB</td><td>524,288,000 bytes, 500 MiB</td></tr><tr><td>Concurrent clients</td><td>Individual job IDs</td><td>One shared current download per server process</td></tr></tbody></table></div>
+<p>API extensions are <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.wav</code>, <code>.mp3</code>, <code>.mp4</code>. Browser extensions are <code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.m4a</code>, <code>.mp3</code>, <code>.wav</code>, <code>.mp4</code>, <code>.avi</code>, <code>.mov</code>, <code>.mpg</code>, <code>.mpeg</code>, <code>.mpeg2</code>, <code>.mpeg-2</code>, <code>.m2v</code>. Actual media contents must match the format. Browser images and video must be at least 8 by 8 pixels.</p>
+<p>Upload limits above come from the supplied backend, rather than a maximum-size live transfer test. The API allows 1,048,576 additional bytes for multipart overhead. The browser request cap is 501 MiB. Reverse proxies and processing deadlines can impose additional constraints.</p>
+<h2 id="manual-api-commands">Manual API commands</h2>
+<p>These commands expose each HTTP step. For routine use, the packaged scripts add status checks, bounded polling, safe filename staging, and payload verification. Let curl generate the multipart boundary; do not manually set a multipart <code>Content-Type</code> header.</p>
+<h3 id="windows-upload-poll-download-and-detect">Windows upload poll download and detect</h3>
+<p>Run the Windows initialization block first. The following uses the included PNG sample and an ASCII payload to keep interactive quoting simple.</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code># A clean original should return detected=false.
+curl.exe --fail --silent --show-error --max-time 30 --form &#x27;file=@sample.png&#x27; &quot;$system/detect&quot;
+
+# Submit once. HTTP 202 means accepted, not finished.
+curl.exe --silent --show-error --connect-timeout 10 --max-time 120 --dump-header create.headers.txt --output create.json --write-out &#x27;HTTP %{http_code}\n&#x27; --form &#x27;file=@sample.png&#x27; --form-string &#x27;payload=ECE30861 demo&#x27; &quot;$system/watermark-jobs&quot;
+if ($LASTEXITCODE -ne 0) { throw &#x27;Upload connection failed. Inspect create.json and create.headers.txt.&#x27; }
+$created = Get-Content -LiteralPath &#x27;.\create.json&#x27; -Raw -Encoding UTF8 | ConvertFrom-Json
+if (-not $created.id) { throw &#x27;No job ID was returned. Inspect the HTTP status and create.json.&#x27; }
+
+# Apply a two-minute polling deadline, including each request timeout.
+$jobId = $created.id
+$deadline = [DateTime]::UtcNow.AddSeconds(120)
+do {
+    $remaining = [int][Math]::Ceiling(($deadline - [DateTime]::UtcNow).TotalSeconds)
+    if ($remaining -le 0) { throw &#x27;Polling deadline reached; retain jobId and check later.&#x27; }
+    $job = Invoke-RestMethod -Uri &quot;$system/watermark-jobs/$jobId&quot; -TimeoutSec ([Math]::Min(20, $remaining))
+    $job | ConvertTo-Json -Depth 8
+    if ($job.status -eq &#x27;failed&#x27;) { throw $job.error }
+    if ($job.status -eq &#x27;completed&#x27;) { break }
+    if ($job.status -notin @(&#x27;queued&#x27;, &#x27;processing&#x27;)) { throw &#x27;Unexpected job status.&#x27; }
+    Start-Sleep -Seconds 1
+} while ($true)
+
+# resultUrl is root-relative and ALREADY contains /system.
+$resultUrl = [Uri]::new([Uri]&quot;$base/&quot;, [string]$job.resultUrl).AbsoluteUri
+curl.exe --fail --silent --show-error --max-time 120 --output &#x27;api-marked.png&#x27; &quot;$resultUrl&quot;
+if ($LASTEXITCODE -ne 0) { throw &#x27;Download failed; do not use the output as a valid media file.&#x27; }
+curl.exe --fail --silent --show-error --max-time 30 --form &#x27;file=@api-marked.png&#x27; &quot;$system/detect&quot;</code></pre></div>
+<p>Expected final response:</p>
+<div class="code-block"><div class="code-caption"><span>json</span><button class="copy" type="button">Copy commands</button></div><pre><code>{&quot;detected&quot;:true,&quot;confidence&quot;:1.0,&quot;mediaKind&quot;:&quot;image&quot;,&quot;payload&quot;:&quot;ECE30861 demo&quot;}</code></pre></div>
+<p>The detector reports both positive and negative outcomes with HTTP 200. Read <code>detected</code>, not just the status code. <code>confidence</code> is binary for this implementation: 0.0 or 1.0. A metadata match does not establish authorship or whether arbitrary content was generated by AI.</p>
+<h3 id="unix-upload-poll-download-and-detect">Unix upload poll download and detect</h3>
+<p>Run the Unix initialization block first. This complete example needs Python 3 for JSON parsing.</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --fail --silent --show-error --max-time 30 --form &#x27;file=@sample.png&#x27; &quot;$SYSTEM/detect&quot;
+
+STATUS=$(curl --silent --show-error --connect-timeout 10 --max-time 120 --dump-header create.headers.txt --output create.json --write-out &#x27;%{http_code}&#x27; --form &#x27;file=@sample.png&#x27; --form-string &#x27;payload=ECE30861 demo&#x27; &quot;$SYSTEM/watermark-jobs&quot;) || exit 1
+[ &quot;$STATUS&quot; = 202 ] || { cat create.json; exit 1; }
+JOB_ID=$(python3 -c &#x27;import json; print(json.load(open(&quot;create.json&quot;))[&quot;id&quot;])&#x27;) || exit 1
+
+FINISHED=false
+for ATTEMPT in {1..60}; do
+    curl --fail --silent --show-error --max-time 20 --output job.json &quot;$SYSTEM/watermark-jobs/$JOB_ID&quot; || exit 1
+    STATE=$(python3 -c &#x27;import json; print(json.load(open(&quot;job.json&quot;))[&quot;status&quot;])&#x27;) || exit 1
+    printf &#x27;%s\n&#x27; &quot;$STATE&quot;
+    case &quot;$STATE&quot; in
+        completed) FINISHED=true; break ;;
+        failed) cat job.json; exit 1 ;;
+        queued|processing) sleep 2 ;;
+        *) cat job.json; exit 1 ;;
+    esac
+done
+[ &quot;$FINISHED&quot; = true ] || { printf &#x27;Job still pending; retain JOB_ID and poll later.\n&#x27;; exit 1; }
+RESULT_URL=$(python3 -c &#x27;import json,sys,urllib.parse; print(urllib.parse.urljoin(sys.argv[1]+&quot;/&quot;,json.load(open(&quot;job.json&quot;))[&quot;resultUrl&quot;]))&#x27; &quot;$BASE&quot;) || exit 1
+curl --fail --silent --show-error --max-time 120 --output api-marked.png &quot;$RESULT_URL&quot; || exit 1
+curl --fail --silent --show-error --max-time 30 --form &#x27;file=@api-marked.png&#x27; &quot;$SYSTEM/detect&quot;</code></pre></div>
+<p>The manual Unix loop has a maximum of 60 requests, each with a 20-second request timeout and two seconds between pending results. Its worst-case wall time can exceed two minutes. Use <code>watermark.sh</code> when a strict overall poll deadline is needed.</p>
+<h3 id="more-media-and-payload-examples">More media and payload examples</h3>
+<p>The same API accepts audio and video. Download each result with its original extension and submit it to <code>/system/detect</code>.</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl.exe --fail --silent --show-error --max-time 120 --form &#x27;file=@voice.wav&#x27; --form-string &#x27;payload=Interview 1&#x27; &quot;$system/watermark-jobs&quot;
+curl.exe --fail --silent --show-error --max-time 120 --form &#x27;file=@music.mp3&#x27; &quot;$system/watermark-jobs&quot;
+curl.exe --fail --silent --show-error --max-time 120 --form &#x27;file=@clip.mp4&#x27; --form-string &#x27;payload=Demo video&#x27; &quot;$system/watermark-jobs&quot;</code></pre></div>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --fail --silent --show-error --max-time 120 --form &#x27;file=@voice.wav&#x27; --form-string &#x27;payload=Interview 1&#x27; &quot;$SYSTEM/watermark-jobs&quot;
+curl --fail --silent --show-error --max-time 120 --form &#x27;file=@music.mp3&#x27; &quot;$SYSTEM/watermark-jobs&quot;
+curl --fail --silent --show-error --max-time 120 --form &#x27;file=@clip.mp4&#x27; --form-string &#x27;payload=Demo video&#x27; &quot;$SYSTEM/watermark-jobs&quot;</code></pre></div>
+<p><code>--form-string</code> keeps leading <code>@</code>, <code>&lt;</code>, and punctuation in payload text literal. Shell quotes group arguments and are removed by the shell. Use the packaged clients for filenames containing semicolons, embedded quotes, or other curl form syntax.</p>
+<h2 id="tester-api-commands">Tester API commands</h2>
+<p>The tester API is an HTTP client of a system. Its setup creates a session on the target; its run executes one suite and returns a JSON report. The public target below was accepted during live verification. A future HTTP 403 means the target is absent from the tester&#x27;s configured <code>POD_SYSTEM_URLS</code> allowlist.</p>
+<h3 id="windows-tester-workflow">Windows tester workflow</h3>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$setupBody = @{ target_url = $system } | ConvertTo-Json
+$session = Invoke-RestMethod -Method Post -Uri &quot;$tester/test/setup&quot; -ContentType &#x27;application/json&#x27; -Body $setupBody -TimeoutSec 20
+$sessionId = $session.session_id
+if (-not $sessionId) { throw &#x27;Tester setup did not return a session ID.&#x27; }
+$runBody = @{ session_id = $sessionId } | ConvertTo-Json
+
+try {
+    $report = Invoke-RestMethod -Method Post -Uri &quot;$tester/test/run&quot; -ContentType &#x27;application/json&#x27; -Body $runBody -TimeoutSec 120
+    $report.results | Format-Table test_id, outcome, message
+} finally {
+    # Retrieve the stored report even if the run request fails or times out.
+    $queryId = [Uri]::EscapeDataString($sessionId)
+    Invoke-RestMethod -Uri &quot;$tester/test/report?session_id=$queryId&quot; -TimeoutSec 20 | ConvertTo-Json -Depth 20 | Set-Content -LiteralPath &#x27;.\tester-report.json&#x27; -Encoding UTF8
+}</code></pre></div>
+<p>HTTP 409 from the final GET means the suite is still pending; wait briefly and repeat <strong>GET report</strong>, not POST run. A session supports only one run. For another run, create a new session.</p>
+<h3 id="unix-tester-workflow">Unix tester workflow</h3>
+<p>JSON request files avoid shell-dependent escaping. Python writes the exact target URL and returned session ID.</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>python3 -c &#x27;import json,sys; json.dump({&quot;target_url&quot;:sys.argv[1]},open(&quot;tester-setup.json&quot;,&quot;w&quot;))&#x27; &quot;$SYSTEM&quot;
+curl --fail --silent --show-error --max-time 20 --header &#x27;Content-Type: application/json&#x27; --data-binary @tester-setup.json --output tester-session.json &quot;$TESTER/test/setup&quot; || exit 1
+SESSION_ID=$(python3 -c &#x27;import json; print(json.load(open(&quot;tester-session.json&quot;))[&quot;session_id&quot;])&#x27;) || exit 1
+python3 -c &#x27;import json,sys; json.dump({&quot;session_id&quot;:sys.argv[1]},open(&quot;tester-run.json&quot;,&quot;w&quot;))&#x27; &quot;$SESSION_ID&quot;
+
+# Keep the HTTP status and response body even if the server aborts the run.
+curl --silent --show-error --max-time 120 --header &#x27;Content-Type: application/json&#x27; --data-binary @tester-run.json --dump-header tester-run.headers.txt --output tester-run-result.json --write-out &#x27;HTTP %{http_code}\n&#x27; &quot;$TESTER/test/run&quot;
+curl --silent --show-error --max-time 20 --get --data-urlencode &quot;session_id=$SESSION_ID&quot; --output tester-report.json --write-out &#x27;HTTP %{http_code}\n&#x27; &quot;$TESTER/test/report&quot;
+python3 -m json.tool tester-report.json</code></pre></div>
+<p>An HTTP 200 suite response may contain failed test cases. Inspect every <code>results[].outcome</code>: <code>pass</code>, <code>fail</code>, <code>error</code>, or <code>skip</code>. Coverage values of <code>null</code> mean unavailable measurement and are accompanied by <code>basis</code>; they do not mean zero coverage. During verification all ten cases were <code>pass</code>.</p>
+<h3 id="windows-command-prompt-json-example">Windows Command Prompt JSON example</h3>
+<p>The main Windows examples use PowerShell. In <code>cmd.exe</code>, set variables with <code>set</code> and place JSON in a file to avoid native quote escaping. This creates a tester session; save the returned ID for the run step.</p>
+<div class="code-block"><div class="code-caption"><span>bat</span><button class="copy" type="button">Copy commands</button></div><pre><code>set &quot;BASE=http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com&quot;
+echo {&quot;target_url&quot;:&quot;%BASE%/system&quot;}&gt;tester-setup.json
+curl.exe --fail --silent --show-error --max-time 20 -H &quot;Content-Type: application/json&quot; --data-binary @tester-setup.json &quot;%BASE%/tester/test/setup&quot;</code></pre></div>
+<h2 id="optional-system-test-sessions">Optional system test sessions</h2>
+<p>Standalone watermark jobs do not require a session header. For a manually tracked system test, create a unique session and send its <code>X-Test-Session-Id</code> header on the upload, polls, download, and detection calls. Maintain the same context throughout. This header groups jobs; it is not authentication.</p>
+<h3 id="windows-system-session">Windows system session</h3>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$systemSessionId = &#x27;manual-&#x27; + [Guid]::NewGuid().ToString(&#x27;N&#x27;)
+$body = @{ session_id = $systemSessionId; setup = @{} } | ConvertTo-Json
+Invoke-RestMethod -Method Post -Uri &quot;$system/test/setup&quot; -ContentType &#x27;application/json&#x27; -Body $body
+curl.exe --fail --silent --show-error --max-time 20 --header &quot;X-Test-Session-Id: $systemSessionId&quot; &quot;$system/health&quot;
+curl.exe --fail --silent --show-error --max-time 120 --header &quot;X-Test-Session-Id: $systemSessionId&quot; --form &#x27;file=@sample.png&#x27; &quot;$system/watermark-jobs&quot;
+Invoke-RestMethod -Uri &quot;$system/test/report?session_id=$([Uri]::EscapeDataString($systemSessionId))&quot; | ConvertTo-Json -Depth 10</code></pre></div>
+<h3 id="unix-system-session">Unix system session</h3>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>SYSTEM_SESSION_ID=&quot;manual-$(python3 -c &#x27;import uuid; print(uuid.uuid4().hex)&#x27;)&quot;
+python3 -c &#x27;import json,sys; json.dump({&quot;session_id&quot;:sys.argv[1],&quot;setup&quot;:{}},open(&quot;system-setup.json&quot;,&quot;w&quot;))&#x27; &quot;$SYSTEM_SESSION_ID&quot;
+curl --fail --silent --show-error --max-time 20 --header &#x27;Content-Type: application/json&#x27; --data-binary @system-setup.json &quot;$SYSTEM/test/setup&quot;
+curl --fail --silent --show-error --max-time 20 --header &quot;X-Test-Session-Id: $SYSTEM_SESSION_ID&quot; &quot;$SYSTEM/health&quot;
+curl --fail --silent --show-error --max-time 120 --header &quot;X-Test-Session-Id: $SYSTEM_SESSION_ID&quot; --form &#x27;file=@sample.png&#x27; &quot;$SYSTEM/watermark-jobs&quot;
+curl --fail --silent --show-error --max-time 20 --get --data-urlencode &quot;session_id=$SYSTEM_SESSION_ID&quot; &quot;$SYSTEM/test/report&quot;</code></pre></div>
+<p>The last GET returns system code-coverage metadata, rather than the tester&#x27;s case-results report. The current code counts are unavailable (<code>null</code>). IDs must be nonempty and at most 200 characters. Reusing a system setup ID returns HTTP 409. System and tester JSON bodies have a 16 KiB limit.</p>
+<h2 id="html-pages-and-browser-workflows">HTML pages and browser workflows</h2>
+<div class="table-wrap"><table><thead><tr><th>Browser address or request</th><th>Result verified over HTTP</th></tr></thead><tbody><tr><td><code>GET /</code> or <code>GET /insert</code></td><td>302 redirect to <code>/system</code></td></tr><tr><td><code>GET /system</code></td><td>200 watermark HTML form</td></tr><tr><td><code>GET /detection</code></td><td>200 detection HTML form</td></tr><tr><td><code>POST /insert_submit</code></td><td>200 HTML watermark result after a valid PNG upload</td></tr><tr><td><code>GET /download</code></td><td>200 marked PNG attachment after that upload</td></tr><tr><td><code>POST /detection</code> with original PNG</td><td>303 redirect to <code>/detection/not-found</code></td></tr><tr><td><code>POST /detection</code> with browser-marked PNG</td><td>303 redirect to <code>/detection/found</code></td></tr><tr><td><code>GET /detection/found</code> and <code>/detection/not-found</code></td><td>200 fixed result HTML pages</td></tr><tr><td><code>GET /tester</code></td><td>200 tester HTML controls</td></tr><tr><td><code>POST /tester/run</code> with <code>mode=full</code></td><td>303 redirect to the run&#x27;s HTML status page</td></tr><tr><td><code>GET /tester?run=ID</code></td><td>200 HTML test summary</td></tr><tr><td><code>GET /tester/report/ID</code></td><td>200 JSON report attachment</td></tr><tr><td><code>GET /assets/style.css</code></td><td>200 stylesheet</td></tr></tbody></table></div>
+<p>Use <strong>`/system` and `/tester` without trailing slashes</strong> for HTML pages. <code>/system/</code> and <code>/tester/</code> returned HTTP 404 JSON from the API applications. API children such as <code>/system/health</code> remain valid.</p>
+<h3 id="windows-save-html-watermark-and-detection-results">Windows save HTML watermark and detection results</h3>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code># Save a browser page without launching a browser.
+curl.exe --fail --silent --show-error --location --max-time 20 --output watermark-form.html &quot;$base/&quot;
+
+# Insert using the BROWSER file field, then immediately download its output.
+curl.exe --fail --silent --show-error --max-time 120 --form &#x27;user-file=@sample.png&#x27; --output browser-watermark-result.html &quot;$base/insert_submit&quot;
+curl.exe --fail --silent --show-error --max-time 120 --output browser-marked.png &quot;$base/download&quot;
+
+# Follow the detector&#x27;s 303 to save the actual outcome HTML.
+curl.exe --fail --silent --show-error --location --max-time 120 --form &#x27;user-file=@browser-marked.png&#x27; --dump-header browser-detection.headers.txt --output browser-detection-result.html --write-out &#x27;%{url_effective}\n&#x27; &quot;$base/detection&quot;</code></pre></div>
+<h3 id="unix-save-html-watermark-and-detection-results">Unix save HTML watermark and detection results</h3>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --fail --silent --show-error --location --max-time 20 --output watermark-form.html &quot;$BASE/&quot;
+curl --fail --silent --show-error --max-time 120 --form &#x27;user-file=@sample.png&#x27; --output browser-watermark-result.html &quot;$BASE/insert_submit&quot;
+curl --fail --silent --show-error --max-time 120 --output browser-marked.png &quot;$BASE/download&quot;
+curl --fail --silent --show-error --location --max-time 120 --form &#x27;user-file=@browser-marked.png&#x27; --dump-header browser-detection.headers.txt --output browser-detection-result.html --write-out &#x27;%{url_effective}\n&#x27; &quot;$BASE/detection&quot;</code></pre></div>
+<p>The final effective URL should end in <code>/detection/found</code>. Replacing <code>browser-marked.png</code> with <code>sample.png</code> should end in <code>/detection/not-found</code>. Do not add <code>--request POST</code> to these redirect-following commands: curl must switch to GET after the 303. Directly opening <code>/detection/found</code> always displays the fixed positive page; it is not evidence that any supplied file was checked.</p>
+<p>The browser download is shared among clients in the same server process, and a new insertion clears/replaces it. Separate workers or Elastic Beanstalk instances may hold different state. Prefer the individual job API for automation. A saved HTML response can reference relative site assets; open the live URL for its fully styled presentation. The exported <code>README.html</code> itself is self-contained.</p>
+<h3 id="windows-launch-and-export-the-html-tester">Windows launch and export the HTML tester</h3>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code># mode=quick skips audio/video; mode=full checks all browser formats.
+curl.exe --silent --show-error --max-time 20 --data &#x27;mode=quick&#x27; --dump-header browser-run.headers.txt --output browser-run-redirect.html --write-out &#x27;HTTP %{http_code}\n&#x27; &quot;$base/tester/run&quot;
+$line = Get-Content -LiteralPath &#x27;.\browser-run.headers.txt&#x27; | Where-Object { $_ -match &#x27;^Location:&#x27; } | Select-Object -Last 1
+if (-not $line) { throw &#x27;No redirect returned; inspect browser-run-redirect.html and headers.&#x27; }
+$location = ($line -replace &#x27;^Location:\s*&#x27;, &#x27;&#x27;).Trim()
+$runId = [regex]::Match($location, &#x27;[?&amp;]run=([0-9a-f]{32})&#x27;).Groups[1].Value
+if (-not $runId) { throw &#x27;No valid browser run ID returned.&#x27; }
+$browserRunUrl = [Uri]::new([Uri]&quot;$base/&quot;, $location).AbsoluteUri
+curl.exe --fail --silent --show-error --max-time 20 --output browser-tester-status.html &quot;$browserRunUrl&quot;
+curl.exe --fail --silent --show-error --max-time 20 --output browser-tester-report.json &quot;$base/tester/report/$runId&quot;</code></pre></div>
+<h3 id="unix-launch-and-export-the-html-tester">Unix launch and export the HTML tester</h3>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --silent --show-error --max-time 20 --data &#x27;mode=quick&#x27; --dump-header browser-run.headers.txt --output browser-run-redirect.html --write-out &#x27;HTTP %{http_code}\n&#x27; &quot;$BASE/tester/run&quot;
+RUN_ID=$(python3 -c &#x27;import pathlib,re; text=pathlib.Path(&quot;browser-run.headers.txt&quot;).read_text(); print(re.search(r&quot;[?&amp;]run=([0-9a-f]{32})&quot;,text).group(1))&#x27;) || exit 1
+curl --fail --silent --show-error --max-time 20 --output browser-tester-status.html &quot;$BASE/tester?run=$RUN_ID&quot;
+curl --fail --silent --show-error --max-time 20 --output browser-tester-report.json &quot;$BASE/tester/report/$RUN_ID&quot;
+python3 -m json.tool browser-tester-report.json</code></pre></div>
+<p>The first report may still have <code>status: running</code>. Repeat the two GET requests about every two seconds, with an overall client deadline of about 210 seconds. Stop on <code>passed</code>, <code>failed</code>, or <code>error</code>. A completed report contains <code>report.tests_run</code>, <code>report.failures</code>, <code>report.errors</code>, <code>report.skipped</code>, and <code>report.successful</code>. This browser tester checks installed server code in an isolated subprocess; the separate API tester also exercises its target over HTTP.</p>
+<h2 id="api-endpoint-reference">API endpoint reference</h2>
+<p>All paths below are relative to the website root. GET responses are JSON except for the binary job result.</p>
+<div class="table-wrap"><table><thead><tr><th>Method</th><th>Path</th><th>Request</th><th>Successful response</th></tr></thead><tbody><tr><td>GET</td><td><code>/system/health</code></td><td>None</td><td>200 <code>status</code></td></tr><tr><td>POST</td><td><code>/system/watermark-jobs</code></td><td>Multipart <code>file</code>, optional <code>payload</code></td><td>202 job JSON and <code>Location</code> header</td></tr><tr><td>GET</td><td><code>/system/watermark-jobs/{jobId}</code></td><td>ID from creation</td><td>200 job state; completed includes <code>resultUrl</code></td></tr><tr><td>GET</td><td><code>/system/watermark-jobs/{jobId}/result</code></td><td>Same job and session context</td><td>200 binary attachment in original format</td></tr><tr><td>POST</td><td><code>/system/detect</code></td><td>Multipart <code>file</code></td><td>200 <code>detected</code>, <code>confidence</code>, <code>mediaKind</code>, <code>payload</code></td></tr><tr><td>POST</td><td><code>/system/test/setup</code></td><td>JSON <code>session_id</code>, empty <code>setup</code></td><td>201 same session ID</td></tr><tr><td>GET</td><td><code>/system/test/report</code></td><td>Query <code>session_id</code></td><td>200 system coverage metadata</td></tr><tr><td>POST</td><td><code>/tester/test/setup</code></td><td>JSON <code>target_url</code></td><td>201 newly generated session ID</td></tr><tr><td>POST</td><td><code>/tester/test/run</code></td><td>JSON <code>session_id</code></td><td>200 report, even if individual cases fail</td></tr><tr><td>GET</td><td><code>/tester/test/report</code></td><td>Query <code>session_id</code></td><td>200 stored report after completion/abort</td></tr></tbody></table></div>
+<p>Both services publish HTML API documentation and JSON schemas:</p>
+<div class="table-wrap"><table><thead><tr><th>Service</th><th>Swagger HTML</th><th>ReDoc HTML</th><th>OpenAPI JSON</th></tr></thead><tbody><tr><td>System</td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/docs">/system/docs</a></td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/redoc">/system/redoc</a></td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/openapi.json">/system/openapi.json</a></td></tr><tr><td>Tester</td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/docs">/tester/docs</a></td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/redoc">/tester/redoc</a></td><td><a href="http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/openapi.json">/tester/openapi.json</a></td></tr></tbody></table></div>
+<p>All six returned HTTP 200; both <code>/docs/oauth2-redirect</code> pages also returned HTML 200. Interactive Swagger/ReDoc rendering depends on external CDN JavaScript. The browser automation tool blocked access to the live URL, so visual rendering and interactive controls were not verified in that browser. HTTP HTML retrieval, form submissions, redirects, and result bodies were verified independently.</p>
+<p>Download a fresh schema snapshot:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl.exe --fail --silent --show-error --max-time 20 --output live-system.openapi.json &quot;$system/openapi.json&quot;
+curl.exe --fail --silent --show-error --max-time 20 --output live-tester.openapi.json &quot;$tester/openapi.json&quot;</code></pre></div>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --fail --silent --show-error --max-time 20 --output live-system.openapi.json &quot;$SYSTEM/openapi.json&quot;
+curl --fail --silent --show-error --max-time 20 --output live-tester.openapi.json &quot;$TESTER/openapi.json&quot;</code></pre></div>
+<p>The bundled importable system schema repairs three malformed nullable type entries in the live schema: literal JSON <code>null</code> in a <code>type</code> array becomes the JSON Schema string <code>&quot;null&quot;</code>. Both bundled schemas set absolute deployed server URLs. <code>x-export-metadata</code> records these changes and the original hashes. Raw live responses remain available under <code>evidence/responses/</code>.</p>
+<h2 id="errors-timeouts-and-troubleshooting">Errors timeouts and troubleshooting</h2>
+<div class="table-wrap"><table><thead><tr><th>Observation</th><th>Meaning and next action</th></tr></thead><tbody><tr><td>HTTP 202 on job creation</td><td>Accepted. Save the job ID and poll before downloading.</td></tr><tr><td>HTTP 400</td><td>Missing/wrong field, invalid JSON/media, or payload longer than 64 characters. Read the error body.</td></tr><tr><td>HTTP 403 from tester setup</td><td>Target URL is outside <code>POD_SYSTEM_URLS</code>. An operator must configure the exact allowed system base.</td></tr><tr><td>HTTP 404 on <code>/system/</code> or <code>/tester/</code></td><td>Remove the trailing slash to access the HTML page.</td></tr><tr><td>HTTP 404 on a job/session</td><td>Unknown ID or mismatched session header. Use the saved ID and original context.</td></tr><tr><td>HTTP 409 on result download</td><td>Job is pending or failed. Poll and inspect <code>status</code> and <code>error</code>.</td></tr><tr><td>HTTP 409 on tester report</td><td>Suite is not finished. Retry the GET after a short delay.</td></tr><tr><td>HTTP 409 on tester run</td><td>The session already started a suite. Retrieve its report; create a new session for another run.</td></tr><tr><td>HTTP 413</td><td>Upload exceeds an application/proxy body limit. Reduce the file size.</td></tr><tr><td>HTTP 415</td><td>The API does not accept this media format. Use PNG, JPEG, WAV, MP3, or MP4.</td></tr><tr><td>HTTP 500 on tester run</td><td>Suite aborted. GET its stored report using the same session ID.</td></tr><tr><td>curl exit 6 or HTTP 000</td><td>DNS, network, or connection failure; no HTTP success occurred.</td></tr><tr><td>curl exit 28</td><td>Request timed out. A remote job or tester run may continue; check its saved ID.</td></tr><tr><td>JSON/HTML saved as a media file</td><td>A failed response was saved. Inspect HTTP status and content type before using output.</td></tr><tr><td>Browser download differs or disappears</td><td>Shared per-process state or a different worker/instance. Switch to the job API.</td></tr><tr><td>Detector disagrees with another workflow</td><td>Match <code>/system/detect</code> to API output and <code>/detection</code> to browser output.</td></tr></tbody></table></div>
+<p>For diagnosis, remove <code>--fail</code> and use <code>--include</code> to see a server error body:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl.exe --silent --show-error --include --max-time 20 &quot;$system/watermark-jobs/unknown-id&quot;</code></pre></div>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>curl --silent --show-error --include --max-time 20 &quot;$SYSTEM/watermark-jobs/unknown-id&quot;</code></pre></div>
+<p>GET polls can be repeated with a deadline. Do not automatically retry job creation, tester setup, or tester run after a timeout: a request may already have created state. Keep any returned IDs and inspect reports first. A server&#x27;s 200 response is not proof of a passing suite, and 202 is not proof that a job completed.</p>
+<p>The provided HTTP endpoint worked. An HTTPS connection to the same hostname timed out during an eight-second connection attempt; TLS availability was not established. These examples therefore use the verified <code>http://</code> URL. Use non-sensitive media on this plaintext endpoint. The tested calls required no credentials. No AWS deployment or server configuration was changed.</p>
+<h2 id="verification-scope-and-agent-instructions">Verification scope and agent instructions</h2>
+<p>Live test requests used small synthetic samples. Direct API upload/download/detection checks covered PNG, JPEG, WAV, MP3, and MP4, including unmarked negatives, marked positives, and recovered payloads. Browser insertion/download/detection was independently checked with PNG. The browser full tester reported 21 passing groups covering its installed media/web suite; this is not equivalent to independently uploading all 14 formats through the public browser endpoints.</p>
+<p>The verification did not establish maximum-size transfer behavior, load/concurrency behavior, multi-instance persistence, external-team interoperability, or visual browser rendering. The Bash client completed a live run under Git Bash with a Python command adapter; native Linux and macOS execution was not tested. Bash syntax and all embedded Python blocks were checked. The PowerShell script passed syntax and argument-escaping checks; local policy blocked <code>.ps1</code> execution. No backend changes were needed for the verified workflows.</p>
+<p>For an AI agent:</p>
+<ol><li>Read <code>agent-guide.json</code>, then select the system API or browser protocol explicitly.</li><li>Use the absolute server in the corresponding OpenAPI file. Its paths are relative to <code>/system</code> or <code>/tester</code>; do not add that prefix twice.</li><li>For API watermarking, upload once, retain <code>id</code> and <code>Location</code>, poll to <code>completed</code>, resolve <code>resultUrl</code> against the website origin, download, and verify <code>detected</code> and <code>payload</code>.</li><li>Omit <code>X-Test-Session-Id</code> consistently for standalone jobs, or reuse the same prepared session on every operation.</li><li>Treat state-changing POST timeouts as uncertain. Bound polling, preserve error bodies, and inspect report outcomes.</li><li>Use the job API for concurrent tasks. Do not assume shared browser <code>/download</code> belongs to your task.</li><li>Keep response status, JSON booleans, null values, and numeric coverage distinct. Do not infer detection from a static HTML result URL.</li><li>Refer to saved evidence as a dated observation. Recheck health and required routes before a new run.</li></ol>
+<p>The saved main verification took place around <strong>11:35 AM America/Indianapolis on November 21, 2026</strong> (16:35 UTC). Request records preserve client UTC timestamps and server <code>Date</code> headers, which differ by several seconds. Request bodies contain only generated media and test labels. The full browser tester run ID and API session ID are retained in the evidence to make their results traceable.</p><p class="footer">Local export • No external styles, fonts, or scripts are required to read this guide.</p></main></div><script>document.querySelectorAll(".copy").forEach(button=>button.addEventListener("click",async()=>{const text=button.closest(".code-block").querySelector("code").textContent;try{await navigator.clipboard.writeText(text);button.textContent="Copied";}catch(error){const box=document.createElement("textarea");box.value=text;document.body.appendChild(box);box.select();document.execCommand("copy");box.remove();button.textContent="Copied";}setTimeout(()=>button.textContent="Copy commands",1600);}));</script></body></html>

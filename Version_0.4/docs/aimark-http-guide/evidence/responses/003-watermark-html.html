@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Watermark Mode | AI Watermarking</title>
+    <link rel="stylesheet" href="/assets/style.css">
+    
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <header class="site-header">
+        <a href="/system" class="brand" aria-label="AI Watermarking home">
+            <span class="brand-mark">AI</span>
+            <span>Watermarking</span>
+        </a>
+        
+        <nav class="mode-nav" aria-label="Service modes">
+            <a href="/system" class="button button--nav" aria-current="page">Watermark mode</a>
+            <a href="/detection" class="button button--nav" >Detection mode</a>
+            <a href="/tester" class="button button--nav" >Automatic tester</a>
+        </nav>
+    </header>
+    <main id="main-content" class="page-shell">
+        
+<section class="panel panel--intro">
+    <h2>AI Watermarking Tool</h2>
+    <p class="mode-label">Watermark mode</p>
+    <p>This open-source software is intended as a tool to assist with the labeling and identification of Generative AI outputs.</p>
+    <p>Supported file types are listed below:</p>
+    <div class="button-row">
+        <a><span class="brand-mark-light">Image - png, jpeg</span></a>
+        <a><span class="brand-mark-light">Audio - m4a, mp3, wav</span></a>
+        <a><span class="brand-mark-light">Video - mp4, avi, mov, mpeg-2</span></a>
+    </div>
+</section>
+<section class="panel">
+    <form action="/insert_submit" method="POST" enctype="multipart/form-data">
+        <div class="field">
+            <label for="user-file">Choose a file to watermark:</label>
+            <input type="file" id="user-file" name="user-file" required>
+        </div>
+        <button type="submit" class="button">Add watermark</button>
+    </form>
+</section>
+
+    </main>
+    <footer class="site-footer">Background image: Pawel Czerwinski</footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+{
+  "at_utc": "2026-11-21T17:10:05.541394+00:00",
+  "setup_request": {
+    "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/",
+    "profile": "companion-survey-v1"
+  },
+  "setup_status": 201,
+  "setup": {
+    "session_id": "680c6f51-b33d-4382-98f3-908361adf8a0"
+  },
+  "run_status": 200,
+  "run": {
+    "session_id": "680c6f51-b33d-4382-98f3-908361adf8a0",
+    "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+    "results": [
+      {
+        "test_id": "health",
+        "outcome": "pass",
+        "message": "Health endpoint returned HTTP 200 with a status."
+      },
+      {
+        "test_id": "roundtrip-png",
+        "outcome": "pass",
+        "message": "Clean PNG tested negative; its marked download decoded as PNG and recovered the independent survey payload."
+      },
+      {
+        "test_id": "roundtrip-jpeg",
+        "outcome": "pass",
+        "message": "Clean JPEG tested negative; its marked download decoded as JPEG and recovered the independent survey payload."
+      },
+      {
+        "test_id": "roundtrip-wav",
+        "outcome": "pass",
+        "message": "Clean WAV tested negative; its marked download decoded as WAV and recovered its audio marker (no custom-text assertion). The compatibility profile accepts audio/wav or audio/x-wav."
+      },
+      {
+        "test_id": "roundtrip-mp3",
+        "outcome": "pass",
+        "message": "Clean MP3 tested negative; its marked download decoded as MP3 and recovered its audio marker (no custom-text assertion)."
+      },
+      {
+        "test_id": "roundtrip-mp4",
+        "outcome": "pass",
+        "message": "Clean MP4 tested negative; its marked download decoded as MP4 and recovered the independent survey payload."
+      },
+      {
+        "test_id": "independent-jobs",
+        "outcome": "pass",
+        "message": "Two companion PNG jobs retained distinct IDs and their independent survey payloads."
+      },
+      {
+        "test_id": "malformed-upload",
+        "outcome": "fail",
+        "message": "Create companion job with duplicate status fields returned HTTP 202; expected 400."
+      },
+      {
+        "test_id": "unsupported-media",
+        "outcome": "pass",
+        "message": "Both companion upload routes rejected GIF with HTTP 415 and a project error."
+      },
+      {
+        "test_id": "unknown-job",
+        "outcome": "pass",
+        "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+      }
+    ],
+    "coverage": {
+      "code": {
+        "covered": null,
+        "total": null,
+        "basis": "Source lines; target instrumentation unavailable (watermark_service does not measure code coverage yet)"
+      },
+      "component": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API does not enumerate components or their exercise rules."
+      },
+      "system": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+      }
+    },
+    "profile": "companion-survey-v1",
+    "profile_description": "The companion's observed survey image/video and fixed audio protocol. This profile does not establish optional-text YAML conformance."
+  },
+  "report_status": 200,
+  "report": {
+    "session_id": "680c6f51-b33d-4382-98f3-908361adf8a0",
+    "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+    "results": [
+      {
+        "test_id": "health",
+        "outcome": "pass",
+        "message": "Health endpoint returned HTTP 200 with a status."
+      },
+      {
+        "test_id": "roundtrip-png",
+        "outcome": "pass",
+        "message": "Clean PNG tested negative; its marked download decoded as PNG and recovered the independent survey payload."
+      },
+      {
+        "test_id": "roundtrip-jpeg",
+        "outcome": "pass",
+        "message": "Clean JPEG tested negative; its marked download decoded as JPEG and recovered the independent survey payload."
+      },
+      {
+        "test_id": "roundtrip-wav",
+        "outcome": "pass",
+        "message": "Clean WAV tested negative; its marked download decoded as WAV and recovered its audio marker (no custom-text assertion). The compatibility profile accepts audio/wav or audio/x-wav."
+      },
+      {
+        "test_id": "roundtrip-mp3",
+        "outcome": "pass",
+        "message": "Clean MP3 tested negative; its marked download decoded as MP3 and recovered its audio marker (no custom-text assertion)."
+      },
+      {
+        "test_id": "roundtrip-mp4",
+        "outcome": "pass",
+        "message": "Clean MP4 tested negative; its marked download decoded as MP4 and recovered the independent survey payload."
+      },
+      {
+        "test_id": "independent-jobs",
+        "outcome": "pass",
+        "message": "Two companion PNG jobs retained distinct IDs and their independent survey payloads."
+      },
+      {
+        "test_id": "malformed-upload",
+        "outcome": "fail",
+        "message": "Create companion job with duplicate status fields returned HTTP 202; expected 400."
+      },
+      {
+        "test_id": "unsupported-media",
+        "outcome": "pass",
+        "message": "Both companion upload routes rejected GIF with HTTP 415 and a project error."
+      },
+      {
+        "test_id": "unknown-job",
+        "outcome": "pass",
+        "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+      }
+    ],
+    "coverage": {
+      "code": {
+        "covered": null,
+        "total": null,
+        "basis": "Source lines; target instrumentation unavailable (watermark_service does not measure code coverage yet)"
+      },
+      "component": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API does not enumerate components or their exercise rules."
+      },
+      "system": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+      }
+    },
+    "profile": "companion-survey-v1",
+    "profile_description": "The companion's observed survey image/video and fixed audio protocol. This profile does not establish optional-text YAML conformance."
+  }
+}

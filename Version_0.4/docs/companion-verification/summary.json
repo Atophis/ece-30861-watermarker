@@ -1,0 +1,97 @@
+{
+  "format": "aimark-companion-comparison-v1",
+  "date": "2026-11-21",
+  "results": [
+    {
+      "label": "AIMArk",
+      "profile": "text-v1",
+      "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+      "counts": {
+        "pass": 15,
+        "fail": 0,
+        "error": 0,
+        "skip": 0
+      },
+      "report_file": "aimark-expanded.json"
+    },
+    {
+      "label": "Companion supplied contract",
+      "profile": "text-v1",
+      "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+      "counts": {
+        "pass": 7,
+        "fail": 8,
+        "error": 0,
+        "skip": 0
+      },
+      "report_file": "companion-expanded-strict.json"
+    },
+    {
+      "label": "Companion compatibility",
+      "profile": "companion-survey-v1",
+      "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+      "counts": {
+        "pass": 13,
+        "fail": 2,
+        "error": 0,
+        "skip": 0
+      },
+      "report_file": "companion-expanded.json"
+    }
+  ],
+  "local_regressions": {
+    "tests_run": 74,
+    "successful": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "local_browser_regressions": {
+    "mode": "full",
+    "completed_at_utc": "2026-11-21T18:07:36.725075+00:00",
+    "project_directory": "C:\\Users\\PNF40\\.vscode\\ece-30861\\Version_0.4",
+    "successful": true,
+    "tests_run": 21,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "elapsed_seconds": 11.293,
+    "failure_details": []
+  },
+  "latest_affected_cli_checks": {
+    "tests_run": 10,
+    "successful": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "deployed_aimark_tester": {
+    "companion_setup_status": 403,
+    "observed_at_server_utc": "2026-11-21T17:00:22Z",
+    "body": {
+      "message": "The system base URL is outside the configured pod targets.",
+      "source": "tester"
+    },
+    "updated_source_deployed": false
+  },
+  "remaining_companion_check_failure": "Duplicate ai_status fields and multiple-file uploads were accepted; the checks expect HTTP400.",
+  "protocol_distinction": "The companion-survey-v1 pass/fail results do not establish optional-text conformance. The expanded supplied-contract suite returned7pass8fail.",
+  "same_test_ids": [
+    "health",
+    "roundtrip-png",
+    "roundtrip-jpeg",
+    "roundtrip-wav",
+    "roundtrip-mp3",
+    "roundtrip-mp4",
+    "independent-jobs",
+    "malformed-upload",
+    "unsupported-media",
+    "unknown-job",
+    "empty-upload",
+    "corrupt-image",
+    "multiple-files",
+    "mismatched-image-format",
+    "repeatable-download"
+  ],
+  "inspection_session_opened": false
+}

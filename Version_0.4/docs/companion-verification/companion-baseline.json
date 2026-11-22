@@ -1,0 +1,157 @@
+{
+  "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/",
+  "at_utc": "2026-11-21T17:02:08.102888+00:00",
+  "suite": "original optional-text ten-case suite",
+  "setup_status": 201,
+  "setup": {
+    "session_id": "cd9c0e1d-e338-4638-b043-fd057d604235"
+  },
+  "run_status": 200,
+  "run": {
+    "session_id": "cd9c0e1d-e338-4638-b043-fd057d604235",
+    "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+    "results": [
+      {
+        "test_id": "health",
+        "outcome": "pass",
+        "message": "Health endpoint returned HTTP 200 with a status."
+      },
+      {
+        "test_id": "roundtrip-png",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-jpeg",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-wav",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-mp3",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-mp4",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "independent-jobs",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "malformed-upload",
+        "outcome": "pass",
+        "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+      },
+      {
+        "test_id": "unsupported-media",
+        "outcome": "pass",
+        "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+      },
+      {
+        "test_id": "unknown-job",
+        "outcome": "pass",
+        "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+      }
+    ],
+    "coverage": {
+      "code": {
+        "covered": null,
+        "total": null,
+        "basis": "Source lines; target instrumentation unavailable (watermark_service does not measure code coverage yet)"
+      },
+      "component": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API does not enumerate components or their exercise rules."
+      },
+      "system": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+      }
+    }
+  },
+  "report_status": 200,
+  "report": {
+    "session_id": "cd9c0e1d-e338-4638-b043-fd057d604235",
+    "target_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+    "results": [
+      {
+        "test_id": "health",
+        "outcome": "pass",
+        "message": "Health endpoint returned HTTP 200 with a status."
+      },
+      {
+        "test_id": "roundtrip-png",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-jpeg",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-wav",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-mp3",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "roundtrip-mp4",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "independent-jobs",
+        "outcome": "fail",
+        "message": "Create job returned HTTP 400; expected 202."
+      },
+      {
+        "test_id": "malformed-upload",
+        "outcome": "pass",
+        "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+      },
+      {
+        "test_id": "unsupported-media",
+        "outcome": "pass",
+        "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+      },
+      {
+        "test_id": "unknown-job",
+        "outcome": "pass",
+        "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+      }
+    ],
+    "coverage": {
+      "code": {
+        "covered": null,
+        "total": null,
+        "basis": "Source lines; target instrumentation unavailable (watermark_service does not measure code coverage yet)"
+      },
+      "component": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API does not enumerate components or their exercise rules."
+      },
+      "system": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+      }
+    }
+  }
+}

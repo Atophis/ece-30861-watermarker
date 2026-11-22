@@ -1,7 +1,7 @@
 openapi: 3.1.1
 info:
   title: AI Media Watermarking Cross-Team Tester
-  version: 0.4.0
+  version: 0.4.2
 servers:
   - url: http://127.0.0.1:8001
     description: Standalone local FastAPI tester
@@ -18,6 +18,15 @@ paths:
               required: [target_url]
               properties:
                 target_url: {type: string, format: uri}
+                profile:
+                  type: string
+                  enum: [text-v1, companion-survey-v1]
+                  default: text-v1
+                  description: >-
+                    text-v1 runs the original optional-text contract unchanged.
+                    companion-survey-v1 explicitly tests the companion's observed
+                    survey image/video and fixed audio protocol, with a 120-second
+                    run budget. A pass is not optional-text YAML conformance.
       responses:
         '201':
           description: Target is ready
@@ -27,7 +36,7 @@ paths:
         default: {$ref: '#/components/responses/Error'}
   /test/run:
     post:
-      summary: Run the suite once and store its final report
+      summary: Run the fifteen-case suite once and store its final report
       requestBody:
         required: true
         content:
@@ -111,6 +120,11 @@ components:
       properties:
         session_id: {type: string, minLength: 1}
         target_url: {type: string, format: uri}
+        profile:
+          type: string
+          enum: [text-v1, companion-survey-v1]
+          description: Persisted suite choice; absent in reports created before profile support.
+        profile_description: {type: string}
         results:
           type: array
           items: {$ref: '#/components/schemas/Result'}

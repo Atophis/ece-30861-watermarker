@@ -1,0 +1,165 @@
+{
+  "schema_version": "1.0",
+  "generated_at_utc": "2026-11-21T17:10:40.732215+00:00",
+  "scope": "Seven system routes: supplied text-v1 contract versus behavior in the saved companion baseline and probes. Read raw results for the complete observations.",
+  "service_bases": {
+    "aimark": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+    "companion": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+    "joining_rule": "Trim a trailing slash and append endpoint paths. Observed companion /watermark-jobs links are service-relative under this compatibility profile; preserve the selected /system base and approved origin."
+  },
+  "profiles": {
+    "text-v1": {
+      "selection": "default",
+      "semantics": "Multipart file plus optional payload text of at most 64 characters. Downloaded output must recover that exact text, or null when omitted."
+    },
+    "companion-survey-v1": {
+      "selection": "explicit opt-in",
+      "semantics": "Images/video use ai_status and repeated ai_tools, checked against independent 14-byte hex vectors. Audio is file-only; detection is checked without claiming a custom-text or survey payload mapping.",
+      "note": "A compatibility profile does not erase the original optional-text failures."
+    }
+  },
+  "baseline": {
+    "file": "companion-baseline.json",
+    "sha256": "22c0ce5de42c1cdb5d27db97064b83c4c44281d848870d40845a5ce89d5ac8ca",
+    "at_utc": "2026-11-21T17:02:08.102888+00:00",
+    "suite": "original optional-text ten-case suite",
+    "setup_http_status": 201,
+    "run_http_status": 200,
+    "counts": {
+      "pass": 4,
+      "fail": 6
+    },
+    "failed_test_ids": [
+      "roundtrip-png",
+      "roundtrip-jpeg",
+      "roundtrip-wav",
+      "roundtrip-mp3",
+      "roundtrip-mp4",
+      "independent-jobs"
+    ],
+    "interpretation": "The original ten-case optional-text suite completed with four passes and six failures. Tester HTTP 200 means suite completion, not that every case passed."
+  },
+  "evidence": [
+    {
+      "file": "companion-probes.json",
+      "sha256": "f0843ab58829f696ed0c861e7cdf9d806c784e7ab9562bc556deedaf5ad6d765",
+      "scope": "Saved HTTP observations, including rejected custom text, accepted image surveys, short audio verification failures, and accepted video processing."
+    },
+    {
+      "file": "companion-provided.openapi.yaml",
+      "sha256": "61fc68df078e46886f3272f58395ccc5d466f74addaee0c2e272b1bdfe01cf45",
+      "scope": "Byte-for-byte supplied specification; duplicate components keys and unquoted null types remain in this original."
+    },
+    {
+      "file": "companion-provided.openapi.json",
+      "normalized_contract_sha256": "704322dc40bd53d9fb41402b18769fa096a7ed154071eea7b5557d271dbb748d",
+      "scope": "Normalized supplied optional-text contract; all internal references resolve. This is not the observed survey contract."
+    }
+  ],
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "text_v1": {
+        "success_status": 200,
+        "response": "JSON service status."
+      },
+      "observed_companion": {
+        "evidence": "Original baseline health case passed."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/watermark-jobs",
+      "text_v1": {
+        "request": "multipart file; optional payload string <=64 characters",
+        "success_status": 202,
+        "response": "Job plus Location header"
+      },
+      "observed_companion": {
+        "custom_text_status": 400,
+        "custom_text_message": "Custom text payload is not supported.",
+        "images_video": "Submit file, ai_status, repeated ai_tools. Survey PNG/JPEG jobs completed in probes; MP4 was accepted and observed processing.",
+        "audio": "Submit file only. Quarter-second silent WAV/MP3 were accepted, then failed watermark verification. The profile uses a longer nonsilent fixture and preserves any resulting failure."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/watermark-jobs/{jobId}",
+      "text_v1": {
+        "success_status": 200,
+        "response": "id, status, mediaKind, createdAt; resultUrl when completed, error when failed",
+        "statuses": [
+          "queued",
+          "processing",
+          "completed",
+          "failed"
+        ]
+      },
+      "observed_companion": {
+        "evidence": "Same lifecycle observed: PNG/JPEG completed, short audio failed, MP4 processing recorded.",
+        "note": "Acceptance alone does not prove successful media processing."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/watermark-jobs/{jobId}/result",
+      "text_v1": {
+        "success_status": 200,
+        "response": "Binary media in original upload format",
+        "other_statuses": {
+          "404": "unknown job",
+          "409": "not ready"
+        }
+      },
+      "observed_companion": {
+        "interface": "Same per-job download shape; shared MIME, media decoding, job-identity, and URL checks remain strict.",
+        "links": "Observed resultUrl begins /watermark-jobs rather than /system/watermark-jobs; compatibility resolution keeps the configured /system base."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/detect",
+      "text_v1": {
+        "request": "multipart file",
+        "success_status": 200,
+        "response": "detected, confidence [0,1], mediaKind, optional recovered custom-text payload"
+      },
+      "observed_companion": {
+        "interface": "Multipart file and JSON detection result.",
+        "profile_assertions": "Images/video must recover independent survey hex vectors. Audio must report detected=true, valid confidence, and correct mediaKind; no audio payload mapping is claimed."
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/test/setup",
+      "text_v1": {
+        "request": "JSON caller-supplied session_id and optional empty setup object",
+        "success_status": 201,
+        "response": "The same session_id"
+      },
+      "observed_companion": {
+        "evidence": "Original baseline and saved probe setup returned 201.",
+        "session_rule": "Keep tester-generated session IDs separate from watermark job IDs and consistently send X-Test-Session-Id on associated project calls."
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/test/report",
+      "text_v1": {
+        "request": "session_id query parameter; no body",
+        "success_status": 200,
+        "response": "session_id and coverage.code with covered, total, basis"
+      },
+      "observed_companion": {
+        "evidence": "Original suite retrieved source-coverage status.",
+        "coverage": "Saved covered and total are null because source instrumentation is unavailable; they are not measured zero coverage."
+      }
+    }
+  ],
+  "limits_and_scope": [
+    "The supplied contract says 100 MB; the local AIMArk implementation uses 100,000,000 file bytes. No live maximum-size companion transfer test is claimed here.",
+    "The supplied contract does not describe the observed survey fields, audio payload semantics, or processing constraints. Those belong to the separately selected companion profile.",
+    "The default optional-text suite stays unchanged. Companion profile success is not text-v1 conformance."
+  ]
+}

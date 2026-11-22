@@ -1,0 +1,77 @@
+{
+  "format": "aimark-supplemental-validation-v1",
+  "observed_date": "2026-11-21",
+  "primary_checks_unchanged": {
+    "checks": 49,
+    "requests": 58
+  },
+  "additional_route_observations": [
+    {
+      "method": "GET",
+      "path": "/system/docs/oauth2-redirect",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "basis": "curl status output; response body not retained"
+    },
+    {
+      "method": "GET",
+      "path": "/tester/docs/oauth2-redirect",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "basis": "curl status output; response body not retained"
+    }
+  ],
+  "https_probe": {
+    "url": "https://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/",
+    "curl_exit": 28,
+    "http_code": "000",
+    "connect_timeout_seconds": 8,
+    "result": "Connection timed out; TLS availability not established"
+  },
+  "browser_visual_probe": {
+    "tool": "Browser Use in-app browser",
+    "result": "net::ERR_BLOCKED_BY_CLIENT",
+    "visual_rendering_verified": false,
+    "http_verification_independent": true
+  },
+  "windows_script": {
+    "syntax_validated": true,
+    "argument_escaping_validated": true,
+    "live_script_file_executed": false,
+    "reason": "Local PowerShell policy disabled .ps1 execution; policy unchanged"
+  },
+  "windows_interactive_commands": {
+    "live_success": true,
+    "flow": [
+      "health",
+      "create job HTTP202",
+      "poll completed",
+      "download",
+      "detect"
+    ],
+    "job_id": "ae66bfeb-1a41-4c52-893a-cac428a6bbe7",
+    "final_detection": {
+      "detected": true,
+      "confidence": 1.0,
+      "mediaKind": "image",
+      "payload": "ECE30861 manual Windows demo"
+    },
+    "response_files_directory": "manual-windows-client-test"
+  },
+  "bash_client": {
+    "syntax_validated": true,
+    "embedded_python_compiled": true,
+    "live_success": true,
+    "host": "Windows Git Bash with bundled Python command adapter and MSYS argument conversion disabled only for the Python adapter",
+    "native_linux_macos_tested": false,
+    "summary_file": "bash-client-test-2/summary.json",
+    "job_id": "d8c2cb51-c0e1-427b-88ff-c640a2175c9c",
+    "result_detection": {
+      "detected": true,
+      "confidence": 1.0,
+      "mediaKind": "image",
+      "payload": "ECE30861 live \"quoted\" cafe"
+    }
+  },
+  "backend_modified": false
+}

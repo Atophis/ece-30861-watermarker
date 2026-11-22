@@ -1,0 +1,2667 @@
+{
+  "base_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com",
+  "checked_at_utc": "2026-11-21T16:36:14.515248+00:00",
+  "scope": "Public HTTP route checks and small synthetic media; no AWS console or large uploads.",
+  "checks": [
+    {
+      "name": "root",
+      "passed": true,
+      "detail": "Expected HTTP 302; received 302"
+    },
+    {
+      "name": "insert-alias",
+      "passed": true,
+      "detail": "Expected HTTP 302; received 302"
+    },
+    {
+      "name": "watermark-html",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "detection-html",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "tester-html",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "found-html",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "not-found-html",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "style-css",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "system-health",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "system-docs",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "system-redoc",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "system-openapi",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "tester-docs",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "tester-redoc",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "tester-openapi",
+      "passed": true,
+      "detail": "Expected HTTP 200; received 200"
+    },
+    {
+      "name": "system-trailing-slash",
+      "passed": true,
+      "detail": "Expected HTTP 404; received 404"
+    },
+    {
+      "name": "tester-trailing-slash",
+      "passed": true,
+      "detail": "Expected HTTP 404; received 404"
+    },
+    {
+      "name": "unknown-job",
+      "passed": true,
+      "detail": "Expected HTTP 404; received 404"
+    },
+    {
+      "name": "unknown-job-result",
+      "passed": true,
+      "detail": "Expected HTTP 404; received 404"
+    },
+    {
+      "name": "api-original-unmarked-png",
+      "passed": true,
+      "detail": "Synthetic original must not contain the API metadata marker"
+    },
+    {
+      "name": "api-submit-png",
+      "passed": true,
+      "detail": "Job creation must return 202"
+    },
+    {
+      "name": "api-completed-png",
+      "passed": true,
+      "detail": "{'id': '72252cbe-b1d9-4e73-ba8a-9d14e78626ca', 'status': 'completed', 'mediaKind': 'image', 'createdAt': '2026-11-21T16:35:16.996585+00:00', 'resultUrl': '/system/watermark-jobs/72252cbe-b1d9-4e73-ba8a-9d14e78626ca/result'}"
+    },
+    {
+      "name": "api-round-trip-png",
+      "passed": true,
+      "detail": "{'detected': True, 'confidence': 1.0, 'mediaKind': 'image', 'payload': 'AIMArk verification png'}"
+    },
+    {
+      "name": "api-original-unmarked-jpg",
+      "passed": true,
+      "detail": "Synthetic original must not contain the API metadata marker"
+    },
+    {
+      "name": "api-submit-jpg",
+      "passed": true,
+      "detail": "Job creation must return 202"
+    },
+    {
+      "name": "api-completed-jpg",
+      "passed": true,
+      "detail": "{'id': 'b3d51637-c4d6-4209-8e0f-953410885eb7', 'status': 'completed', 'mediaKind': 'image', 'createdAt': '2026-11-21T16:35:17.362767+00:00', 'resultUrl': '/system/watermark-jobs/b3d51637-c4d6-4209-8e0f-953410885eb7/result'}"
+    },
+    {
+      "name": "api-round-trip-jpg",
+      "passed": true,
+      "detail": "{'detected': True, 'confidence': 1.0, 'mediaKind': 'image', 'payload': 'AIMArk verification jpg'}"
+    },
+    {
+      "name": "api-original-unmarked-wav",
+      "passed": true,
+      "detail": "Synthetic original must not contain the API metadata marker"
+    },
+    {
+      "name": "api-submit-wav",
+      "passed": true,
+      "detail": "Job creation must return 202"
+    },
+    {
+      "name": "api-completed-wav",
+      "passed": true,
+      "detail": "{'id': 'ee3f978b-0b95-47c4-b1dc-042ad1a3f079', 'status': 'completed', 'mediaKind': 'audio', 'createdAt': '2026-11-21T16:35:17.875761+00:00', 'resultUrl': '/system/watermark-jobs/ee3f978b-0b95-47c4-b1dc-042ad1a3f079/result'}"
+    },
+    {
+      "name": "api-round-trip-wav",
+      "passed": true,
+      "detail": "{'detected': True, 'confidence': 1.0, 'mediaKind': 'audio', 'payload': 'AIMArk verification wav'}"
+    },
+    {
+      "name": "api-original-unmarked-mp3",
+      "passed": true,
+      "detail": "Synthetic original must not contain the API metadata marker"
+    },
+    {
+      "name": "api-submit-mp3",
+      "passed": true,
+      "detail": "Job creation must return 202"
+    },
+    {
+      "name": "api-completed-mp3",
+      "passed": true,
+      "detail": "{'id': '47cdbe05-e603-44aa-8787-1d0c9c874193', 'status': 'completed', 'mediaKind': 'audio', 'createdAt': '2026-11-21T16:35:18.390781+00:00', 'resultUrl': '/system/watermark-jobs/47cdbe05-e603-44aa-8787-1d0c9c874193/result'}"
+    },
+    {
+      "name": "api-round-trip-mp3",
+      "passed": true,
+      "detail": "{'detected': True, 'confidence': 1.0, 'mediaKind': 'audio', 'payload': 'AIMArk verification mp3'}"
+    },
+    {
+      "name": "api-original-unmarked-mp4",
+      "passed": true,
+      "detail": "Synthetic original must not contain the API metadata marker"
+    },
+    {
+      "name": "api-submit-mp4",
+      "passed": true,
+      "detail": "Job creation must return 202"
+    },
+    {
+      "name": "api-completed-mp4",
+      "passed": true,
+      "detail": "{'id': '724494d1-4442-4e7e-a1e9-ca617c1a141e', 'status': 'completed', 'mediaKind': 'video', 'createdAt': '2026-11-21T16:35:18.769327+00:00', 'resultUrl': '/system/watermark-jobs/724494d1-4442-4e7e-a1e9-ca617c1a141e/result'}"
+    },
+    {
+      "name": "api-round-trip-mp4",
+      "passed": true,
+      "detail": "{'detected': True, 'confidence': 1.0, 'mediaKind': 'video', 'payload': 'AIMArk verification mp4'}"
+    },
+    {
+      "name": "browser-original-negative",
+      "passed": true,
+      "detail": "Expect 303 /detection/not-found"
+    },
+    {
+      "name": "browser-submit-html",
+      "passed": true,
+      "detail": "Successful upload should render HTML"
+    },
+    {
+      "name": "browser-round-trip",
+      "passed": true,
+      "detail": "Expect marked download and 303 /detection/found"
+    },
+    {
+      "name": "api-unsupported",
+      "passed": true,
+      "detail": "Unsupported file -> 415"
+    },
+    {
+      "name": "api-long-payload",
+      "passed": true,
+      "detail": "65-character payload -> 400"
+    },
+    {
+      "name": "system-test-session",
+      "passed": true,
+      "detail": "System test setup + coverage report reachable"
+    },
+    {
+      "name": "tester-setup",
+      "passed": true,
+      "detail": "Tester setup must prepare an approved target"
+    },
+    {
+      "name": "tester-run-report",
+      "passed": true,
+      "detail": "Retrieve report even after a failed/aborted run"
+    },
+    {
+      "name": "browser-tester-start",
+      "passed": true,
+      "detail": "Expected 303 redirect after browser tester start"
+    },
+    {
+      "name": "browser-tester-passed",
+      "passed": true,
+      "detail": "{'completed_at_utc': '2026-11-21T16:35:32.984589+00:00', 'elapsed_seconds': 11.52, 'errors': 0, 'failure_details': [], 'failures': 0, 'mode': 'full', 'project_directory': '/var/app/current', 'skipped': 0, 'successful': True, 'tests_run': 21}"
+    }
+  ],
+  "requests": [
+    {
+      "label": "root",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/",
+      "status": 302,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "201",
+        "Connection": "close",
+        "Location": "/system"
+      },
+      "bytes": 201,
+      "sha256": "b01fc3efd5261c3f47f28aad686021ecb9a8b31343e3c7988fe898bed74f7497",
+      "elapsed_seconds": 0.141,
+      "recorded_at_utc": "2026-11-21T16:35:09.520145+00:00",
+      "response_file": "responses/001-root.html"
+    },
+    {
+      "label": "insert-alias",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/insert",
+      "status": 302,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "201",
+        "Connection": "close",
+        "Location": "/system"
+      },
+      "bytes": 201,
+      "sha256": "b01fc3efd5261c3f47f28aad686021ecb9a8b31343e3c7988fe898bed74f7497",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:09.581507+00:00",
+      "response_file": "responses/002-insert-alias.html"
+    },
+    {
+      "label": "watermark-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "2008",
+        "Connection": "close"
+      },
+      "bytes": 2008,
+      "sha256": "677dbe92060fcd5e967ab7fa9f6c04d992ec4c53057727587d0b2afb644ce898",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:09.640769+00:00",
+      "response_file": "responses/003-watermark-html.html"
+    },
+    {
+      "label": "detection-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/detection",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1949",
+        "Connection": "close"
+      },
+      "bytes": 1949,
+      "sha256": "1dad5f90460228658e6baaa71084fa398d8f0512315e8a00ded4b84a100c4982",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:09.703075+00:00",
+      "response_file": "responses/004-detection-html.html"
+    },
+    {
+      "label": "tester-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "2489",
+        "Connection": "close",
+        "Cache-Control": "no-store"
+      },
+      "bytes": 2489,
+      "sha256": "b353ea57fda69d7b6b900ba773ae191f9a28b6abe0f2512ff9dd21ef9239c877",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:09.765973+00:00",
+      "response_file": "responses/005-tester-html.html"
+    },
+    {
+      "label": "found-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/detection/found",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1841",
+        "Connection": "close"
+      },
+      "bytes": 1841,
+      "sha256": "897368902fd1f3d62d89172e5d2e122a765951e7dfeb60c4de4870aea07a2b19",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:09.834472+00:00",
+      "response_file": "responses/006-found-html.html"
+    },
+    {
+      "label": "not-found-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/detection/not-found",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1836",
+        "Connection": "close"
+      },
+      "bytes": 1836,
+      "sha256": "f998d988210cce4ad3ee347af4695f60e6b315e0576318bf330d006388c1d581",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:09.902652+00:00",
+      "response_file": "responses/007-not-found-html.html"
+    },
+    {
+      "label": "style-css",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/assets/style.css",
+      "status": 200,
+      "content_type": "text/css; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/css; charset=utf-8",
+        "Content-Length": "5253",
+        "Connection": "close",
+        "Content-Disposition": "inline; filename=style.css",
+        "Last-Modified": "Fri, 30 Oct 2026 18:06:31 GMT",
+        "Cache-Control": "no-cache",
+        "Etag": "\"1793383591.0-5253-3542813876\"",
+        "Accept-Ranges": "bytes"
+      },
+      "bytes": 5253,
+      "sha256": "6aa94e7d467568b0798861a424e502fcffab5a6f7d60b19de1fa6b709c3d502d",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:09.967192+00:00",
+      "response_file": "responses/008-style-css.bin"
+    },
+    {
+      "label": "system-health",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/health",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "15",
+        "Connection": "close"
+      },
+      "bytes": 15,
+      "sha256": "a29ee2b15c494311c52521766e44af56a3ad2248e7a8ab465e5206463c13d288",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:10.036063+00:00",
+      "response_file": "responses/009-system-health.json",
+      "json": {
+        "status": "ok"
+      }
+    },
+    {
+      "label": "system-docs",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/docs",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1038",
+        "Connection": "close"
+      },
+      "bytes": 1038,
+      "sha256": "a57462c485106f953b6b83e739656b5e73bf1151d4ebf5804fba6adff64845d7",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:10.097393+00:00",
+      "response_file": "responses/010-system-docs.html"
+    },
+    {
+      "label": "system-redoc",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/redoc",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "913",
+        "Connection": "close"
+      },
+      "bytes": 913,
+      "sha256": "ff9c1aefd8660673fb37bbe20f7f7b8efe5fc5bdc889d99329083ce99db8d00a",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:10.159494+00:00",
+      "response_file": "responses/011-system-redoc.html"
+    },
+    {
+      "label": "system-openapi",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/openapi.json",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "8867",
+        "Connection": "close"
+      },
+      "bytes": 8867,
+      "sha256": "14c78623623449d74dc371a81ff61903b4b877f009835c17c576f21549b0e6be",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:10.223673+00:00",
+      "response_file": "responses/012-system-openapi.json",
+      "json": {
+        "openapi": "3.1.0",
+        "info": {
+          "title": "AI Media Watermarking API",
+          "version": "0.1.0",
+          "description": "Embeds invisible watermarks into AI-generated images, audio, and video,\nand detects those watermarks later.\n\nExpected behavior (useful as test cases):\n- A file uploaded to /watermark-jobs and downloaded from its /result\n  endpoint MUST be reported as `detected: true` by /detect.\n- The payload returned by /detect MUST match the payload supplied\n  when the watermark was embedded.\n- A file that was never watermarked SHOULD return `detected: false`.\n- Unsupported file types MUST return 415; files over the size limit MUST return 413.\n"
+        },
+        "servers": [
+          {
+            "url": "/system"
+          },
+          {
+            "url": ".",
+            "description": "The system service at this deployment"
+          }
+        ],
+        "tags": [
+          {
+            "name": "Watermarking",
+            "description": "Embed watermarks into media"
+          },
+          {
+            "name": "Detection",
+            "description": "Check media for watermarks"
+          },
+          {
+            "name": "System",
+            "description": "Service status"
+          }
+        ],
+        "paths": {
+          "/health": {
+            "get": {
+              "tags": [
+                "System"
+              ],
+              "summary": "Check that the service is running",
+              "operationId": "getHealth",
+              "parameters": [
+                {
+                  "$ref": "#/components/parameters/TestSessionId"
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Service is up",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "properties": {
+                          "status": {
+                            "type": "string",
+                            "example": "ok"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/watermark-jobs": {
+            "post": {
+              "tags": [
+                "Watermarking"
+              ],
+              "summary": "Upload a media file to be watermarked",
+              "description": "Starts a watermarking job. Processing happens in the background\nbecause video and long audio can take a while. Poll the returned\njob until its status is `completed`, then download the result.\n",
+              "operationId": "createWatermarkJob",
+              "parameters": [
+                {
+                  "$ref": "#/components/parameters/TestSessionId"
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "multipart/form-data": {
+                    "schema": {
+                      "$ref": "#/components/schemas/WatermarkRequest"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "202": {
+                  "description": "Job accepted and queued",
+                  "headers": {
+                    "Location": {
+                      "description": "URL of the new job",
+                      "schema": {
+                        "type": "string",
+                        "example": "/watermark-jobs/3f2a9c1e-7b4d-4e8a-9f10-2c5d6e7f8a9b"
+                      }
+                    }
+                  },
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Job"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "$ref": "#/components/responses/BadRequest"
+                },
+                "413": {
+                  "$ref": "#/components/responses/PayloadTooLarge"
+                },
+                "415": {
+                  "$ref": "#/components/responses/UnsupportedMediaType"
+                }
+              }
+            }
+          },
+          "/watermark-jobs/{jobId}": {
+            "get": {
+              "tags": [
+                "Watermarking"
+              ],
+              "summary": "Get the status of a watermarking job",
+              "operationId": "getWatermarkJob",
+              "parameters": [
+                {
+                  "$ref": "#/components/parameters/JobId"
+                },
+                {
+                  "$ref": "#/components/parameters/TestSessionId"
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Current job status",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Job"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "$ref": "#/components/responses/NotFound"
+                }
+              }
+            }
+          },
+          "/watermark-jobs/{jobId}/result": {
+            "get": {
+              "tags": [
+                "Watermarking"
+              ],
+              "summary": "Download the watermarked file",
+              "operationId": "getWatermarkJobResult",
+              "parameters": [
+                {
+                  "$ref": "#/components/parameters/JobId"
+                },
+                {
+                  "$ref": "#/components/parameters/TestSessionId"
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "The watermarked file, in the same format as the upload",
+                  "content": {
+                    "image/png": {
+                      "schema": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    },
+                    "image/jpeg": {
+                      "schema": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    },
+                    "audio/wav": {
+                      "schema": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    },
+                    "audio/mpeg": {
+                      "schema": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    },
+                    "video/mp4": {
+                      "schema": {
+                        "type": "string",
+                        "format": "binary"
+                      }
+                    }
+                  }
+                },
+                "404": {
+                  "$ref": "#/components/responses/NotFound"
+                },
+                "409": {
+                  "description": "Job is not finished yet (status is queued or processing)",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "/detect": {
+            "post": {
+              "tags": [
+                "Detection"
+              ],
+              "summary": "Check a media file for a watermark",
+              "operationId": "detectWatermark",
+              "parameters": [
+                {
+                  "$ref": "#/components/parameters/TestSessionId"
+                }
+              ],
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "multipart/form-data": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "file"
+                      ],
+                      "properties": {
+                        "file": {
+                          "type": "string",
+                          "format": "binary",
+                          "description": "Image, audio, or video file to check"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "description": "Detection finished (whether or not a watermark was found)",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/DetectionResult"
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "$ref": "#/components/responses/BadRequest"
+                },
+                "413": {
+                  "$ref": "#/components/responses/PayloadTooLarge"
+                },
+                "415": {
+                  "$ref": "#/components/responses/UnsupportedMediaType"
+                }
+              }
+            }
+          },
+          "/test/setup": {
+            "post": {
+              "summary": "Prepare resources for a session and return the same ID",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "session_id"
+                      ],
+                      "properties": {
+                        "session_id": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 200
+                        },
+                        "setup": {
+                          "type": "object",
+                          "description": "Pod starting data; our pod uses {}"
+                        }
+                      }
+                    },
+                    "example": {
+                      "session_id": "run-123",
+                      "setup": {}
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Ready",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "required": [
+                          "session_id"
+                        ],
+                        "properties": {
+                          "session_id": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "$ref": "#/components/responses/Error"
+                },
+                "409": {
+                  "$ref": "#/components/responses/Error"
+                },
+                "500": {
+                  "$ref": "#/components/responses/Error"
+                }
+              }
+            }
+          },
+          "/test/report": {
+            "get": {
+              "summary": "Code coverage measured for this session (currently unavailable -> nulls)",
+              "parameters": [
+                {
+                  "name": "session_id",
+                  "in": "query",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "description": "Coverage report",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "type": "object",
+                        "required": [
+                          "session_id",
+                          "coverage"
+                        ],
+                        "properties": {
+                          "session_id": {
+                            "type": "string"
+                          },
+                          "coverage": {
+                            "type": "object",
+                            "required": [
+                              "code"
+                            ],
+                            "properties": {
+                              "code": {
+                                "type": "object",
+                                "required": [
+                                  "covered",
+                                  "total",
+                                  "basis"
+                                ],
+                                "properties": {
+                                  "covered": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "total": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ]
+                                  },
+                                  "basis": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "400": {
+                  "$ref": "#/components/responses/Error"
+                },
+                "404": {
+                  "$ref": "#/components/responses/Error"
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "parameters": {
+            "TestSessionId": {
+              "name": "X-Test-Session-Id",
+              "in": "header",
+              "required": false,
+              "description": "Use the session_id returned by the system's POST /test/setup for each\nproject call during that session, including job polling and downloads.\nJobs submitted with this header are available only within that session.\nStandalone clients can omit the header throughout a job's lifecycle.\n",
+              "schema": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 200
+              }
+            },
+            "JobId": {
+              "name": "jobId",
+              "in": "path",
+              "required": true,
+              "description": "ID returned when the job was created",
+              "schema": {
+                "type": "string",
+                "format": "uuid"
+              }
+            }
+          },
+          "schemas": {
+            "MediaKind": {
+              "type": "string",
+              "enum": [
+                "image",
+                "audio",
+                "video"
+              ]
+            },
+            "WatermarkRequest": {
+              "type": "object",
+              "required": [
+                "file"
+              ],
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "format": "binary",
+                  "description": "Supported: PNG, JPEG, WAV, MP3, MP4. Max 100 MB."
+                },
+                "payload": {
+                  "type": "string",
+                  "maxLength": 64,
+                  "description": "Optional custom text to hide inside the watermark",
+                  "example": "class-project-team-7"
+                }
+              }
+            },
+            "Job": {
+              "type": "object",
+              "required": [
+                "id",
+                "status",
+                "mediaKind",
+                "createdAt"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "status": {
+                  "type": "string",
+                  "enum": [
+                    "queued",
+                    "processing",
+                    "completed",
+                    "failed"
+                  ]
+                },
+                "mediaKind": {
+                  "$ref": "#/components/schemas/MediaKind"
+                },
+                "createdAt": {
+                  "type": "string",
+                  "format": "date-time"
+                },
+                "resultUrl": {
+                  "type": [
+                    "string",
+                    null
+                  ],
+                  "description": "Present only when status is completed",
+                  "example": "/watermark-jobs/3f2a9c1e-7b4d-4e8a-9f10-2c5d6e7f8a9b/result"
+                },
+                "error": {
+                  "type": [
+                    "string",
+                    null
+                  ],
+                  "description": "Present only when status is failed"
+                }
+              }
+            },
+            "DetectionResult": {
+              "type": "object",
+              "required": [
+                "detected",
+                "confidence",
+                "mediaKind"
+              ],
+              "properties": {
+                "detected": {
+                  "type": "boolean"
+                },
+                "confidence": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1,
+                  "example": 0.97
+                },
+                "mediaKind": {
+                  "$ref": "#/components/schemas/MediaKind"
+                },
+                "payload": {
+                  "type": [
+                    "string",
+                    null
+                  ],
+                  "description": "Custom payload recovered from the watermark, if any"
+                }
+              }
+            },
+            "Error": {
+              "type": "object",
+              "required": [
+                "code",
+                "message"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "example": "unsupported_media_type"
+                },
+                "message": {
+                  "type": "string",
+                  "example": "Files of type image/gif are not supported."
+                }
+              }
+            }
+          },
+          "responses": {
+            "Error": {
+              "description": "Error with code, message and source \"system\"",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "type": "object",
+                    "required": [
+                      "message",
+                      "source"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "message": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "source": {
+                        "type": "string",
+                        "enum": [
+                          "system"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "BadRequest": {
+              "description": "Request was malformed or missing required fields",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "NotFound": {
+              "description": "No job exists with that ID",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "PayloadTooLarge": {
+              "description": "File exceeds the 100 MB limit",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            },
+            "UnsupportedMediaType": {
+              "description": "File type is not supported",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "tester-docs",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/docs",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1052",
+        "Connection": "close"
+      },
+      "bytes": 1052,
+      "sha256": "5bc0ada9c0205671eff818e9e5103f85eb22bc8e9f7faea260531750e19da98a",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:10.286988+00:00",
+      "response_file": "responses/013-tester-docs.html"
+    },
+    {
+      "label": "tester-redoc",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/redoc",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "927",
+        "Connection": "close"
+      },
+      "bytes": 927,
+      "sha256": "c389bbb31a5bdc2ea412c8df218293fc57b4749d67bb540a86c7b227b2cf9b0f",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:10.349245+00:00",
+      "response_file": "responses/014-tester-redoc.html"
+    },
+    {
+      "label": "tester-openapi",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/openapi.json",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:15 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "3574",
+        "Connection": "close"
+      },
+      "bytes": 3574,
+      "sha256": "f5b811fb56f2312cf192ab1f0f287e2235dbef2a1c811368fbd25906e823943b",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:10.414464+00:00",
+      "response_file": "responses/015-tester-openapi.json",
+      "json": {
+        "openapi": "3.1.1",
+        "info": {
+          "title": "AI Media Watermarking Cross-Team Tester",
+          "version": "0.4.0"
+        },
+        "servers": [
+          {
+            "url": "/tester"
+          },
+          {
+            "url": "."
+          }
+        ],
+        "paths": {
+          "/test/setup": {
+            "post": {
+              "summary": "Prepare a new session on an approved target system",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "type": "object",
+                      "required": [
+                        "target_url"
+                      ],
+                      "properties": {
+                        "target_url": {
+                          "type": "string",
+                          "format": "uri"
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "201": {
+                  "description": "Target is ready",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Session"
+                      }
+                    }
+                  }
+                },
+                "default": {
+                  "$ref": "#/components/responses/Error"
+                }
+              }
+            }
+          },
+          "/test/run": {
+            "post": {
+              "summary": "Run the suite once and store its final report",
+              "requestBody": {
+                "required": true,
+                "content": {
+                  "application/json": {
+                    "schema": {
+                      "$ref": "#/components/schemas/Session"
+                    }
+                  }
+                }
+              },
+              "responses": {
+                "200": {
+                  "$ref": "#/components/responses/Report"
+                },
+                "409": {
+                  "$ref": "#/components/responses/Error"
+                },
+                "500": {
+                  "description": "Tester aborted. Retrieve available results using GET /test/report.",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                },
+                "default": {
+                  "$ref": "#/components/responses/Error"
+                }
+              }
+            }
+          },
+          "/test/report": {
+            "get": {
+              "summary": "Retrieve the finalized suite report without rerunning tests",
+              "parameters": [
+                {
+                  "name": "session_id",
+                  "in": "query",
+                  "required": true,
+                  "schema": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              ],
+              "responses": {
+                "200": {
+                  "$ref": "#/components/responses/Report"
+                },
+                "409": {
+                  "description": "The suite has not ended",
+                  "content": {
+                    "application/json": {
+                      "schema": {
+                        "$ref": "#/components/schemas/Error"
+                      }
+                    }
+                  }
+                },
+                "default": {
+                  "$ref": "#/components/responses/Error"
+                }
+              }
+            }
+          }
+        },
+        "components": {
+          "responses": {
+            "Report": {
+              "description": "Stored suite report, including individual outcomes and coverage",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Report"
+                  }
+                }
+              }
+            },
+            "Error": {
+              "description": "Invalid request, unknown or conflicting session, or service failure",
+              "content": {
+                "application/json": {
+                  "schema": {
+                    "$ref": "#/components/schemas/Error"
+                  }
+                }
+              }
+            }
+          },
+          "schemas": {
+            "Session": {
+              "type": "object",
+              "required": [
+                "session_id"
+              ],
+              "properties": {
+                "session_id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 200
+                }
+              }
+            },
+            "ErrorSource": {
+              "type": "string",
+              "enum": [
+                "tester",
+                "system",
+                "communication",
+                "unknown"
+              ]
+            },
+            "Error": {
+              "type": "object",
+              "required": [
+                "message",
+                "source"
+              ],
+              "properties": {
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "$ref": "#/components/schemas/ErrorSource"
+                }
+              }
+            },
+            "Result": {
+              "type": "object",
+              "required": [
+                "test_id",
+                "outcome",
+                "message"
+              ],
+              "properties": {
+                "test_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "outcome": {
+                  "enum": [
+                    "pass",
+                    "fail",
+                    "error",
+                    "skip"
+                  ]
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "$ref": "#/components/schemas/ErrorSource"
+                }
+              },
+              "if": {
+                "properties": {
+                  "outcome": {
+                    "const": "error"
+                  }
+                }
+              },
+              "then": {
+                "required": [
+                  "source"
+                ]
+              }
+            },
+            "Measure": {
+              "type": "object",
+              "required": [
+                "covered",
+                "total",
+                "basis"
+              ],
+              "properties": {
+                "covered": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "total": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "basis": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "Report": {
+              "type": "object",
+              "required": [
+                "session_id",
+                "target_url",
+                "results",
+                "coverage"
+              ],
+              "properties": {
+                "session_id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "target_url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "results": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                },
+                "coverage": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "component",
+                    "system"
+                  ],
+                  "properties": {
+                    "code": {
+                      "$ref": "#/components/schemas/Measure"
+                    },
+                    "component": {
+                      "$ref": "#/components/schemas/Measure"
+                    },
+                    "system": {
+                      "$ref": "#/components/schemas/Measure"
+                    },
+                    "model": {
+                      "description": "Same-team targets only. Counts are null when no design-to-test mapping is supplied.",
+                      "$ref": "#/components/schemas/Measure"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "label": "system-trailing-slash",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/",
+      "status": 404,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:16 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "43",
+        "Connection": "close"
+      },
+      "bytes": 43,
+      "sha256": "714f22f59a51764d2650dbabf99a19d13b7b9b2f4312a70e56ffa28815ea34d2",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:10.477784+00:00",
+      "response_file": "responses/016-system-trailing-slash.json",
+      "json": {
+        "code": "http_error",
+        "message": "Not Found"
+      }
+    },
+    {
+      "label": "tester-trailing-slash",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/",
+      "status": 404,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:16 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "22",
+        "Connection": "close"
+      },
+      "bytes": 22,
+      "sha256": "37ec4665a8102d115ffd1ac20dae94c98b4dac64b0c1a68228aa2a531caeb35d",
+      "elapsed_seconds": 0.047,
+      "recorded_at_utc": "2026-11-21T16:35:10.540308+00:00",
+      "response_file": "responses/017-tester-trailing-slash.json",
+      "json": {
+        "detail": "Not Found"
+      }
+    },
+    {
+      "label": "unknown-job",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/aimark-verification-missing",
+      "status": 404,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:16 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "64",
+        "Connection": "close"
+      },
+      "bytes": 64,
+      "sha256": "a3ac60902d0dcd20b3cbe881b39eb9d9542b626219a60dedf084af887e21d079",
+      "elapsed_seconds": 0.047,
+      "recorded_at_utc": "2026-11-21T16:35:10.604434+00:00",
+      "response_file": "responses/018-unknown-job.json",
+      "json": {
+        "code": "job_not_found",
+        "message": "No job exists with that ID."
+      }
+    },
+    {
+      "label": "unknown-job-result",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/aimark-verification-missing/result",
+      "status": 404,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:16 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "64",
+        "Connection": "close"
+      },
+      "bytes": 64,
+      "sha256": "a3ac60902d0dcd20b3cbe881b39eb9d9542b626219a60dedf084af887e21d079",
+      "elapsed_seconds": 0.047,
+      "recorded_at_utc": "2026-11-21T16:35:10.666098+00:00",
+      "response_file": "responses/019-unknown-job-result.json",
+      "json": {
+        "code": "job_not_found",
+        "message": "No job exists with that ID."
+      }
+    },
+    {
+      "label": "api-original-detect-png",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:16 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "70",
+        "Connection": "close"
+      },
+      "bytes": 70,
+      "sha256": "641e6b97d0c04323211e6293232bf934c5a9e99cb29690145e3b0c391ed273f8",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:11.391154+00:00",
+      "response_file": "responses/020-api-original-detect-png.json",
+      "json": {
+        "detected": false,
+        "confidence": 0.0,
+        "mediaKind": "image",
+        "payload": null
+      }
+    },
+    {
+      "label": "api-submit-png",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 202,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "130",
+        "Connection": "close",
+        "Location": "/system/watermark-jobs/72252cbe-b1d9-4e73-ba8a-9d14e78626ca"
+      },
+      "bytes": 130,
+      "sha256": "861a3cb5f3e01a66ccfba5651196f28f821c1c1f510097c2e0943b5c5be7706b",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:11.478643+00:00",
+      "response_file": "responses/021-api-submit-png.json",
+      "json": {
+        "id": "72252cbe-b1d9-4e73-ba8a-9d14e78626ca",
+        "status": "queued",
+        "mediaKind": "image",
+        "createdAt": "2026-11-21T16:35:16.996585+00:00"
+      }
+    },
+    {
+      "label": "api-poll-png",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/72252cbe-b1d9-4e73-ba8a-9d14e78626ca",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "214",
+        "Connection": "close"
+      },
+      "bytes": 214,
+      "sha256": "91ccbfd58a2e99d57ef291621250dbc9594089a85b0200e831d52fad267d5106",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:11.542706+00:00",
+      "response_file": "responses/022-api-poll-png.json",
+      "json": {
+        "id": "72252cbe-b1d9-4e73-ba8a-9d14e78626ca",
+        "status": "completed",
+        "mediaKind": "image",
+        "createdAt": "2026-11-21T16:35:16.996585+00:00",
+        "resultUrl": "/system/watermark-jobs/72252cbe-b1d9-4e73-ba8a-9d14e78626ca/result"
+      }
+    },
+    {
+      "label": "api-download-png",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/72252cbe-b1d9-4e73-ba8a-9d14e78626ca/result",
+      "status": 200,
+      "content_type": "image/png",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "image/png",
+        "Content-Length": "282",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename*=UTF-8''sample.png"
+      },
+      "bytes": 282,
+      "sha256": "b7b537abcb6be171abeb34b1914e95f00a59bfbc96de60f2bf07e5e4d808a867",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:11.605644+00:00",
+      "response_file": "responses/023-api-download-png.bin"
+    },
+    {
+      "label": "api-marked-detect-png",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "90",
+        "Connection": "close"
+      },
+      "bytes": 90,
+      "sha256": "92b9448f35ce57e3b63abc8d0e30c02433e0ace9cde7f253f40a1518109ffc46",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:11.686509+00:00",
+      "response_file": "responses/024-api-marked-detect-png.json",
+      "json": {
+        "detected": true,
+        "confidence": 1.0,
+        "mediaKind": "image",
+        "payload": "AIMArk verification png"
+      }
+    },
+    {
+      "label": "api-original-detect-jpg",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "70",
+        "Connection": "close"
+      },
+      "bytes": 70,
+      "sha256": "641e6b97d0c04323211e6293232bf934c5a9e99cb29690145e3b0c391ed273f8",
+      "elapsed_seconds": 0.079,
+      "recorded_at_utc": "2026-11-21T16:35:11.764341+00:00",
+      "response_file": "responses/025-api-original-detect-jpg.json",
+      "json": {
+        "detected": false,
+        "confidence": 0.0,
+        "mediaKind": "image",
+        "payload": null
+      }
+    },
+    {
+      "label": "api-submit-jpg",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 202,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "130",
+        "Connection": "close",
+        "Location": "/system/watermark-jobs/b3d51637-c4d6-4209-8e0f-953410885eb7"
+      },
+      "bytes": 130,
+      "sha256": "3e5b28c0a82e3fccc05ea060a6d8ee43111253c7872922bf69c015edaccd16df",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:11.845516+00:00",
+      "response_file": "responses/026-api-submit-jpg.json",
+      "json": {
+        "id": "b3d51637-c4d6-4209-8e0f-953410885eb7",
+        "status": "queued",
+        "mediaKind": "image",
+        "createdAt": "2026-11-21T16:35:17.362767+00:00"
+      }
+    },
+    {
+      "label": "api-poll-jpg",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/b3d51637-c4d6-4209-8e0f-953410885eb7",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "214",
+        "Connection": "close"
+      },
+      "bytes": 214,
+      "sha256": "c730dccb772077f97ae374979500b8b09c3e27945fd031e099f6a82924a92617",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:11.910082+00:00",
+      "response_file": "responses/027-api-poll-jpg.json",
+      "json": {
+        "id": "b3d51637-c4d6-4209-8e0f-953410885eb7",
+        "status": "completed",
+        "mediaKind": "image",
+        "createdAt": "2026-11-21T16:35:17.362767+00:00",
+        "resultUrl": "/system/watermark-jobs/b3d51637-c4d6-4209-8e0f-953410885eb7/result"
+      }
+    },
+    {
+      "label": "api-download-jpg",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/b3d51637-c4d6-4209-8e0f-953410885eb7/result",
+      "status": 200,
+      "content_type": "image/jpeg",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "image/jpeg",
+        "Content-Length": "768",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename*=UTF-8''sample.jpg"
+      },
+      "bytes": 768,
+      "sha256": "ea218d522dbbd9cfffdc92b2175a9d272a608ae70a109e98495022d3a74cb35c",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:11.972784+00:00",
+      "response_file": "responses/028-api-download-jpg.bin"
+    },
+    {
+      "label": "api-marked-detect-jpg",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "90",
+        "Connection": "close"
+      },
+      "bytes": 90,
+      "sha256": "0fd6a40c65abcb3e656e034cc1658545e9065aec11da1029735eb3523f455c5a",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:12.052887+00:00",
+      "response_file": "responses/029-api-marked-detect-jpg.json",
+      "json": {
+        "detected": true,
+        "confidence": 1.0,
+        "mediaKind": "image",
+        "payload": "AIMArk verification jpg"
+      }
+    },
+    {
+      "label": "api-original-detect-wav",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "70",
+        "Connection": "close"
+      },
+      "bytes": 70,
+      "sha256": "0bb1b94cc88916717151f5c41d06f6172f44648d6d1ee94e6dfd7d2a166ecc03",
+      "elapsed_seconds": 0.14,
+      "recorded_at_utc": "2026-11-21T16:35:12.196360+00:00",
+      "response_file": "responses/030-api-original-detect-wav.json",
+      "json": {
+        "detected": false,
+        "confidence": 0.0,
+        "mediaKind": "audio",
+        "payload": null
+      }
+    },
+    {
+      "label": "api-submit-wav",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 202,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "130",
+        "Connection": "close",
+        "Location": "/system/watermark-jobs/ee3f978b-0b95-47c4-b1dc-042ad1a3f079"
+      },
+      "bytes": 130,
+      "sha256": "d4201b295389dafa690bf8710245b32a21858513ed4f3fd031be44ea0bb2b657",
+      "elapsed_seconds": 0.156,
+      "recorded_at_utc": "2026-11-21T16:35:12.359151+00:00",
+      "response_file": "responses/031-api-submit-wav.json",
+      "json": {
+        "id": "ee3f978b-0b95-47c4-b1dc-042ad1a3f079",
+        "status": "queued",
+        "mediaKind": "audio",
+        "createdAt": "2026-11-21T16:35:17.875761+00:00"
+      }
+    },
+    {
+      "label": "api-poll-wav",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/ee3f978b-0b95-47c4-b1dc-042ad1a3f079",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:17 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "214",
+        "Connection": "close"
+      },
+      "bytes": 214,
+      "sha256": "c6620289047a9471be059c4e183aebf609ef874293cee57a4116d1f205f2c42f",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:12.431877+00:00",
+      "response_file": "responses/032-api-poll-wav.json",
+      "json": {
+        "id": "ee3f978b-0b95-47c4-b1dc-042ad1a3f079",
+        "status": "completed",
+        "mediaKind": "audio",
+        "createdAt": "2026-11-21T16:35:17.875761+00:00",
+        "resultUrl": "/system/watermark-jobs/ee3f978b-0b95-47c4-b1dc-042ad1a3f079/result"
+      }
+    },
+    {
+      "label": "api-download-wav",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/ee3f978b-0b95-47c4-b1dc-042ad1a3f079/result",
+      "status": 200,
+      "content_type": "audio/wav",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "audio/wav",
+        "Content-Length": "65156",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename*=UTF-8''sample.wav"
+      },
+      "bytes": 65156,
+      "sha256": "23119e88cb07d12e20a5c35fdd5bd6d15599580a32bc7826ba6d291d70a7f477",
+      "elapsed_seconds": 0.125,
+      "recorded_at_utc": "2026-11-21T16:35:12.563126+00:00",
+      "response_file": "responses/033-api-download-wav.bin"
+    },
+    {
+      "label": "api-marked-detect-wav",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "90",
+        "Connection": "close"
+      },
+      "bytes": 90,
+      "sha256": "2c07f33c4d18684a0833fee09e195a3146bf2c47afbfe18f687c9b49d60d1ba1",
+      "elapsed_seconds": 0.157,
+      "recorded_at_utc": "2026-11-21T16:35:12.718719+00:00",
+      "response_file": "responses/034-api-marked-detect-wav.json",
+      "json": {
+        "detected": true,
+        "confidence": 1.0,
+        "mediaKind": "audio",
+        "payload": "AIMArk verification wav"
+      }
+    },
+    {
+      "label": "api-original-detect-mp3",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "70",
+        "Connection": "close"
+      },
+      "bytes": 70,
+      "sha256": "0bb1b94cc88916717151f5c41d06f6172f44648d6d1ee94e6dfd7d2a166ecc03",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:12.792279+00:00",
+      "response_file": "responses/035-api-original-detect-mp3.json",
+      "json": {
+        "detected": false,
+        "confidence": 0.0,
+        "mediaKind": "audio",
+        "payload": null
+      }
+    },
+    {
+      "label": "api-submit-mp3",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 202,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "130",
+        "Connection": "close",
+        "Location": "/system/watermark-jobs/47cdbe05-e603-44aa-8787-1d0c9c874193"
+      },
+      "bytes": 130,
+      "sha256": "3cb0bf9aef3c8d626e5720b9e1299a7b94373fa66e78f689ae95ad0e87b01ce3",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:12.873592+00:00",
+      "response_file": "responses/036-api-submit-mp3.json",
+      "json": {
+        "id": "47cdbe05-e603-44aa-8787-1d0c9c874193",
+        "status": "queued",
+        "mediaKind": "audio",
+        "createdAt": "2026-11-21T16:35:18.390781+00:00"
+      }
+    },
+    {
+      "label": "api-poll-mp3",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/47cdbe05-e603-44aa-8787-1d0c9c874193",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "214",
+        "Connection": "close"
+      },
+      "bytes": 214,
+      "sha256": "3243e9de6ed60307aa03ec6899fc8e03fbaac7ff54fecbbda1bed602a1099d6b",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:12.946671+00:00",
+      "response_file": "responses/037-api-poll-mp3.json",
+      "json": {
+        "id": "47cdbe05-e603-44aa-8787-1d0c9c874193",
+        "status": "completed",
+        "mediaKind": "audio",
+        "createdAt": "2026-11-21T16:35:18.390781+00:00",
+        "resultUrl": "/system/watermark-jobs/47cdbe05-e603-44aa-8787-1d0c9c874193/result"
+      }
+    },
+    {
+      "label": "api-download-mp3",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/47cdbe05-e603-44aa-8787-1d0c9c874193/result",
+      "status": 200,
+      "content_type": "audio/mpeg",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "audio/mpeg",
+        "Content-Length": "7622",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename*=UTF-8''sample.mp3"
+      },
+      "bytes": 7622,
+      "sha256": "25bd3f76bc2768edee5aea5b5ec7fdff6b2ac8530e9629982b5855bcf0984b94",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:13.018442+00:00",
+      "response_file": "responses/038-api-download-mp3.bin"
+    },
+    {
+      "label": "api-marked-detect-mp3",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "90",
+        "Connection": "close"
+      },
+      "bytes": 90,
+      "sha256": "c8176500d00ae24c7268372b8bc5adb47493daf5fb41d9df094eb7a95be91226",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.098133+00:00",
+      "response_file": "responses/039-api-marked-detect-mp3.json",
+      "json": {
+        "detected": true,
+        "confidence": 1.0,
+        "mediaKind": "audio",
+        "payload": "AIMArk verification mp3"
+      }
+    },
+    {
+      "label": "api-original-detect-mp4",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "70",
+        "Connection": "close"
+      },
+      "bytes": 70,
+      "sha256": "80cb5eea99aad5d8b7bc215b13224347a6035845da26ab7351d61ac250351a4a",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.168296+00:00",
+      "response_file": "responses/040-api-original-detect-mp4.json",
+      "json": {
+        "detected": false,
+        "confidence": 0.0,
+        "mediaKind": "video",
+        "payload": null
+      }
+    },
+    {
+      "label": "api-submit-mp4",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 202,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "130",
+        "Connection": "close",
+        "Location": "/system/watermark-jobs/724494d1-4442-4e7e-a1e9-ca617c1a141e"
+      },
+      "bytes": 130,
+      "sha256": "bd76e2aff4b47c3184bc7c8b4eb5733f5c608747c4750579724fed54ad14dc58",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.251676+00:00",
+      "response_file": "responses/041-api-submit-mp4.json",
+      "json": {
+        "id": "724494d1-4442-4e7e-a1e9-ca617c1a141e",
+        "status": "queued",
+        "mediaKind": "video",
+        "createdAt": "2026-11-21T16:35:18.769327+00:00"
+      }
+    },
+    {
+      "label": "api-poll-mp4",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/724494d1-4442-4e7e-a1e9-ca617c1a141e",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "214",
+        "Connection": "close"
+      },
+      "bytes": 214,
+      "sha256": "d26a94e593ef31fa2aca4d463803ace44d3e1098a7d85864a6eabbfb3dc3c768",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.327432+00:00",
+      "response_file": "responses/042-api-poll-mp4.json",
+      "json": {
+        "id": "724494d1-4442-4e7e-a1e9-ca617c1a141e",
+        "status": "completed",
+        "mediaKind": "video",
+        "createdAt": "2026-11-21T16:35:18.769327+00:00",
+        "resultUrl": "/system/watermark-jobs/724494d1-4442-4e7e-a1e9-ca617c1a141e/result"
+      }
+    },
+    {
+      "label": "api-download-mp4",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/724494d1-4442-4e7e-a1e9-ca617c1a141e/result",
+      "status": 200,
+      "content_type": "video/mp4",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:18 GMT",
+        "Content-Type": "video/mp4",
+        "Content-Length": "3009",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename*=UTF-8''sample.mp4"
+      },
+      "bytes": 3009,
+      "sha256": "1b4793c6f551ca59e17beceb92583304d2c0b0838920db91a14fdee38e9f8765",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.403956+00:00",
+      "response_file": "responses/043-api-download-mp4.bin"
+    },
+    {
+      "label": "api-marked-detect-mp4",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/detect",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "90",
+        "Connection": "close"
+      },
+      "bytes": 90,
+      "sha256": "da9d6ea0c170422e1d5c689b3ab88240c036263f32d4fe25f2f6107b57a3affb",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.482608+00:00",
+      "response_file": "responses/044-api-marked-detect-mp4.json",
+      "json": {
+        "detected": true,
+        "confidence": 1.0,
+        "mediaKind": "video",
+        "payload": "AIMArk verification mp4"
+      }
+    },
+    {
+      "label": "browser-original-detect",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/detection",
+      "status": 303,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "227",
+        "Connection": "close",
+        "Location": "/detection/not-found"
+      },
+      "bytes": 227,
+      "sha256": "af7f6ef67639e75d3b2a98666f59316013dff57881abf9662b544baa2ff7b955",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.560322+00:00",
+      "response_file": "responses/045-browser-original-detect.html"
+    },
+    {
+      "label": "browser-watermark-submit",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/insert_submit",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "1702",
+        "Connection": "close"
+      },
+      "bytes": 1702,
+      "sha256": "ac4c480399d3a9c1387c240a57c0a355c9583483f4e1827c6b14195bc99ab9e1",
+      "elapsed_seconds": 0.079,
+      "recorded_at_utc": "2026-11-21T16:35:13.639407+00:00",
+      "response_file": "responses/046-browser-watermark-submit.html"
+    },
+    {
+      "label": "browser-download",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/download",
+      "status": 200,
+      "content_type": "image/png",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "image/png",
+        "Content-Length": "319",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename=sample.png",
+        "Cache-Control": "no-cache",
+        "Accept-Ranges": "bytes"
+      },
+      "bytes": 319,
+      "sha256": "fbec40a863a28292c7ccefb2fd9c46fa7465965c56512a7e5cc84a56e0baa591",
+      "elapsed_seconds": 0.062,
+      "recorded_at_utc": "2026-11-21T16:35:13.706168+00:00",
+      "response_file": "responses/047-browser-download.bin"
+    },
+    {
+      "label": "browser-marked-detect",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/detection",
+      "status": 303,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "219",
+        "Connection": "close",
+        "Location": "/detection/found"
+      },
+      "bytes": 219,
+      "sha256": "f59440509906e5525cd2cfaa096ed03b5bf7278bf915c36dd8d70ab30a19cfcb",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.779656+00:00",
+      "response_file": "responses/048-browser-marked-detect.html"
+    },
+    {
+      "label": "api-unsupported",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 415,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "97",
+        "Connection": "close"
+      },
+      "bytes": 97,
+      "sha256": "c172e5d609bc65152bc459dd528039d6fb0002f0f39ecee7512ac7e82707b620",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.863454+00:00",
+      "response_file": "responses/049-api-unsupported.json",
+      "json": {
+        "code": "unsupported_media_type",
+        "message": "Supported formats are PNG, JPEG, WAV, MP3, and MP4."
+      }
+    },
+    {
+      "label": "api-long-payload",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs",
+      "status": 400,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "92",
+        "Connection": "close"
+      },
+      "bytes": 92,
+      "sha256": "96b1a97b1ea576f3967ea15f363f4054fb21211caf9145e30863590d5180ab2e",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:13.937701+00:00",
+      "response_file": "responses/050-api-long-payload.json",
+      "json": {
+        "code": "bad_request",
+        "message": "Supply at most one text payload of at most 64 characters."
+      }
+    },
+    {
+      "label": "system-test-setup",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/test/setup",
+      "status": 201,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "69",
+        "Connection": "close"
+      },
+      "bytes": 69,
+      "sha256": "7a36abe848a7f50d25a28dfb3271f0c3f1f0f7eb8f6881c2f6b918ced34081bc",
+      "elapsed_seconds": 0.079,
+      "recorded_at_utc": "2026-11-21T16:35:14.014898+00:00",
+      "response_file": "responses/051-system-test-setup.json",
+      "json": {
+        "session_id": "aimark-verification-7a3e57f6abf34b1ba635a4dc834989d2"
+      }
+    },
+    {
+      "label": "system-test-report",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/test/report?session_id=aimark-verification-7a3e57f6abf34b1ba635a4dc834989d2",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "198",
+        "Connection": "close"
+      },
+      "bytes": 198,
+      "sha256": "1b23eaeb7f75cd42d58b0a72d89011f1afa6bec84438fe5b6c1c7254930423b7",
+      "elapsed_seconds": 0.078,
+      "recorded_at_utc": "2026-11-21T16:35:14.102198+00:00",
+      "response_file": "responses/052-system-test-report.json",
+      "json": {
+        "session_id": "aimark-verification-7a3e57f6abf34b1ba635a4dc834989d2",
+        "coverage": {
+          "code": {
+            "covered": null,
+            "total": null,
+            "basis": "Source-line coverage instrumentation is unavailable for this system."
+          }
+        }
+      }
+    },
+    {
+      "label": "tester-public-target-setup",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/test/setup",
+      "status": 201,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "53",
+        "Connection": "close"
+      },
+      "bytes": 53,
+      "sha256": "58730ec8e0aef5ee4f9a6cf964dbdf08add1d1f8d83875793d3d02a7a2cb434f",
+      "elapsed_seconds": 0.094,
+      "recorded_at_utc": "2026-11-21T16:35:14.199799+00:00",
+      "response_file": "responses/053-tester-public-target-setup.json",
+      "json": {
+        "session_id": "11a0c6ae-6778-4823-83e9-6d70fdee7394"
+      }
+    },
+    {
+      "label": "tester-api-run",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/test/run",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:20 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "2004",
+        "Connection": "close"
+      },
+      "bytes": 2004,
+      "sha256": "382aa2e40930aa81a5922854dc55c707f4ef9f035ed126f2d9be8b55d6b18dc5",
+      "elapsed_seconds": 1.203,
+      "recorded_at_utc": "2026-11-21T16:35:15.408490+00:00",
+      "response_file": "responses/054-tester-api-run.json",
+      "json": {
+        "session_id": "11a0c6ae-6778-4823-83e9-6d70fdee7394",
+        "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+        "results": [
+          {
+            "test_id": "health",
+            "outcome": "pass",
+            "message": "Health endpoint returned HTTP 200 with a status."
+          },
+          {
+            "test_id": "roundtrip-png",
+            "outcome": "pass",
+            "message": "Clean PNG tested negative. Its marked download decoded as PNG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-jpeg",
+            "outcome": "pass",
+            "message": "Clean JPEG tested negative. Its marked download decoded as JPEG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-wav",
+            "outcome": "pass",
+            "message": "Clean WAV tested negative. Its marked download decoded as WAV and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp3",
+            "outcome": "pass",
+            "message": "Clean MP3 tested negative. Its marked download decoded as MP3 and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp4",
+            "outcome": "pass",
+            "message": "Clean MP4 tested negative. Its marked download decoded as MP4 and tested positive."
+          },
+          {
+            "test_id": "independent-jobs",
+            "outcome": "pass",
+            "message": "Two jobs on the same image retained their own IDs and payloads."
+          },
+          {
+            "test_id": "malformed-upload",
+            "outcome": "pass",
+            "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+          },
+          {
+            "test_id": "unsupported-media",
+            "outcome": "pass",
+            "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+          },
+          {
+            "test_id": "unknown-job",
+            "outcome": "pass",
+            "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+          }
+        ],
+        "coverage": {
+          "code": {
+            "covered": null,
+            "total": null,
+            "basis": "Source-line coverage instrumentation is unavailable for this system."
+          },
+          "component": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API does not enumerate components or their exercise rules."
+          },
+          "system": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+          },
+          "model": {
+            "covered": null,
+            "total": null,
+            "basis": "No versioned milestone design requirement inventory or mapping to these tests was supplied."
+          }
+        }
+      }
+    },
+    {
+      "label": "tester-api-report",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/test/report?session_id=11a0c6ae-6778-4823-83e9-6d70fdee7394",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:21 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "2004",
+        "Connection": "close",
+        "Cache-Control": "no-store"
+      },
+      "bytes": 2004,
+      "sha256": "382aa2e40930aa81a5922854dc55c707f4ef9f035ed126f2d9be8b55d6b18dc5",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:15.478023+00:00",
+      "response_file": "responses/055-tester-api-report.json",
+      "json": {
+        "session_id": "11a0c6ae-6778-4823-83e9-6d70fdee7394",
+        "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+        "results": [
+          {
+            "test_id": "health",
+            "outcome": "pass",
+            "message": "Health endpoint returned HTTP 200 with a status."
+          },
+          {
+            "test_id": "roundtrip-png",
+            "outcome": "pass",
+            "message": "Clean PNG tested negative. Its marked download decoded as PNG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-jpeg",
+            "outcome": "pass",
+            "message": "Clean JPEG tested negative. Its marked download decoded as JPEG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-wav",
+            "outcome": "pass",
+            "message": "Clean WAV tested negative. Its marked download decoded as WAV and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp3",
+            "outcome": "pass",
+            "message": "Clean MP3 tested negative. Its marked download decoded as MP3 and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp4",
+            "outcome": "pass",
+            "message": "Clean MP4 tested negative. Its marked download decoded as MP4 and tested positive."
+          },
+          {
+            "test_id": "independent-jobs",
+            "outcome": "pass",
+            "message": "Two jobs on the same image retained their own IDs and payloads."
+          },
+          {
+            "test_id": "malformed-upload",
+            "outcome": "pass",
+            "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+          },
+          {
+            "test_id": "unsupported-media",
+            "outcome": "pass",
+            "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+          },
+          {
+            "test_id": "unknown-job",
+            "outcome": "pass",
+            "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+          }
+        ],
+        "coverage": {
+          "code": {
+            "covered": null,
+            "total": null,
+            "basis": "Source-line coverage instrumentation is unavailable for this system."
+          },
+          "component": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API does not enumerate components or their exercise rules."
+          },
+          "system": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+          },
+          "model": {
+            "covered": null,
+            "total": null,
+            "basis": "No versioned milestone design requirement inventory or mapping to these tests was supplied."
+          }
+        }
+      }
+    },
+    {
+      "label": "browser-tester-run",
+      "method": "POST",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/run",
+      "status": 303,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:35:21 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "275",
+        "Connection": "close",
+        "Location": "/tester?run=943007efb4504909ac12863b4e7077b5"
+      },
+      "bytes": 275,
+      "sha256": "f110708db43ebb6db5fe4f62f26c77382e3dfbb960f2173a4ad7d058348ecc3b",
+      "elapsed_seconds": 0.063,
+      "recorded_at_utc": "2026-11-21T16:35:15.546676+00:00",
+      "response_file": "responses/056-browser-tester-run.html"
+    },
+    {
+      "label": "browser-tester-report",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester/report/943007efb4504909ac12863b4e7077b5",
+      "status": 200,
+      "content_type": "application/json",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:36:19 GMT",
+        "Content-Type": "application/json",
+        "Content-Length": "3131",
+        "Connection": "close",
+        "Content-Disposition": "attachment; filename=\"tester-943007efb4504909ac12863b4e7077b5.json\"",
+        "Cache-Control": "no-store"
+      },
+      "bytes": 3131,
+      "sha256": "b45929182400f98a702f1b6f07b286aa5aa991c5b94d8e89d8092b3fb07c0b1d",
+      "elapsed_seconds": 0.093,
+      "recorded_at_utc": "2026-11-21T16:36:14.446150+00:00",
+      "response_file": "responses/057-browser-tester-report.json",
+      "json": {
+        "completed_at": 1795278933.1905546,
+        "exit_code": 0,
+        "id": "943007efb4504909ac12863b4e7077b5",
+        "message": "All automatic checks passed.",
+        "mode": "full",
+        "output": "Running full tests against /var/app/current\nLocal application checks; no live AWS requests or 500 MiB load test.\ntest_file_api_preserves_original_and_refuses_overwrite (testing.legacy_cases.ImageTests.test_file_api_preserves_original_and_refuses_overwrite) ... ok\ntest_invalid_inputs_raise_instead_of_returning_false (testing.legacy_cases.ImageTests.test_invalid_inputs_raise_instead_of_returning_false) ... ok\ntest_jpeg_recompression (testing.legacy_cases.ImageTests.test_jpeg_recompression) ... ok\ntest_small_images_and_transparency (testing.legacy_cases.ImageTests.test_small_images_and_transparency) ... ok\ntest_stock_image_roundtrips (testing.legacy_cases.ImageTests.test_stock_image_roundtrips) ... ok\ntest_supported_image_formats (testing.legacy_cases.ImageTests.test_supported_image_formats) ... ok\ntest_file_size_boundary_with_scaled_limits (testing.legacy_cases.WebTests.test_file_size_boundary_with_scaled_limits) ... ok\ntest_invalid_uploads_and_download_state (testing.legacy_cases.WebTests.test_invalid_uploads_and_download_state) ... ok\ntest_navigation_and_result_links (testing.legacy_cases.WebTests.test_navigation_and_result_links) ... ok\ntest_oversized_request_headers_return_413 (testing.legacy_cases.WebTests.test_oversized_request_headers_return_413) ... ok\ntest_tester_navigation_and_start (testing.legacy_cases.WebTests.test_tester_navigation_and_start) ... ok\ntest_tester_results_and_report (testing.legacy_cases.WebTests.test_tester_results_and_report) ... ok\ntest_watermark_download_and_detection_results (testing.legacy_cases.WebTests.test_watermark_download_and_detection_results) ... ok\ntest_flask_and_nginx_size_settings_agree (testing.legacy_cases.ConfigurationTests.test_flask_and_nginx_size_settings_agree) ... ok\ntest_wsgi_entry_point (testing.legacy_cases.ConfigurationTests.test_wsgi_entry_point) ... ok\ntest_watermark_and_detection_commands (testing.legacy_cases.CommandLineTests.test_watermark_and_detection_commands) ... ok\ntest_audio_formats (testing.legacy_cases.MediaTests.test_audio_formats) ... ok\ntest_invalid_audio_and_video_are_errors (testing.legacy_cases.MediaTests.test_invalid_audio_and_video_are_errors) ... ok\ntest_short_audio_is_padded (testing.legacy_cases.MediaTests.test_short_audio_is_padded) ... ok\ntest_stock_video_roundtrips (testing.legacy_cases.MediaTests.test_stock_video_roundtrips) ... ok\ntest_video_formats_and_optional_audio (testing.legacy_cases.MediaTests.test_video_formats_and_optional_audio) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 11.519s\n\nOK\nJSON report: /tmp/ece30861-tester-950c8562d777/943007efb4504909ac12863b4e7077b5/report.json\n",
+        "report": {
+          "completed_at_utc": "2026-11-21T16:35:32.984589+00:00",
+          "elapsed_seconds": 11.52,
+          "errors": 0,
+          "failure_details": [],
+          "failures": 0,
+          "mode": "full",
+          "project_directory": "/var/app/current",
+          "skipped": 0,
+          "successful": true,
+          "tests_run": 21
+        },
+        "started_at": 1795278921.070767,
+        "status": "passed"
+      }
+    },
+    {
+      "label": "browser-tester-final-html",
+      "method": "GET",
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester?run=943007efb4504909ac12863b4e7077b5",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "headers": {
+        "Server": "nginx",
+        "Date": "Sat, 21 Nov 2026 16:36:20 GMT",
+        "Content-Type": "text/html; charset=utf-8",
+        "Content-Length": "6252",
+        "Connection": "close",
+        "Cache-Control": "no-store"
+      },
+      "bytes": 6252,
+      "sha256": "58a6dfb3e7aaa86b552902be9c52841c5959d7d225b40713f870dbe1bc673329",
+      "elapsed_seconds": 0.047,
+      "recorded_at_utc": "2026-11-21T16:36:14.511247+00:00",
+      "response_file": "responses/058-browser-tester-final-html.html"
+    }
+  ]
+}

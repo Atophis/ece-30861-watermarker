@@ -1,0 +1,15 @@
+test_cli_does_not_print_pass_for_ignored_companion_profile (tester_service.test_verify.VerifyTests.test_cli_does_not_print_pass_for_ignored_companion_profile) ... ok
+test_cli_exports_invalid_body_and_returns_error_without_crashing (tester_service.test_verify.VerifyTests.test_cli_exports_invalid_body_and_returns_error_without_crashing) ... ok
+test_companion_profile_requires_report_to_confirm_opt_in (tester_service.test_verify.VerifyTests.test_companion_profile_requires_report_to_confirm_opt_in) ... ok
+test_invalid_final_report_is_an_error_and_body_is_preserved (tester_service.test_verify.VerifyTests.test_invalid_final_report_is_an_error_and_body_is_preserved) ... ok
+test_prefixed_lifecycle_sends_profile_then_only_session (tester_service.test_verify.VerifyTests.test_prefixed_lifecycle_sends_profile_then_only_session) ... ok
+test_report_polling_deadline_retains_session_without_rerun (tester_service.test_verify.VerifyTests.test_report_polling_deadline_retains_session_without_rerun) ... ok
+test_run_500_recovers_stored_failure_and_preserves_error (tester_service.test_verify.VerifyTests.test_run_500_recovers_stored_failure_and_preserves_error) ... ok
+test_run_timeout_does_not_repeat_post_and_polls_pending_report (tester_service.test_verify.VerifyTests.test_run_timeout_does_not_repeat_post_and_polls_pending_report) ... ok
+test_setup_rejection_is_saved_without_run (tester_service.test_verify.VerifyTests.test_setup_rejection_is_saved_without_run) ... ok
+test_text_profile_allows_legacy_absence_but_rejects_present_mismatch (tester_service.test_verify.VerifyTests.test_text_profile_allows_legacy_absence_but_rejects_present_mismatch) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.021s
+
+OK

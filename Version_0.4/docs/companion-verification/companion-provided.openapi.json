@@ -1,0 +1,637 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "AI Media Watermarking API",
+    "version": "0.1.0",
+    "description": "Embeds invisible watermarks into AI-generated images, audio, and video,\nand detects those watermarks later.\n\nExpected behavior (useful as test cases):\n- A file uploaded to /watermark-jobs and downloaded from its /result\n  endpoint MUST be reported as `detected: true` by /detect.\n- The payload returned by /detect MUST match the payload supplied\n  when the watermark was embedded.\n- A file that was never watermarked SHOULD return `detected: false`.\n- Unsupported file types MUST return 415; files over the size limit MUST return 413.\n"
+  },
+  "servers": [
+    {
+      "url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system",
+      "description": "Companion service base; supplied optional-text contract, not the observed survey interface."
+    }
+  ],
+  "tags": [
+    {
+      "name": "Watermarking",
+      "description": "Embed watermarks into media"
+    },
+    {
+      "name": "Detection",
+      "description": "Check media for watermarks"
+    },
+    {
+      "name": "System",
+      "description": "Service status"
+    }
+  ],
+  "paths": {
+    "/health": {
+      "get": {
+        "tags": [
+          "System"
+        ],
+        "summary": "Check that the service is running",
+        "operationId": "getHealth",
+        "responses": {
+          "200": {
+            "description": "Service is up",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/watermark-jobs": {
+      "post": {
+        "tags": [
+          "Watermarking"
+        ],
+        "summary": "Upload a media file to be watermarked",
+        "description": "Starts a watermarking job. Processing happens in the background\nbecause video and long audio can take a while. Poll the returned\njob until its status is `completed`, then download the result.\n",
+        "operationId": "createWatermarkJob",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/WatermarkRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Job accepted and queued",
+            "headers": {
+              "Location": {
+                "description": "URL of the new job",
+                "schema": {
+                  "type": "string",
+                  "example": "/watermark-jobs/3f2a9c1e-7b4d-4e8a-9f10-2c5d6e7f8a9b"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          }
+        }
+      }
+    },
+    "/watermark-jobs/{jobId}": {
+      "get": {
+        "tags": [
+          "Watermarking"
+        ],
+        "summary": "Get the status of a watermarking job",
+        "operationId": "getWatermarkJob",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JobId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current job status",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Job"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/watermark-jobs/{jobId}/result": {
+      "get": {
+        "tags": [
+          "Watermarking"
+        ],
+        "summary": "Download the watermarked file",
+        "operationId": "getWatermarkJobResult",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/JobId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The watermarked file, in the same format as the upload",
+            "content": {
+              "image/png": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "image/jpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/wav": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "audio/mpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "video/mp4": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "description": "Job is not finished yet (status is queued or processing)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/detect": {
+      "post": {
+        "tags": [
+          "Detection"
+        ],
+        "summary": "Check a media file for a watermark",
+        "operationId": "detectWatermark",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "file"
+                ],
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Image, audio, or video file to check"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Detection finished (whether or not a watermark was found)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectionResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
+          "413": {
+            "$ref": "#/components/responses/PayloadTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          }
+        }
+      }
+    },
+    "/test/setup": {
+      "post": {
+        "summary": "Prepare resources for a session and return the same ID",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "session_id"
+                ],
+                "properties": {
+                  "session_id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "setup": {
+                    "type": "object",
+                    "description": "Pod starting data; our pod uses {}"
+                  }
+                }
+              },
+              "example": {
+                "session_id": "run-123",
+                "setup": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "session_id"
+                  ],
+                  "properties": {
+                    "session_id": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "500": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/test/report": {
+      "get": {
+        "summary": "Code coverage measured for this session (currently unavailable -> nulls)",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Coverage report",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "session_id",
+                    "coverage"
+                  ],
+                  "properties": {
+                    "session_id": {
+                      "type": "string"
+                    },
+                    "coverage": {
+                      "type": "object",
+                      "required": [
+                        "code"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "object",
+                          "required": [
+                            "covered",
+                            "total",
+                            "basis"
+                          ],
+                          "properties": {
+                            "covered": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "total": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "basis": {
+                              "type": "string",
+                              "minLength": 1
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Error": {
+        "description": "Error with code, message and source \"system\"",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "required": [
+                "message",
+                "source"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string"
+                },
+                "message": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "source": {
+                  "type": "string",
+                  "enum": [
+                    "system"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "BadRequest": {
+        "description": "Request was malformed or missing required fields",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound": {
+        "description": "No job exists with that ID",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "PayloadTooLarge": {
+        "description": "File exceeds the 100 MB limit",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "File type is not supported",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "parameters": {
+      "JobId": {
+        "name": "jobId",
+        "in": "path",
+        "required": true,
+        "description": "ID returned when the job was created",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "MediaKind": {
+        "type": "string",
+        "enum": [
+          "image",
+          "audio",
+          "video"
+        ]
+      },
+      "WatermarkRequest": {
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "description": "Supported: PNG, JPEG, WAV, MP3, MP4. Max 100 MB."
+          },
+          "payload": {
+            "type": "string",
+            "maxLength": 64,
+            "description": "Optional custom text to hide inside the watermark",
+            "example": "class-project-team-7"
+          }
+        }
+      },
+      "Job": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "mediaKind",
+          "createdAt"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "processing",
+              "completed",
+              "failed"
+            ]
+          },
+          "mediaKind": {
+            "$ref": "#/components/schemas/MediaKind"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "resultUrl": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Present only when status is completed",
+            "example": "/watermark-jobs/3f2a9c1e-7b4d-4e8a-9f10-2c5d6e7f8a9b/result"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Present only when status is failed"
+          }
+        }
+      },
+      "DetectionResult": {
+        "type": "object",
+        "required": [
+          "detected",
+          "confidence",
+          "mediaKind"
+        ],
+        "properties": {
+          "detected": {
+            "type": "boolean"
+          },
+          "confidence": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "example": 0.97
+          },
+          "mediaKind": {
+            "$ref": "#/components/schemas/MediaKind"
+          },
+          "payload": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Custom payload recovered from the watermark, if any"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "properties": {
+          "code": {
+            "type": "string",
+            "example": "unsupported_media_type"
+          },
+          "message": {
+            "type": "string",
+            "example": "Files of type image/gif are not supported."
+          }
+        }
+      }
+    }
+  },
+  "x-export-metadata": {
+    "generated_at_utc": "2026-11-21T17:10:40.732215+00:00",
+    "source_original_filename": "project(6).yaml",
+    "source_verbatim_file": "companion-provided.openapi.yaml",
+    "source_sha256": "61fc68df078e46886f3272f58395ccc5d466f74addaee0c2e272b1bdfe01cf45",
+    "verbatim_copy_sha256": "61fc68df078e46886f3272f58395ccc5d466f74addaee0c2e272b1bdfe01cf45",
+    "normalized_contract_sha256": "704322dc40bd53d9fb41402b18769fa096a7ed154071eea7b5557d271dbb748d",
+    "normalized_contract_hash_rule": "SHA-256 of UTF-8 JSON with sorted keys, compact comma/colon separators, ensure_ascii=false, excluding x-export-metadata.",
+    "contract_identity": "Supplied OpenAPI API-version 0.1.0 optional-text, five-format contract (text-v1).",
+    "observed_interface_note": "The companion deployment rejects custom text payloads. The explicitly selected companion-survey-v1 profile submits survey fields for images/video and file-only audio. This normalized supplied specification does not assert that the live companion implements optional-text semantics.",
+    "changes": [
+      {
+        "change": "Recursively merged duplicate components mappings, preserving components.responses.Error.",
+        "duplicate_keys": [
+          {
+            "key": "components",
+            "line": 228
+          }
+        ]
+      },
+      {
+        "change": "Converted YAML null entries in type arrays to the JSON Schema string type null.",
+        "json_pointer_locations": [
+          "/components/schemas/Job/properties/resultUrl/type/1",
+          "/components/schemas/Job/properties/error/type/1",
+          "/components/schemas/DetectionResult/properties/payload/type/1"
+        ]
+      },
+      {
+        "change": "Replaced the localhost development server with the companion service base.",
+        "server_url": "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system"
+      },
+      {
+        "change": "Added provenance, hashes, normalization changes, and the observed-interface distinction in x-export-metadata."
+      }
+    ],
+    "internal_references": {
+      "count": 26,
+      "unique_count": 11,
+      "all_resolve": true
+    }
+  }
+}

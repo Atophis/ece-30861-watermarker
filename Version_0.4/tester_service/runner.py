@@ -3,7 +3,7 @@
 import logging
 
 from .checks import TargetJobError
-from .client import CommunicationError, TargetClient, TargetError, code_coverage, unavailable
+from .client import CALL_SECONDS, CommunicationError, TargetClient, TargetError, code_coverage, unavailable
 
 
 logger = logging.getLogger(__name__)
@@ -28,8 +28,8 @@ def initial_report(session_id, target, cases, own_team):
     }
 
 
-def run_suite(report, cases, save_progress, duration):
-    client = TargetClient(report["target_url"], report["session_id"], duration)
+def run_suite(report, cases, save_progress, duration, *, call_seconds=CALL_SECONDS):
+    client = TargetClient(report["target_url"], report["session_id"], duration, call_seconds=call_seconds)
     aborted = False
     for index, (test_id, run_case) in enumerate(cases):
         if not client.remaining():

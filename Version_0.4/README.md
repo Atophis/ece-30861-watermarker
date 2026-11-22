@@ -1,5 +1,20 @@
 # AI Media Watermarking Service — Version 0.4
 
+## Test AIMArk and the companion service
+
+The tester now accepts both the Elastic Beanstalk and Lightsail system bases.
+The original `text-v1` suite remains the default. Select
+`profile: "companion-survey-v1"` during setup to test the companion's observed
+survey and audio interface. Reports retain the profile and any failed cases.
+See [companion commands and live results](docs/companion-verification/README.md)
+for Windows and Unix examples, contract differences, and deployment settings.
+The source changes have not been deployed to AWS.
+
+Both tester profiles now run fifteen cases, including five shared upload and
+download checks. See [PC startup commands](docs/companion-verification/PC-STARTUP.md)
+for PowerShell and Unix setup, foreground startup, and commands for both hosted
+systems. Launcher scripts are available in `scripts/`.
+
 ## Run the system and tester on separate URLs
 
 The system accepts media over HTTP. The tester accepts a system base URL during setup, then sends its tests to that URL over HTTP. The two services can run on different machines. Install the dependencies once from this directory in PowerShell.

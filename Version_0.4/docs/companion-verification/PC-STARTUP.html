@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start the tester on your PC</title><style>
+:root{color-scheme:light;--ink:#17263b;--blue:#145abd;--line:#dce3ee;--muted:#526277}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.65 system-ui,-apple-system,'Segoe UI',sans-serif}
+.top{background:#112944;color:white;padding:30px max(28px,calc((100vw - 1400px)/2));display:flex;justify-content:space-between;align-items:center;gap:24px}
+.top strong{font-size:22px;letter-spacing:.02em}.top small{display:block;color:#c5d5ea;margin-top:4px}
+button,.download{font:inherit;border:1px solid #abc1dc;border-radius:7px;padding:8px 13px;background:white;color:#123d74;cursor:pointer;text-decoration:none;white-space:nowrap}
+.top-actions{display:flex;gap:10px}.layout{max-width:1460px;margin:0 auto;display:grid;grid-template-columns:250px minmax(0,1fr);gap:42px;padding:34px 30px}
+aside{position:sticky;top:24px;align-self:start;max-height:calc(100vh - 48px);overflow:auto;font-size:14px}
+aside h2{font-size:13px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:4px 0 14px}
+aside a{display:block;padding:7px 10px;margin:2px 0;color:#314765;text-decoration:none;border-left:2px solid transparent}
+aside a:hover{color:var(--blue);border-color:var(--blue);background:#e6eef9}
+main{background:white;border:1px solid var(--line);border-radius:12px;min-width:0;padding:36px 42px;box-shadow:0 4px 14px #182e4b06}
+h1{font-size:35px;line-height:1.2;letter-spacing:-.02em;margin:0 0 24px;max-width:800px}
+h2{font-size:25px;line-height:1.3;border-top:1px solid var(--line);padding-top:32px;margin:42px 0 18px}
+h3{font-size:19px;line-height:1.4;margin:28px 0 13px}p{margin:0 0 18px}a{color:var(--blue);text-underline-offset:3px;overflow-wrap:anywhere}
+code{font:13.5px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:#eef3f9;padding:2px 4px;border-radius:3px;overflow-wrap:anywhere}
+.code-block{border:1px solid #ccd8e8;border-radius:8px;overflow:hidden;margin:19px 0 25px;break-inside:avoid}
+.code-caption{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;background:#edf3fa;color:#345371;font-size:12px;font-weight:600;letter-spacing:.03em}
+.copy{font-size:12px;padding:3px 9px;letter-spacing:0}.code-block pre{margin:0;padding:17px 18px;background:#13253a;color:#e7eef7;overflow-x:auto;font-size:13px;line-height:1.65;tab-size:4}
+pre code{background:none;padding:0;color:inherit;border-radius:0;overflow-wrap:normal}
+.table-wrap{overflow-x:auto;margin:20px 0 28px;border:1px solid var(--line);border-radius:7px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}th{text-align:left;background:#eaf0f7;color:#263f5e;font-weight:650}td,th{padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top;min-width:100px}tr:last-child td{border-bottom:0}td:first-child{font-weight:500}td code{font-size:12.5px}ol{padding-left:25px}li{margin-bottom:10px}.footer{color:var(--muted);font-size:12px;margin:32px 0 0}
+@media(max-width:1000px){.layout{grid-template-columns:1fr;gap:20px;padding:22px 16px}aside{position:static;max-height:none;display:none}main{padding:26px 24px}.top{padding:22px 24px}h1{font-size:29px}}
+@media(max-width:600px){body{font-size:15px}.top{display:block}.top-actions{margin-top:18px}main{padding:24px 17px}.layout{padding:14px 10px}h1{font-size:26px}table{font-size:12px}}
+@media print{body{background:white;font-size:10pt;color:#111}.top,aside,.copy{display:none}.layout{display:block;padding:0;max-width:none}main{padding:0;border:0;box-shadow:none}h1{font-size:24pt}h2{font-size:17pt;break-after:avoid}h3{font-size:12pt;break-after:avoid}a{color:#173d77}.code-block{break-inside:auto;overflow:visible}.code-block pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f0f3f7;color:#111;font-size:8pt}.table-wrap{overflow:visible}table{font-size:8pt}th,td{padding:6px;min-width:0}tr{break-inside:avoid}.footer{font-size:8pt}@page{margin:16mm}}
+</style></head><body><header class="top"><div><strong>AIMArk tester on your PC</strong><small>PowerShell and Unix setup · Fifteen shared-profile cases</small></div><div class="top-actions"><a class="download" href="verification.html">Results</a><button onclick="window.print()">Print or save PDF</button></div></header><div class="layout"><aside aria-label="Contents"><h2>Contents</h2><a href="#the-five-added-shared-tests">The five added shared tests</a><a href="#windows-powershell-setup">Windows PowerShell setup</a><a href="#windows-start-the-tester">Windows start the tester</a><a href="#windows-test-both-hosted-systems">Windows test both hosted systems</a><a href="#unix-setup-and-startup">Unix setup and startup</a><a href="#also-run-your-aimark-system-locally">Also run your AIMArk system locally</a><a href="#reports-and-current-deployment">Reports and current deployment</a></aside><main><h1 id="start-the-tester-on-your-pc">Start the tester on your PC</h1>
+<p>The local tester now runs <strong>15 cases</strong> against either hosted system. Start the tester on your PC, leave that terminal open, and run verification commands from a second terminal. The AIMArk and companion systems remain hosted at their existing URLs; these commands do not redeploy either service.</p>
+<p>Use <code>text-v1</code> for AIMArk and <code>companion-survey-v1</code> for the companion&#x27;s observed interface. The companion&#x27;s attached optional-text YAML differs from its live implementation, so its original strict profile remains available separately.</p>
+<h2 id="the-five-added-shared-tests">The five added shared tests</h2>
+<div class="table-wrap"><table><thead><tr><th>Test ID</th><th>Expected behavior</th></tr></thead><tbody><tr><td><code>empty-upload</code></td><td>Both upload routes reject an empty PNG with HTTP 400 and a project error.</td></tr><tr><td><code>corrupt-image</code></td><td>Both routes reject a truncated PNG with HTTP 400.</td></tr><tr><td><code>multiple-files</code></td><td>Both routes reject two file parts with HTTP 400.</td></tr><tr><td><code>mismatched-image-format</code></td><td>Both routes reject valid JPEG contents named as PNG with HTTP 400.</td></tr><tr><td><code>repeatable-download</code></td><td>Two GET requests for one completed PNG job return identical decodable bytes and the expected profile-specific watermark.</td></tr></tbody></table></div>
+<p>These are shared implementations used by both profiles, appended after the original ten cases. Each profile supplies its own valid upload fields and detector assertions. A completed suite can return HTTP 200 with failed cases; inspect the report or CLI exit code.</p>
+<h2 id="windows-powershell-setup">Windows PowerShell setup</h2>
+<p>Open PowerShell and enter the backend directory:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>Set-Location &#x27;C:\Users\PNF40\.vscode\ece-30861\Version_0.4&#x27;</code></pre></div>
+<p>If <code>.venv\Scripts\python.exe</code> already exists and its dependencies are installed, skip to starting the tester. Otherwise use a working Python 3.10 or newer interpreter to create an isolated environment. With the standard Python launcher:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre></div>
+<p>On the inspected PC, the <code>python</code> and <code>py</code> aliases were unavailable during verification. This installed application runtime was available and can instead create the environment:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$pythonExe = &#x27;C:\Program Files\WindowsApps\OpenAI.CodexPrimaryRuntime.v26-1119-907-0_26.1119.907.0_x64__3k8sg7r9htsxt\dependencies\python\python.exe&#x27;
+&amp; $pythonExe -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt</code></pre></div>
+<p>That fallback path is specific to the installed application version on this PC. On another PC, use its working Python interpreter. Calling the virtual environment&#x27;s Python directly avoids activation scripts and requires no PowerShell execution-policy change.</p>
+<h2 id="windows-start-the-tester">Windows start the tester</h2>
+<p>In the first PowerShell terminal, from <code>Version_0.4</code>:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$aimark = &#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system&#x27;
+$companion = &#x27;https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/&#x27;
+$env:POD_SYSTEM_URLS = &quot;$aimark,$companion&quot;
+$env:OWN_SYSTEM_URLS = $aimark
+.\.venv\Scripts\python.exe -m uvicorn tester_service.api:app --host 127.0.0.1 --port 8001</code></pre></div>
+<p>The terminal remains occupied while the tester runs. Open <a href="http://127.0.0.1:8001/docs">local API documentation</a>, or use the second terminal below. Press <strong>Ctrl+C</strong> in the server terminal to stop it.</p>
+<p>There is also a foreground launcher:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>.\scripts\start-tester.ps1
+.\scripts\start-tester.ps1 -Port 8011</code></pre></div>
+<p>If policy blocks <code>.ps1</code> execution, use the direct Python startup block above. The launcher does not change execution policy. If you choose a different port, use that port in the verification commands too.</p>
+<h2 id="windows-test-both-hosted-systems">Windows test both hosted systems</h2>
+<p>Open a second PowerShell terminal:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>Set-Location &#x27;C:\Users\PNF40\.vscode\ece-30861\Version_0.4&#x27;
+$tester = &#x27;http://127.0.0.1:8001&#x27;
+$aimark = &#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system&#x27;
+$companion = &#x27;https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/&#x27;
+
+.\.venv\Scripts\python.exe -m tester_service.verify --tester-url $tester --target $aimark --profile text-v1 --output &#x27;.\aimark-15-tests.json&#x27;
+.\.venv\Scripts\python.exe -m tester_service.verify --tester-url $tester --target $companion --profile companion-survey-v1 --output &#x27;.\companion-15-tests.json&#x27;</code></pre></div>
+<p>To run the exact optional-text profile against the companion as a strict contract comparison:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>.\.venv\Scripts\python.exe -m tester_service.verify --tester-url $tester --target $companion --profile text-v1 --output &#x27;.\companion-strict-15-tests.json&#x27;</code></pre></div>
+<p>Display an exported report&#x27;s case results:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>$saved = Get-Content -LiteralPath &#x27;.\companion-15-tests.json&#x27; -Raw -Encoding UTF8 | ConvertFrom-Json
+$saved.report.results | Format-Table test_id, outcome, message -Wrap
+$saved.counts</code></pre></div>
+<p>The CLI returns 0 when all cases pass, 1 when cases fail, error, or skip, and 2 for setup, communication, or invalid-report errors. Read <code>$LASTEXITCODE</code> immediately after the CLI command. Every invocation creates a fresh test session; output files are replaced when their names already exist.</p>
+<h2 id="unix-setup-and-startup">Unix setup and startup</h2>
+<p>On Linux, macOS, or WSL, first enter your copy of the <code>Version_0.4</code> directory. In WSL on this PC, the Windows checkout is normally available through <code>/mnt/c</code>:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code># WSL path; Linux/macOS users should substitute their checkout path.
+cd /mnt/c/Users/PNF40/.vscode/ece-30861/Version_0.4
+python3 -m venv .venv-unix
+./.venv-unix/bin/python -m pip install -r requirements.txt</code></pre></div>
+<p>The Unix examples use <code>.venv-unix</code>, keeping it separate from Windows <code>.venv</code>. A Windows-created environment has <code>Scripts/python.exe</code> and should not be reused as a native Linux/macOS environment. Pass the Unix interpreter explicitly through the launcher&#x27;s <code>PYTHON</code> setting.</p>
+<p>Start the tester in the first terminal:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>AIMARK=&#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system&#x27;
+COMPANION=&#x27;https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/&#x27;
+export POD_SYSTEM_URLS=&quot;$AIMARK,$COMPANION&quot;
+export OWN_SYSTEM_URLS=&quot;$AIMARK&quot;
+./.venv-unix/bin/python -m uvicorn tester_service.api:app --host 127.0.0.1 --port 8001</code></pre></div>
+<p>Or use the Bash launcher, with no executable-bit change required:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>PYTHON=&quot;$PWD/.venv-unix/bin/python&quot; bash ./scripts/start-tester.sh
+PYTHON=&quot;$PWD/.venv-unix/bin/python&quot; PORT=8011 bash ./scripts/start-tester.sh</code></pre></div>
+<p>The process stays in the foreground; stop it with <strong>Ctrl+C</strong>. For a separate Unix environment, use its full interpreter path:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>PYTHON=&#x27;/home/me/venvs/aimark/bin/python&#x27; bash ./scripts/start-tester.sh</code></pre></div>
+<p>In a second terminal, from your <code>Version_0.4</code> checkout:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>TESTER=&#x27;http://127.0.0.1:8001&#x27;
+AIMARK=&#x27;http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system&#x27;
+COMPANION=&#x27;https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system/&#x27;
+./.venv-unix/bin/python -m tester_service.verify --tester-url &quot;$TESTER&quot; --target &quot;$AIMARK&quot; --profile text-v1 --output aimark-15-tests.json
+./.venv-unix/bin/python -m tester_service.verify --tester-url &quot;$TESTER&quot; --target &quot;$COMPANION&quot; --profile companion-survey-v1 --output companion-15-tests.json</code></pre></div>
+<p>Optional strict comparison and report formatting:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>./.venv-unix/bin/python -m tester_service.verify --tester-url &quot;$TESTER&quot; --target &quot;$COMPANION&quot; --profile text-v1 --output companion-strict-15-tests.json
+printf &#x27;CLI exit code: %s\n&#x27; &quot;$?&quot;
+./.venv-unix/bin/python -m json.tool companion-15-tests.json</code></pre></div>
+<h2 id="also-run-your-aimark-system-locally">Also run your AIMArk system locally</h2>
+<p>You have the AIMArk backend source, so you can also run its system API locally in a third terminal. The companion&#x27;s backend source was not supplied; its tests use the remote Lightsail URL.</p>
+<p>PowerShell:</p>
+<div class="code-block"><div class="code-caption"><span>powershell</span><button class="copy" type="button">Copy commands</button></div><pre><code>Set-Location &#x27;C:\Users\PNF40\.vscode\ece-30861\Version_0.4&#x27;
+.\.venv\Scripts\python.exe -m uvicorn system_service.api:app --host 127.0.0.1 --port 8000</code></pre></div>
+<p>Unix, from <code>Version_0.4</code>:</p>
+<div class="code-block"><div class="code-caption"><span>bash</span><button class="copy" type="button">Copy commands</button></div><pre><code>./.venv-unix/bin/python -m uvicorn system_service.api:app --host 127.0.0.1 --port 8000</code></pre></div>
+<p>This standalone system&#x27;s base is <code>http://127.0.0.1:8000</code>, without <code>/system</code>. Add that base to <code>POD_SYSTEM_URLS</code> in the tester&#x27;s server terminal and restart the tester before selecting it. To run the combined browser and API application instead, use <code>.venv</code> Python with <code>main.py</code>; its system base includes <code>/system</code>.</p>
+<h2 id="reports-and-current-deployment">Reports and current deployment</h2>
+<p>See <a href="verification.html">expanded live results</a> and the <a href="README.html">full service guide</a>. The five shared checks are implemented in <code>tester_service/shared_cases.py</code>; both profiles append the same five case IDs. The launcher scripts preserve explicitly supplied allowlist settings, so an existing <code>POD_SYSTEM_URLS</code> value must include every target you intend to test.</p>
+<p>These commands run the updated code locally. The AWS-hosted tester still requires deployment of the updated source and configuration before it serves the expanded suite. No inspection session is needed to run these terminal commands.</p></main></div><script>document.querySelectorAll('.copy').forEach(button=>button.addEventListener('click',async()=>{const value=button.closest('.code-block').querySelector('code').textContent;try{await navigator.clipboard.writeText(value);}catch(error){const box=document.createElement('textarea');box.value=value;document.body.appendChild(box);box.select();document.execCommand('copy');box.remove();}button.textContent='Copied';setTimeout(()=>button.textContent='Copy commands',1600);}));</script></body></html>

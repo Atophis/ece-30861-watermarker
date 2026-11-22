@@ -1,0 +1,1115 @@
+{
+  "format": "aimark-http-agent-guide",
+  "format_version": "1.0.0",
+  "generated_at_utc": "2026-11-21T16:45:30.910897+00:00",
+  "base_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com",
+  "service_bases": {
+    "browser": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com",
+    "system": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+    "tester": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester"
+  },
+  "verification": {
+    "checked_at_utc": "2026-11-21T16:36:14.515248+00:00",
+    "source": "evidence/verification-results.json",
+    "scope": "Public HTTP route checks and small synthetic media; no AWS console or large uploads.",
+    "all_recorded_assertions_passed": true,
+    "tester_api_case_counts": {
+      "pass": 10,
+      "fail": 0,
+      "error": 0,
+      "skip": 0
+    },
+    "large_upload_limits_live_tested": false,
+    "live_deployment_is_authority": true,
+    "unobserved_routes": "Endpoints with live_observed=false are source-derived and have no direct live request in this evidence snapshot.",
+    "recorded_assertion_count": 49,
+    "recorded_request_count": 58,
+    "source_routing_note": "Starlette Route receives WSGIMiddleware as an ASGI callable instance; omitted methods permits POST. Source and successful live POST /tester/run agree.",
+    "browser_tester": {
+      "status": "passed",
+      "mode": "full",
+      "test_groups_run": 21,
+      "passed_test_groups": 21,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "successful": true,
+      "evidence_response": "evidence/responses/057-browser-tester-report.json",
+      "scope": "Server-local full browser/media regression suite; separate from live HTTP endpoint checks."
+    }
+  },
+  "transport": {
+    "verified_scheme": "http",
+    "https_verified": false,
+    "authentication_required_by_audited_code": false,
+    "session_header_is_authentication": false,
+    "default_client_connect_timeout_seconds": 10,
+    "recommended_job_poll_interval_seconds": 1,
+    "recommended_job_poll_deadline_seconds": 120,
+    "recommended_tester_request_timeout_seconds": 120
+  },
+  "limits": {
+    "system_api": {
+      "max_file_bytes": 100000000,
+      "max_multipart_request_bytes": 101048576,
+      "payload_max_characters": 64,
+      "files_per_request": 1,
+      "formats": [
+        "png",
+        "jpg",
+        "jpeg",
+        "wav",
+        "mp3",
+        "mp4"
+      ],
+      "multipart_file_field": "file",
+      "watermark_kind": "Versioned text metadata record; detect through /system/detect"
+    },
+    "browser": {
+      "max_file_bytes": 524288000,
+      "max_multipart_request_bytes": 525336576,
+      "files_per_request": 1,
+      "formats": [
+        "png",
+        "jpg",
+        "jpeg",
+        "m4a",
+        "mp3",
+        "wav",
+        "mp4",
+        "avi",
+        "mov",
+        "mpg",
+        "mpeg",
+        "mpeg2",
+        "mpeg-2",
+        "m2v"
+      ],
+      "multipart_file_field": "user-file",
+      "minimum_image_video_dimensions_pixels": [
+        8,
+        8
+      ],
+      "watermark_kind": "Fixed visual/audio marker; detect through POST /detection"
+    },
+    "test_json_body_max_bytes": 16384,
+    "session_id_max_characters": 200,
+    "session_id_non_whitespace_required": true,
+    "tester_source_deadlines_seconds": {
+      "setup": 10,
+      "run": 45,
+      "single_target_call": 5
+    },
+    "browser_tester_source_deadline_seconds": 180,
+    "basis": "Backend configuration and live contracts; caps were not stress-tested over HTTP."
+  },
+  "sessions": {
+    "header": "X-Test-Session-Id",
+    "required_for_standalone_jobs": false,
+    "create": "POST /system/test/setup with a unique session_id and empty setup object",
+    "lifecycle_rule": "Use the same session header on creation, polling, download, and detection. If omitted for creation, omit it for subsequent access to that job.",
+    "unknown_header_session_status": 404,
+    "duplicate_system_session_status": 409,
+    "tester_setup_returns_generated_session_id": true,
+    "tester_run_once_per_session": true
+  },
+  "workflows": {
+    "api_watermark_detect": [
+      {
+        "step": 1,
+        "request": "POST /system/detect",
+        "input": "Original file under multipart field file",
+        "expected": "200; synthetic clean originals detected=false"
+      },
+      {
+        "step": 2,
+        "request": "POST /system/watermark-jobs",
+        "input": "file plus optional payload <=64 characters",
+        "expected": "202; save id and Location"
+      },
+      {
+        "step": 3,
+        "request": "GET /system/watermark-jobs/{saved-id}",
+        "repeat_until": [
+          "completed",
+          "failed"
+        ],
+        "on_failed": "Stop and report error; do not download",
+        "deadline_seconds": 120
+      },
+      {
+        "step": 4,
+        "request": "GET resultUrl from completed job",
+        "expected": "200 binary",
+        "resolve_url_against": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com",
+        "save_to_new_file": true
+      },
+      {
+        "step": 5,
+        "request": "POST /system/detect",
+        "input": "Downloaded marked file under multipart field file",
+        "expected": "200; detected=true; payload equals submitted text, or null when omitted"
+      }
+    ],
+    "browser_watermark_detect": [
+      {
+        "step": 1,
+        "request": "POST /insert_submit",
+        "input": "One file under multipart field user-file",
+        "expected": "200 HTML; preserve result and immediately download"
+      },
+      {
+        "step": 2,
+        "request": "GET /download",
+        "expected": "200 binary; save to new file",
+        "concurrency_caution": "Download is shared in one server process; another upload or worker can affect it."
+      },
+      {
+        "step": 3,
+        "request": "POST /detection",
+        "input": "Marked file under multipart field user-file",
+        "expected": "303 Location=/detection/found; follow redirect to save final HTML if desired"
+      }
+    ],
+    "tester_api": [
+      {
+        "step": 1,
+        "request": "POST /tester/test/setup",
+        "json": {
+          "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system"
+        },
+        "expected": "201; save generated session_id"
+      },
+      {
+        "step": 2,
+        "request": "POST /tester/test/run",
+        "json_template": {
+          "session_id": "<saved-id>"
+        },
+        "expected": "200 report; inspect every results[].outcome",
+        "on_500": "Retrieve stored report with same ID; do not start same session again"
+      },
+      {
+        "step": 3,
+        "request": "GET /tester/test/report?session_id=<URL-encoded-saved-id>",
+        "expected": "200 final report; 409 means suite has not ended"
+      }
+    ],
+    "browser_tester": [
+      {
+        "step": 1,
+        "request": "POST /tester/run",
+        "form": {
+          "mode": "quick"
+        },
+        "expected": "303; capture Location /tester?run=<run-id>"
+      },
+      {
+        "step": 2,
+        "request": "GET captured Location",
+        "expected": "200 HTML; refresh while running"
+      },
+      {
+        "step": 3,
+        "request": "GET /tester/report/<run-id>",
+        "expected": "200 JSON; inspect status running/passed/failed/error; poll bounded by 210 seconds"
+      }
+    ]
+  },
+  "error_handling": {
+    "system_project_error_keys": [
+      "code",
+      "message"
+    ],
+    "system_test_error_extra_key": {
+      "source": "system"
+    },
+    "tester_error_keys": [
+      "message",
+      "source"
+    ],
+    "tester_error_sources": [
+      "tester",
+      "system",
+      "communication",
+      "unknown"
+    ],
+    "statuses": {
+      "400": "Malformed request, damaged media, too many files, invalid payload or session syntax.",
+      "403": "Tester target base URL is outside configured POD_SYSTEM_URLS.",
+      "404": "Unknown job/session/run/resource, or wrong prefix/trailing slash.",
+      "409": "Job pending/failed, duplicate system session, suite pending, or session already run. Read error code/message before retrying.",
+      "413": "File or whole request exceeds a configured application or proxy limit.",
+      "415": "Unsupported media extension/content.",
+      "500": "Internal, target, or communication failure; retrieve tester report after aborted run.",
+      "503": "Browser tester unable to start."
+    },
+    "retry_rules": [
+      "GET requests may be retried with bounded backoff.",
+      "Poll 409 only when the body says job_not_ready or suite has not ended.",
+      "Do not blindly retry successful or ambiguous mutating POSTs; they can create new jobs/sessions or conflict.",
+      "Use HTTP status and Content-Type before treating a body as JSON, HTML, or media.",
+      "A detection response with detected=false is a valid successful result.",
+      "HTTP 200 tester report does not imply every case passed."
+    ]
+  },
+  "agent_rules": [
+    "Prefer /system job API for concurrent or unattended work.",
+    "Use exact browser paths /system and /tester. /system/ and /tester/ returned 404.",
+    "Use /system as system base and /tester as tester base; do not duplicate prefixes.",
+    "Use API field file and browser field user-file; curl must set multipart boundaries itself.",
+    "Use curl.exe explicitly in Windows PowerShell to avoid curl alias ambiguity.",
+    "Use @JSON-file request bodies with curl for portable shell quoting.",
+    "Save media with an explicit output filename and preserve its valid extension.",
+    "Keep browser and API watermark/detector workflows separate.",
+    "Direct GET /detection/found or /detection/not-found only renders a fixed page; it does not prove a file was checked.",
+    "No HTTP session header provides authentication. Do not treat a known session ID as an access credential.",
+    "Code/component/system/model coverage null values mean unavailable instrumentation/mapping, not zero coverage.",
+    "Do not use legacy ai_status/ai_tools survey fields as the active system request contract."
+  ],
+  "tester_target_configuration": {
+    "environment_allowlist": "POD_SYSTEM_URLS",
+    "same_team_environment": "OWN_SYSTEM_URLS",
+    "match": "Exact normalized base URL; include service prefix /system.",
+    "live_public_system_target_accepted": true,
+    "url_constraints": [
+      "HTTP or HTTPS only",
+      "No credentials, query, fragment, backslash, or dot path components",
+      "No /test suffix"
+    ],
+    "configuration_changes_require_service_restart": true
+  },
+  "storage_and_side_effects": {
+    "system_jobs": "SQLite per configured SYSTEM_STATE_DB/WATERMARK_STATE_DB; local instance defaults. Results retain their own job IDs.",
+    "tester_reports": "SQLite per TESTER_STATE_DB; local instance default.",
+    "browser_download": "One module-level result per server process, shared by clients. New submission clears it before validation; restart loses it.",
+    "browser_tester": "Subprocess and temporary records shared among workers on one instance; reports may be unavailable on another instance.",
+    "multi_instance_durability_verified": false
+  },
+  "openapi_exports": {
+    "system": "system.openapi.json",
+    "tester": "tester.openapi.json",
+    "normalization": {
+      "description": "Exported servers are absolute deployed URLs. Literal JSON null schema type entries were corrected to the string null. Raw live evidence remains unchanged.",
+      "changed_schema_type_pointers": {
+        "system": [
+          "/components/schemas/Job/properties/resultUrl/type",
+          "/components/schemas/Job/properties/error/type",
+          "/components/schemas/DetectionResult/properties/payload/type"
+        ],
+        "tester": []
+      }
+    }
+  },
+  "endpoints": [
+    {
+      "id": "system-getHealth",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/health",
+      "summary": "Check that the service is running",
+      "request_content_types": [],
+      "documented_response_statuses": [
+        "200"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1health/get",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/009-system-health.json"
+      },
+      "safe_to_repeat": true,
+      "state_effect": "None"
+    },
+    {
+      "id": "system-createWatermarkJob",
+      "service": "system",
+      "method": "POST",
+      "path": "/system/watermark-jobs",
+      "summary": "Upload a media file to be watermarked",
+      "request_content_types": [
+        "multipart/form-data"
+      ],
+      "documented_response_statuses": [
+        "202",
+        "400",
+        "413",
+        "415"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1watermark-jobs/post",
+      "evidence": {
+        "live_observed": true,
+        "status": 202,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/021-api-submit-png.json"
+      },
+      "request_fields": {
+        "file": {
+          "required": true,
+          "type": "binary",
+          "count": 1
+        },
+        "payload": {
+          "required": false,
+          "type": "string",
+          "max_characters": 64
+        }
+      },
+      "state_effect": "Creates a persistent job and marks a new copy; source file on client is unchanged.",
+      "safe_to_repeat": false,
+      "retry_guidance": "No idempotency key. A repeated successful POST creates another job."
+    },
+    {
+      "id": "system-getWatermarkJob",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/watermark-jobs/{jobId}",
+      "summary": "Get the status of a watermarking job",
+      "request_content_types": [],
+      "documented_response_statuses": [
+        "200",
+        "404"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1watermark-jobs~1{jobId}/get",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/022-api-poll-png.json"
+      },
+      "safe_to_repeat": true,
+      "state_effect": "May wake pending job worker.",
+      "terminal_states": [
+        "completed",
+        "failed"
+      ]
+    },
+    {
+      "id": "system-getWatermarkJobResult",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/watermark-jobs/{jobId}/result",
+      "summary": "Download the watermarked file",
+      "request_content_types": [],
+      "documented_response_statuses": [
+        "200",
+        "404",
+        "409"
+      ],
+      "response_format": "binary",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1watermark-jobs~1{jobId}~1result/get",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "image/png",
+        "evidence_response": "evidence/responses/023-api-download-png.bin"
+      },
+      "safe_to_repeat": true,
+      "state_effect": "May wake pending job worker; returns original-format binary on success.",
+      "pending_status": 409,
+      "save_response_as_binary": true
+    },
+    {
+      "id": "system-detectWatermark",
+      "service": "system",
+      "method": "POST",
+      "path": "/system/detect",
+      "summary": "Check a media file for a watermark",
+      "request_content_types": [
+        "multipart/form-data"
+      ],
+      "documented_response_statuses": [
+        "200",
+        "400",
+        "413",
+        "415"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1detect/post",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/024-api-marked-detect-png.json"
+      },
+      "request_fields": {
+        "file": {
+          "required": true,
+          "type": "binary",
+          "count": 1
+        }
+      },
+      "safe_to_repeat": true,
+      "state_effect": "No stored job or download replacement.",
+      "output_keys": [
+        "detected",
+        "confidence",
+        "mediaKind",
+        "payload"
+      ],
+      "negative_detection_is_error": false
+    },
+    {
+      "id": "system-post-test-setup",
+      "service": "system",
+      "method": "POST",
+      "path": "/system/test/setup",
+      "summary": "Prepare resources for a session and return the same ID",
+      "request_content_types": [
+        "application/json"
+      ],
+      "documented_response_statuses": [
+        "201",
+        "400",
+        "409",
+        "500"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1test~1setup/post",
+      "evidence": {
+        "live_observed": true,
+        "status": 201,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/051-system-test-setup.json"
+      },
+      "request_fields": {
+        "session_id": {
+          "required": true,
+          "type": "string",
+          "min_characters": 1,
+          "max_characters": 200,
+          "non_whitespace_required": true
+        },
+        "setup": {
+          "required": false,
+          "type": "object",
+          "must_equal": {}
+        }
+      },
+      "safe_to_repeat": false,
+      "state_effect": "Registers unique system session. Duplicate session returns 409."
+    },
+    {
+      "id": "system-get-test-report",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/test/report",
+      "summary": "Code coverage measured for this session (currently unavailable -> nulls)",
+      "request_content_types": [],
+      "documented_response_statuses": [
+        "200",
+        "400",
+        "404"
+      ],
+      "response_format": "json",
+      "openapi_file": "system.openapi.json",
+      "openapi_pointer": "/paths/~1test~1report/get",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/052-system-test-report.json"
+      },
+      "query_fields": {
+        "session_id": {
+          "required": true,
+          "count": 1,
+          "max_characters": 200
+        }
+      },
+      "safe_to_repeat": true,
+      "state_effect": "None; reports source-line coverage availability."
+    },
+    {
+      "id": "tester-post-test-setup",
+      "service": "tester",
+      "method": "POST",
+      "path": "/tester/test/setup",
+      "summary": "Prepare a new session on an approved target system",
+      "request_content_types": [
+        "application/json"
+      ],
+      "documented_response_statuses": [
+        "201",
+        "default"
+      ],
+      "response_format": "json",
+      "openapi_file": "tester.openapi.json",
+      "openapi_pointer": "/paths/~1test~1setup/post",
+      "evidence": {
+        "live_observed": true,
+        "status": 201,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/053-tester-public-target-setup.json"
+      },
+      "request_fields": {
+        "target_url": {
+          "required": true,
+          "type": "string",
+          "example": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+          "must_be_allowlisted": true
+        }
+      },
+      "safe_to_repeat": false,
+      "state_effect": "Contacts target setup, registers a new generated tester session.",
+      "additional_error_statuses": [
+        400,
+        403,
+        500
+      ]
+    },
+    {
+      "id": "tester-post-test-run",
+      "service": "tester",
+      "method": "POST",
+      "path": "/tester/test/run",
+      "summary": "Run the suite once and store its final report",
+      "request_content_types": [
+        "application/json"
+      ],
+      "documented_response_statuses": [
+        "200",
+        "409",
+        "500",
+        "default"
+      ],
+      "response_format": "json",
+      "openapi_file": "tester.openapi.json",
+      "openapi_pointer": "/paths/~1test~1run/post",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/054-tester-api-run.json"
+      },
+      "request_fields": {
+        "session_id": {
+          "required": true,
+          "type": "string",
+          "max_characters": 200
+        }
+      },
+      "safe_to_repeat": false,
+      "state_effect": "Runs suite against prepared target and stores report. Exactly one run per session.",
+      "additional_error_statuses": [
+        400,
+        404,
+        409,
+        500
+      ],
+      "http_200_can_contain_failed_cases": true,
+      "recover_after_abort": "GET /tester/test/report?session_id=<same-session-id>"
+    },
+    {
+      "id": "tester-get-test-report",
+      "service": "tester",
+      "method": "GET",
+      "path": "/tester/test/report",
+      "summary": "Retrieve the finalized suite report without rerunning tests",
+      "request_content_types": [],
+      "documented_response_statuses": [
+        "200",
+        "409",
+        "default"
+      ],
+      "response_format": "json",
+      "openapi_file": "tester.openapi.json",
+      "openapi_pointer": "/paths/~1test~1report/get",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/055-tester-api-report.json"
+      },
+      "query_fields": {
+        "session_id": {
+          "required": true,
+          "count": 1,
+          "max_characters": 200
+        }
+      },
+      "safe_to_repeat": true,
+      "state_effect": "None; retrieves saved finalized/aborted suite report.",
+      "pending_status": 409,
+      "additional_error_statuses": [
+        400,
+        404
+      ]
+    },
+    {
+      "id": "browser-get-",
+      "service": "browser",
+      "method": "GET",
+      "path": "/",
+      "summary": "Redirect to watermark page",
+      "documented_response_statuses": [
+        302
+      ],
+      "response_format": "redirect",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 302,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/001-root.html"
+      }
+    },
+    {
+      "id": "browser-post-",
+      "service": "browser",
+      "method": "POST",
+      "path": "/",
+      "summary": "Redirect to watermark page",
+      "documented_response_statuses": [
+        302
+      ],
+      "response_format": "redirect",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": false,
+        "basis": "Backend route audit"
+      }
+    },
+    {
+      "id": "browser-get-insert",
+      "service": "browser",
+      "method": "GET",
+      "path": "/insert",
+      "summary": "Legacy watermark-page alias",
+      "documented_response_statuses": [
+        302
+      ],
+      "response_format": "redirect",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 302,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/002-insert-alias.html"
+      }
+    },
+    {
+      "id": "browser-get-system",
+      "service": "browser",
+      "method": "GET",
+      "path": "/system",
+      "summary": "Watermark upload form",
+      "documented_response_statuses": [
+        200
+      ],
+      "response_format": "html",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/003-watermark-html.html"
+      }
+    },
+    {
+      "id": "browser-post-insert_submit",
+      "service": "browser",
+      "method": "POST",
+      "path": "/insert_submit",
+      "summary": "Watermark one browser upload and render download page",
+      "documented_response_statuses": [
+        200,
+        400,
+        413
+      ],
+      "response_format": "html-or-text-error",
+      "request_fields": {
+        "user-file": {
+          "required": true,
+          "type": "binary",
+          "count": 1
+        }
+      },
+      "state_effect": "Clears previous shared download before validation; replaces it on success.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/046-browser-watermark-submit.html"
+      },
+      "request_content_types": [
+        "multipart/form-data"
+      ]
+    },
+    {
+      "id": "browser-get-download",
+      "service": "browser",
+      "method": "GET",
+      "path": "/download",
+      "summary": "Download latest browser watermark result",
+      "documented_response_statuses": [
+        200,
+        400
+      ],
+      "response_format": "binary-or-text-error",
+      "request_fields": {},
+      "state_effect": "None; uses shared process-local download, potentially another client upload.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "image/png",
+        "evidence_response": "evidence/responses/047-browser-download.bin"
+      }
+    },
+    {
+      "id": "browser-get-detection",
+      "service": "browser",
+      "method": "GET",
+      "path": "/detection",
+      "summary": "Detection upload form",
+      "documented_response_statuses": [
+        200
+      ],
+      "response_format": "html",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/004-detection-html.html"
+      }
+    },
+    {
+      "id": "browser-post-detection",
+      "service": "browser",
+      "method": "POST",
+      "path": "/detection",
+      "summary": "Check browser watermark and redirect to outcome page",
+      "documented_response_statuses": [
+        303,
+        400,
+        413
+      ],
+      "response_format": "redirect-or-html-error",
+      "request_fields": {
+        "user-file": {
+          "required": true,
+          "type": "binary",
+          "count": 1
+        }
+      },
+      "state_effect": "None; does not clear current download.",
+      "evidence": {
+        "live_observed": true,
+        "status": 303,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/048-browser-marked-detect.html"
+      },
+      "request_content_types": [
+        "multipart/form-data"
+      ],
+      "success_locations": [
+        "/detection/found",
+        "/detection/not-found"
+      ]
+    },
+    {
+      "id": "browser-get-detection-found",
+      "service": "browser",
+      "method": "GET",
+      "path": "/detection/found",
+      "summary": "Fixed positive outcome page",
+      "documented_response_statuses": [
+        200
+      ],
+      "response_format": "html",
+      "request_fields": {},
+      "state_effect": "None; direct GET does not process a file.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/006-found-html.html"
+      }
+    },
+    {
+      "id": "browser-get-detection-not-found",
+      "service": "browser",
+      "method": "GET",
+      "path": "/detection/not-found",
+      "summary": "Fixed negative outcome page",
+      "documented_response_statuses": [
+        200
+      ],
+      "response_format": "html",
+      "request_fields": {},
+      "state_effect": "None; direct GET does not process a file.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/007-not-found-html.html"
+      }
+    },
+    {
+      "id": "browser-get-tester",
+      "service": "browser",
+      "method": "GET",
+      "path": "/tester",
+      "summary": "Browser automatic tester and optional run display",
+      "documented_response_statuses": [
+        200,
+        404
+      ],
+      "response_format": "html",
+      "request_fields": {},
+      "state_effect": "None; optional run query selects existing run.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/005-tester-html.html"
+      },
+      "query_fields": {
+        "run": {
+          "required": false,
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$"
+        }
+      },
+      "additional_evidence": [
+        {
+          "live_observed": true,
+          "status": 200,
+          "content_type": "text/html; charset=utf-8",
+          "evidence_response": "evidence/responses/058-browser-tester-final-html.html",
+          "purpose": "Final successful browser tester HTML results"
+        }
+      ]
+    },
+    {
+      "id": "browser-post-tester-run",
+      "service": "browser",
+      "method": "POST",
+      "path": "/tester/run",
+      "summary": "Start isolated browser regression suite",
+      "documented_response_statuses": [
+        303,
+        400,
+        503
+      ],
+      "response_format": "redirect-or-html-error",
+      "request_fields": {
+        "mode": {
+          "required": false,
+          "type": "string",
+          "enum": [
+            "quick",
+            "full"
+          ],
+          "default": "full"
+        }
+      },
+      "state_effect": "Starts or reuses instance active browser tester subprocess; does not change current upload.",
+      "evidence": {
+        "live_observed": true,
+        "status": 303,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/056-browser-tester-run.html"
+      },
+      "request_content_types": [
+        "application/x-www-form-urlencoded"
+      ]
+    },
+    {
+      "id": "browser-get-tester-report-{run_id}",
+      "service": "browser",
+      "method": "GET",
+      "path": "/tester/report/{run_id}",
+      "summary": "Download current browser tester JSON report",
+      "documented_response_statuses": [
+        200,
+        404
+      ],
+      "response_format": "json-attachment",
+      "request_fields": {},
+      "state_effect": "None; run_id must be 32 lowercase hexadecimal characters.",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/057-browser-tester-report.json"
+      }
+    },
+    {
+      "id": "browser-get-assets-{filename}",
+      "service": "browser",
+      "method": "GET",
+      "path": "/assets/{filename}",
+      "summary": "Static browser assets",
+      "documented_response_statuses": [
+        200,
+        404
+      ],
+      "response_format": "asset-dependent",
+      "request_fields": {},
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/css; charset=utf-8",
+        "evidence_response": "evidence/responses/008-style-css.bin"
+      }
+    },
+    {
+      "id": "system-docs",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/docs",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/010-system-docs.html"
+      },
+      "notes": [
+        "Docs/ReDoc rendering requires their external JavaScript resources."
+      ]
+    },
+    {
+      "id": "system-redoc",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/redoc",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/011-system-redoc.html"
+      },
+      "notes": [
+        "Docs/ReDoc rendering requires their external JavaScript resources."
+      ]
+    },
+    {
+      "id": "system-openapi-json",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/openapi.json",
+      "summary": "FastAPI documentation resource",
+      "response_format": "json",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/012-system-openapi.json"
+      },
+      "notes": []
+    },
+    {
+      "id": "system-docs-oauth2-redirect",
+      "service": "system",
+      "method": "GET",
+      "path": "/system/docs/oauth2-redirect",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": false,
+        "basis": "FastAPI default documentation route"
+      },
+      "notes": []
+    },
+    {
+      "id": "tester-docs",
+      "service": "tester",
+      "method": "GET",
+      "path": "/tester/docs",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/013-tester-docs.html"
+      },
+      "notes": [
+        "Docs/ReDoc rendering requires their external JavaScript resources."
+      ]
+    },
+    {
+      "id": "tester-redoc",
+      "service": "tester",
+      "method": "GET",
+      "path": "/tester/redoc",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "text/html; charset=utf-8",
+        "evidence_response": "evidence/responses/014-tester-redoc.html"
+      },
+      "notes": [
+        "Docs/ReDoc rendering requires their external JavaScript resources."
+      ]
+    },
+    {
+      "id": "tester-openapi-json",
+      "service": "tester",
+      "method": "GET",
+      "path": "/tester/openapi.json",
+      "summary": "FastAPI documentation resource",
+      "response_format": "json",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": true,
+        "status": 200,
+        "content_type": "application/json",
+        "evidence_response": "evidence/responses/015-tester-openapi.json"
+      },
+      "notes": []
+    },
+    {
+      "id": "tester-docs-oauth2-redirect",
+      "service": "tester",
+      "method": "GET",
+      "path": "/tester/docs/oauth2-redirect",
+      "summary": "FastAPI documentation resource",
+      "response_format": "html",
+      "safe_to_repeat": true,
+      "state_effect": "None",
+      "evidence": {
+        "live_observed": false,
+        "basis": "FastAPI default documentation route"
+      },
+      "notes": []
+    }
+  ]
+}

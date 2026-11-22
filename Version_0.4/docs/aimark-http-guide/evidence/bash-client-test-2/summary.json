@@ -1,0 +1,20 @@
+{
+  "verified_at_utc": "2026-11-21T16:42:22.846104+00:00",
+  "system_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+  "job_id": "d8c2cb51-c0e1-427b-88ff-c640a2175c9c",
+  "job_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system/watermark-jobs/d8c2cb51-c0e1-427b-88ff-c640a2175c9c",
+  "input_file": "C:\\Users\\PNF40\\.codex\\.chatgpt-projects\\g-p-6ad38920ff048191bd13b2cf3b7342bd\\deliverables\\aimark-http-guide\\evidence\\samples\\sample.jpg",
+  "output_file": "C:\\Users\\PNF40\\.codex\\.chatgpt-projects\\g-p-6ad38920ff048191bd13b2cf3b7342bd\\deliverables\\aimark-http-guide\\evidence\\bash-client-test-2\\watermarked.jpg",
+  "original_detection": {
+    "detected": false,
+    "confidence": 0.0,
+    "mediaKind": "image",
+    "payload": null
+  },
+  "result_detection": {
+    "detected": true,
+    "confidence": 1.0,
+    "mediaKind": "image",
+    "payload": "ECE30861 live \"quoted\" cafe"
+  }
+}

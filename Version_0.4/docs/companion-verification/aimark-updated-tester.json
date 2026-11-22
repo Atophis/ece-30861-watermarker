@@ -1,0 +1,286 @@
+{
+  "format": "aimark-tester-verification",
+  "format_version": "1.0.0",
+  "started_at_utc": "2026-11-21T17:13:40.704701+00:00",
+  "tester_url": "http://127.0.0.1:52574",
+  "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+  "profile": "text-v1",
+  "session_id": "8e535145-cec9-4123-a84c-92ddab063dc3",
+  "setup": {
+    "method": "POST",
+    "url": "http://127.0.0.1:52574/test/setup",
+    "status": 201,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "8e535145-cec9-4123-a84c-92ddab063dc3"
+    }
+  },
+  "run": {
+    "method": "POST",
+    "url": "http://127.0.0.1:52574/test/run",
+    "status": 200,
+    "content_type": "application/json",
+    "body": {
+      "session_id": "8e535145-cec9-4123-a84c-92ddab063dc3",
+      "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+      "results": [
+        {
+          "test_id": "health",
+          "outcome": "pass",
+          "message": "Health endpoint returned HTTP 200 with a status."
+        },
+        {
+          "test_id": "roundtrip-png",
+          "outcome": "pass",
+          "message": "Clean PNG tested negative. Its marked download decoded as PNG and tested positive."
+        },
+        {
+          "test_id": "roundtrip-jpeg",
+          "outcome": "pass",
+          "message": "Clean JPEG tested negative. Its marked download decoded as JPEG and tested positive."
+        },
+        {
+          "test_id": "roundtrip-wav",
+          "outcome": "pass",
+          "message": "Clean WAV tested negative. Its marked download decoded as WAV and tested positive."
+        },
+        {
+          "test_id": "roundtrip-mp3",
+          "outcome": "pass",
+          "message": "Clean MP3 tested negative. Its marked download decoded as MP3 and tested positive."
+        },
+        {
+          "test_id": "roundtrip-mp4",
+          "outcome": "pass",
+          "message": "Clean MP4 tested negative. Its marked download decoded as MP4 and tested positive."
+        },
+        {
+          "test_id": "independent-jobs",
+          "outcome": "pass",
+          "message": "Two jobs on the same image retained their own IDs and payloads."
+        },
+        {
+          "test_id": "malformed-upload",
+          "outcome": "pass",
+          "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+        },
+        {
+          "test_id": "unsupported-media",
+          "outcome": "pass",
+          "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+        },
+        {
+          "test_id": "unknown-job",
+          "outcome": "pass",
+          "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+        }
+      ],
+      "coverage": {
+        "code": {
+          "covered": null,
+          "total": null,
+          "basis": "Source-line coverage instrumentation is unavailable for this system."
+        },
+        "component": {
+          "covered": null,
+          "total": null,
+          "basis": "The supplied pod API does not enumerate components or their exercise rules."
+        },
+        "system": {
+          "covered": null,
+          "total": null,
+          "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+        },
+        "model": {
+          "covered": null,
+          "total": null,
+          "basis": "No versioned milestone design requirement inventory or mapping to these tests was supplied."
+        }
+      },
+      "profile": "text-v1",
+      "profile_description": "The supplied optional-text YAML and original ten-case suite."
+    }
+  },
+  "report_fetches": [
+    {
+      "method": "GET",
+      "url": "http://127.0.0.1:52574/test/report?session_id=8e535145-cec9-4123-a84c-92ddab063dc3",
+      "status": 200,
+      "content_type": "application/json",
+      "body": {
+        "session_id": "8e535145-cec9-4123-a84c-92ddab063dc3",
+        "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+        "results": [
+          {
+            "test_id": "health",
+            "outcome": "pass",
+            "message": "Health endpoint returned HTTP 200 with a status."
+          },
+          {
+            "test_id": "roundtrip-png",
+            "outcome": "pass",
+            "message": "Clean PNG tested negative. Its marked download decoded as PNG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-jpeg",
+            "outcome": "pass",
+            "message": "Clean JPEG tested negative. Its marked download decoded as JPEG and tested positive."
+          },
+          {
+            "test_id": "roundtrip-wav",
+            "outcome": "pass",
+            "message": "Clean WAV tested negative. Its marked download decoded as WAV and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp3",
+            "outcome": "pass",
+            "message": "Clean MP3 tested negative. Its marked download decoded as MP3 and tested positive."
+          },
+          {
+            "test_id": "roundtrip-mp4",
+            "outcome": "pass",
+            "message": "Clean MP4 tested negative. Its marked download decoded as MP4 and tested positive."
+          },
+          {
+            "test_id": "independent-jobs",
+            "outcome": "pass",
+            "message": "Two jobs on the same image retained their own IDs and payloads."
+          },
+          {
+            "test_id": "malformed-upload",
+            "outcome": "pass",
+            "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+          },
+          {
+            "test_id": "unsupported-media",
+            "outcome": "pass",
+            "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+          },
+          {
+            "test_id": "unknown-job",
+            "outcome": "pass",
+            "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+          }
+        ],
+        "coverage": {
+          "code": {
+            "covered": null,
+            "total": null,
+            "basis": "Source-line coverage instrumentation is unavailable for this system."
+          },
+          "component": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API does not enumerate components or their exercise rules."
+          },
+          "system": {
+            "covered": null,
+            "total": null,
+            "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+          },
+          "model": {
+            "covered": null,
+            "total": null,
+            "basis": "No versioned milestone design requirement inventory or mapping to these tests was supplied."
+          }
+        },
+        "profile": "text-v1",
+        "profile_description": "The supplied optional-text YAML and original ten-case suite."
+      }
+    }
+  ],
+  "report_status": 200,
+  "report": {
+    "session_id": "8e535145-cec9-4123-a84c-92ddab063dc3",
+    "target_url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system",
+    "results": [
+      {
+        "test_id": "health",
+        "outcome": "pass",
+        "message": "Health endpoint returned HTTP 200 with a status."
+      },
+      {
+        "test_id": "roundtrip-png",
+        "outcome": "pass",
+        "message": "Clean PNG tested negative. Its marked download decoded as PNG and tested positive."
+      },
+      {
+        "test_id": "roundtrip-jpeg",
+        "outcome": "pass",
+        "message": "Clean JPEG tested negative. Its marked download decoded as JPEG and tested positive."
+      },
+      {
+        "test_id": "roundtrip-wav",
+        "outcome": "pass",
+        "message": "Clean WAV tested negative. Its marked download decoded as WAV and tested positive."
+      },
+      {
+        "test_id": "roundtrip-mp3",
+        "outcome": "pass",
+        "message": "Clean MP3 tested negative. Its marked download decoded as MP3 and tested positive."
+      },
+      {
+        "test_id": "roundtrip-mp4",
+        "outcome": "pass",
+        "message": "Clean MP4 tested negative. Its marked download decoded as MP4 and tested positive."
+      },
+      {
+        "test_id": "independent-jobs",
+        "outcome": "pass",
+        "message": "Two jobs on the same image retained their own IDs and payloads."
+      },
+      {
+        "test_id": "malformed-upload",
+        "outcome": "pass",
+        "message": "Missing files and a 65-character payload returned HTTP 400 with project errors."
+      },
+      {
+        "test_id": "unsupported-media",
+        "outcome": "pass",
+        "message": "Both upload routes rejected GIF with HTTP 415 and a project error."
+      },
+      {
+        "test_id": "unknown-job",
+        "outcome": "pass",
+        "message": "Status and result endpoints returned HTTP 404 for an unknown job UUID."
+      }
+    ],
+    "coverage": {
+      "code": {
+        "covered": null,
+        "total": null,
+        "basis": "Source-line coverage instrumentation is unavailable for this system."
+      },
+      "component": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API does not enumerate components or their exercise rules."
+      },
+      "system": {
+        "covered": null,
+        "total": null,
+        "basis": "The supplied pod API describes behavior but provides no criterion IDs or counting rules."
+      },
+      "model": {
+        "covered": null,
+        "total": null,
+        "basis": "No versioned milestone design requirement inventory or mapping to these tests was supplied."
+      }
+    },
+    "profile": "text-v1",
+    "profile_description": "The supplied optional-text YAML and original ten-case suite."
+  },
+  "counts": {
+    "pass": 10,
+    "fail": 0,
+    "error": 0,
+    "skip": 0
+  },
+  "exit_code": 0,
+  "finished_at_utc": "2026-11-21T17:13:44.979589+00:00",
+  "statuses": {
+    "setup": 201,
+    "run": 200,
+    "report": 200
+  }
+}

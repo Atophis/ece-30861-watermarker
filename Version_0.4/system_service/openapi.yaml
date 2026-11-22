@@ -276,11 +276,11 @@ components:
           type: string
           format: date-time
         resultUrl:
-          type: [string, null]
+          type: [string, 'null']
           description: Present only when status is completed
           example: /watermark-jobs/3f2a9c1e-7b4d-4e8a-9f10-2c5d6e7f8a9b/result
         error:
-          type: [string, null]
+          type: [string, 'null']
           description: Present only when status is failed
 
     DetectionResult:
@@ -297,7 +297,7 @@ components:
         mediaKind:
           $ref: '#/components/schemas/MediaKind'
         payload:
-          type: [string, null]
+          type: [string, 'null']
           description: Custom payload recovered from the watermark, if any
 
     Error:

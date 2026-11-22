@@ -66,7 +66,9 @@ class TargetResponse:
         return json.loads(self.body)
 
 
-def multipart(fields, file):
+def multipart(fields, file=None, files=None):
+    if file is not None and files is not None:
+        raise ValueError("Supply file or files, not both.")
     boundary = uuid4().hex
     data = bytearray()
 
@@ -80,18 +82,19 @@ def multipart(fields, file):
 
     for name, value in fields:
         add(name, value.encode())
-    if file is not None:
-        filename, contents, mime = file
+    uploads = files if files is not None else (() if file is None else (file,))
+    for filename, contents, mime in uploads:
         add("file", contents, filename, mime)
     data.extend(f"--{boundary}--\r\n".encode())
     return bytes(data), f"multipart/form-data; boundary={boundary}"
 
 
 class TargetClient:
-    def __init__(self, target, session_id, duration):
-        self.target = target
+    def __init__(self, target, session_id, duration, *, call_seconds=CALL_SECONDS):
+        self.target = base_url(target)
         self.session_id = session_id
         self.deadline = time.monotonic() + duration
+        self.call_seconds = call_seconds
         self.opener = build_opener(ProxyHandler({}), _NoRedirect())
 
     def remaining(self):
@@ -124,7 +127,9 @@ class TargetClient:
             raise AssertionError("The target returned a URL outside its job API.")
         return path
 
-    def request(self, method, path, *, fields=(), file=None, json_body=None, evaluate=True):
+    def request(self, method, path, *, fields=(), file=None, files=None, json_body=None, evaluate=True):
+        if file is not None and files is not None:
+            raise ValueError("Supply file or files, not both.")
         if not self.remaining():
             raise CommunicationError("The target call budget expired.")
         headers = {"X-Test-Session-Id": self.session_id}
@@ -132,12 +137,12 @@ class TargetClient:
         if json_body is not None:
             data = json.dumps(json_body).encode()
             headers["Content-Type"] = "application/json"
-        elif fields or file is not None:
-            data, headers["Content-Type"] = multipart(fields, file)
+        elif fields or file is not None or files is not None:
+            data, headers["Content-Type"] = multipart(fields, file, files)
         call = Request(self.target + path, data=data, headers=headers, method=method)
         try:
             try:
-                response = self.opener.open(call, timeout=min(CALL_SECONDS, self.remaining()))
+                response = self.opener.open(call, timeout=min(self.call_seconds, self.remaining()))
             except HTTPError as exc:
                 response = exc
             with response:

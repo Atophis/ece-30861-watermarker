@@ -1,0 +1,29 @@
+Running full tests against C:\Users\PNF40\.vscode\ece-30861\Version_0.4
+Local application checks; no live AWS requests or 500 MiB load test.
+test_file_api_preserves_original_and_refuses_overwrite (testing.legacy_cases.ImageTests.test_file_api_preserves_original_and_refuses_overwrite) ... ok
+test_invalid_inputs_raise_instead_of_returning_false (testing.legacy_cases.ImageTests.test_invalid_inputs_raise_instead_of_returning_false) ... ok
+test_jpeg_recompression (testing.legacy_cases.ImageTests.test_jpeg_recompression) ... ok
+test_small_images_and_transparency (testing.legacy_cases.ImageTests.test_small_images_and_transparency) ... ok
+test_stock_image_roundtrips (testing.legacy_cases.ImageTests.test_stock_image_roundtrips) ... ok
+test_supported_image_formats (testing.legacy_cases.ImageTests.test_supported_image_formats) ... ok
+test_file_size_boundary_with_scaled_limits (testing.legacy_cases.WebTests.test_file_size_boundary_with_scaled_limits) ... ok
+test_invalid_uploads_and_download_state (testing.legacy_cases.WebTests.test_invalid_uploads_and_download_state) ... ok
+test_navigation_and_result_links (testing.legacy_cases.WebTests.test_navigation_and_result_links) ... ok
+test_oversized_request_headers_return_413 (testing.legacy_cases.WebTests.test_oversized_request_headers_return_413) ... ok
+test_tester_navigation_and_start (testing.legacy_cases.WebTests.test_tester_navigation_and_start) ... ok
+test_tester_results_and_report (testing.legacy_cases.WebTests.test_tester_results_and_report) ... ok
+test_watermark_download_and_detection_results (testing.legacy_cases.WebTests.test_watermark_download_and_detection_results) ... ok
+test_flask_and_nginx_size_settings_agree (testing.legacy_cases.ConfigurationTests.test_flask_and_nginx_size_settings_agree) ... ok
+test_wsgi_entry_point (testing.legacy_cases.ConfigurationTests.test_wsgi_entry_point) ... ok
+test_watermark_and_detection_commands (testing.legacy_cases.CommandLineTests.test_watermark_and_detection_commands) ... ok
+test_audio_formats (testing.legacy_cases.MediaTests.test_audio_formats) ... ok
+test_invalid_audio_and_video_are_errors (testing.legacy_cases.MediaTests.test_invalid_audio_and_video_are_errors) ... ok
+test_short_audio_is_padded (testing.legacy_cases.MediaTests.test_short_audio_is_padded) ... ok
+test_stock_video_roundtrips (testing.legacy_cases.MediaTests.test_stock_video_roundtrips) ... ok
+test_video_formats_and_optional_audio (testing.legacy_cases.MediaTests.test_video_formats_and_optional_audio) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 11.292s
+
+OK
+JSON report: C:\Users\PNF40\.vscode\ece-30861\Version_0.4\docs\companion-verification\local-browser-regression.json

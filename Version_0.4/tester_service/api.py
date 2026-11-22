@@ -18,10 +18,15 @@ from .client import (
     CommunicationError, TargetClient, TargetError, base_url, valid_text,
 )
 from .runner import initial_report, run_suite
+from .profiles import DEFAULT_PROFILE, PROFILE_SETTINGS, cases_for_profile
 
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_SYSTEMS = (*DEFAULT_TARGETS, "http://127.0.0.1:8000", "http://localhost:8000")
+ELASTIC_BEANSTALK_SYSTEM = "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/system"
+LIGHTSAIL_SYSTEM = "https://watermarking-photos.yawvjzrj1m7q6.us-east-2.cs.amazonlightsail.com/system"
+DEFAULT_APPROVED_SYSTEMS = (*LOCAL_SYSTEMS, ELASTIC_BEANSTALK_SYSTEM, LIGHTSAIL_SYSTEM)
+DEFAULT_OWN_SYSTEMS = (*LOCAL_SYSTEMS, ELASTIC_BEANSTALK_SYSTEM)
 MAX_JSON_BYTES = 16 * 1024
 logger = logging.getLogger(__name__)
 
@@ -33,10 +38,10 @@ class TesterError(Exception):
         self.source = source
 
 
-def configured_urls(name, explicit):
+def configured_urls(name, explicit, defaults=LOCAL_SYSTEMS):
     if explicit is None:
         raw = os.environ.get(name)
-        explicit = LOCAL_SYSTEMS if raw is None else raw.split(",")
+        explicit = defaults if raw is None else raw.split(",")
     return {base_url(url.strip()) for url in explicit if url.strip()}
 
 
@@ -67,10 +72,16 @@ def create_app(database=None, approved_targets=None, own_targets=None, cases=CAS
             target_url TEXT NOT NULL,
             status TEXT NOT NULL CHECK (status IN ('ready','running','finished','aborted')),
             report TEXT,
-            expires_at REAL
+            expires_at REAL,
+            profile TEXT NOT NULL DEFAULT 'text-v1'
         )""")
-    approved = configured_urls("POD_SYSTEM_URLS", approved_targets)
-    own = configured_urls("OWN_SYSTEM_URLS", own_targets)
+        # Serialize migration across workers and retain all existing sessions.
+        conn.execute("BEGIN IMMEDIATE")
+        columns = {row["name"] for row in conn.execute("PRAGMA table_info(contract_tester_sessions)")}
+        if "profile" not in columns:
+            conn.execute("ALTER TABLE contract_tester_sessions ADD COLUMN profile TEXT NOT NULL DEFAULT 'text-v1'")
+    approved = configured_urls("POD_SYSTEM_URLS", approved_targets, DEFAULT_APPROVED_SYSTEMS)
+    own = configured_urls("OWN_SYSTEM_URLS", own_targets, DEFAULT_OWN_SYSTEMS)
     app = FastAPI(title="AI Media Watermarking Cross-Team Tester")
     with (ROOT / "tester.openapi.yaml").open(encoding="utf-8") as spec:
         specification = yaml.safe_load(spec)
@@ -90,12 +101,20 @@ def create_app(database=None, approved_targets=None, own_targets=None, cases=CAS
 
     @app.post("/test/setup", status_code=201)
     def setup(body: dict = Depends(json_body)):
+        profile = body.get("profile", DEFAULT_PROFILE)
+        if not isinstance(profile, str) or profile not in PROFILE_SETTINGS:
+            raise TesterError(400, "Choose profile text-v1 or companion-survey-v1.")
         try:
             target = base_url(body.get("target_url"))
         except ValueError as exc:
             raise TesterError(400, str(exc)) from exc
         if target not in approved:
-            raise TesterError(403, "The system base URL is outside the configured pod targets.")
+            raise TesterError(
+                403,
+                f"The normalized system base URL '{target}' is not approved by this tester. "
+                "Ask the operator to approve this URL in POD_SYSTEM_URLS or the existing "
+                "explicit target policy before retrying.",
+            )
         session_id = str(uuid4())
         client = TargetClient(target, session_id, SETUP_SECONDS)
         try:
@@ -112,8 +131,8 @@ def create_app(database=None, approved_targets=None, own_targets=None, cases=CAS
                 return JSONResponse(result, status_code=response.status_code)
             if response.status_code == 201 and result.get("session_id") == session_id:
                 with connect(database) as conn:
-                    conn.execute("INSERT INTO contract_tester_sessions (id,target_url,status) VALUES (?,?,'ready')",
-                                 (session_id, target))
+                    conn.execute("INSERT INTO contract_tester_sessions (id,target_url,status,profile) VALUES (?,?,'ready',?)",
+                                 (session_id, target, profile))
                 return {"session_id": session_id}
         raise TesterError(500, "The target returned an unexpected setup status or session ID.", "system")
 
@@ -124,16 +143,21 @@ def create_app(database=None, approved_targets=None, own_targets=None, cases=CAS
             raise TesterError(400, "Supply a nonempty session_id of up to 200 characters.")
         # An unexpired lease distinguishes a live worker from an interrupted process.
         # The margin allows a final socket read and the last database checkpoint.
-        expires = time.time() + RUN_SECONDS + CALL_SECONDS + 15
         with connect(database) as conn:
             conn.execute("BEGIN IMMEDIATE")
-            row = conn.execute("SELECT status,target_url FROM contract_tester_sessions WHERE id=?", (session_id,)).fetchone()
+            row = conn.execute("SELECT status,target_url,profile FROM contract_tester_sessions WHERE id=?", (session_id,)).fetchone()
             if row is None:
                 raise TesterError(404, "The tester session does not exist.")
             if row["status"] != "ready":
                 raise TesterError(409, "This session has already started its suite.")
             target = row["target_url"]
-            report = initial_report(session_id, target, cases, target in own)
+            profile = row["profile"]
+            settings = PROFILE_SETTINGS[profile]
+            selected_cases = cases_for_profile(profile) if cases is CASES else cases
+            expires = time.time() + settings["run_seconds"] + settings["call_seconds"] + 15
+            report = initial_report(session_id, target, selected_cases, target in own)
+            report["profile"] = profile
+            report["profile_description"] = settings["description"]
             conn.execute("UPDATE contract_tester_sessions SET status='running',report=?,expires_at=? WHERE id=?",
                          (json.dumps(report), expires, session_id))
 
@@ -147,7 +171,8 @@ def create_app(database=None, approved_targets=None, own_targets=None, cases=CAS
                 raise TesterError(500, "The tester timed out. Retrieve its stored report.")
 
         try:
-            aborted = run_suite(report, cases, store, RUN_SECONDS)
+            aborted = run_suite(report, selected_cases, store, settings["run_seconds"],
+                                call_seconds=settings["call_seconds"])
         except TesterError:
             raise
         except Exception:

@@ -1,0 +1,332 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "AI Media Watermarking Cross-Team Tester",
+    "version": "0.4.0"
+  },
+  "servers": [
+    {
+      "url": "http://aimark-env.eba-vhpawqa3.us-east-2.elasticbeanstalk.com/tester",
+      "description": "Verified public Elastic Beanstalk HTTP deployment"
+    }
+  ],
+  "paths": {
+    "/test/setup": {
+      "post": {
+        "summary": "Prepare a new session on an approved target system",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "target_url"
+                ],
+                "properties": {
+                  "target_url": {
+                    "type": "string",
+                    "format": "uri"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Target is ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/test/run": {
+      "post": {
+        "summary": "Run the suite once and store its final report",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Session"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Report"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "500": {
+            "description": "Tester aborted. Retrieve available results using GET /test/report.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/test/report": {
+      "get": {
+        "summary": "Retrieve the finalized suite report without rerunning tests",
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 200
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/Report"
+          },
+          "409": {
+            "description": "The suite has not ended",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "default": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Report": {
+        "description": "Stored suite report, including individual outcomes and coverage",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Report"
+            }
+          }
+        }
+      },
+      "Error": {
+        "description": "Invalid request, unknown or conflicting session, or service failure",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Session": {
+        "type": "object",
+        "required": [
+          "session_id"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        }
+      },
+      "ErrorSource": {
+        "type": "string",
+        "enum": [
+          "tester",
+          "system",
+          "communication",
+          "unknown"
+        ]
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "message",
+          "source"
+        ],
+        "properties": {
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          }
+        }
+      },
+      "Result": {
+        "type": "object",
+        "required": [
+          "test_id",
+          "outcome",
+          "message"
+        ],
+        "properties": {
+          "test_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "outcome": {
+            "enum": [
+              "pass",
+              "fail",
+              "error",
+              "skip"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "$ref": "#/components/schemas/ErrorSource"
+          }
+        },
+        "if": {
+          "properties": {
+            "outcome": {
+              "const": "error"
+            }
+          }
+        },
+        "then": {
+          "required": [
+            "source"
+          ]
+        }
+      },
+      "Measure": {
+        "type": "object",
+        "required": [
+          "covered",
+          "total",
+          "basis"
+        ],
+        "properties": {
+          "covered": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "total": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "basis": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "session_id",
+          "target_url",
+          "results",
+          "coverage"
+        ],
+        "properties": {
+          "session_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "results": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Result"
+            }
+          },
+          "coverage": {
+            "type": "object",
+            "required": [
+              "code",
+              "component",
+              "system"
+            ],
+            "properties": {
+              "code": {
+                "$ref": "#/components/schemas/Measure"
+              },
+              "component": {
+                "$ref": "#/components/schemas/Measure"
+              },
+              "system": {
+                "$ref": "#/components/schemas/Measure"
+              },
+              "model": {
+                "description": "Same-team targets only. Counts are null when no design-to-test mapping is supplied.",
+                "$ref": "#/components/schemas/Measure"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "x-export-metadata": {
+    "source": "evidence/responses/015-tester-openapi.json",
+    "source_sha256": "f5b811fb56f2312cf192ab1f0f287e2235dbef2a1c811368fbd25906e823943b",
+    "verification_timestamp_utc": "2026-11-21T16:36:14.515248+00:00",
+    "raw_evidence_preserved": true,
+    "changes": [
+      {
+        "kind": "servers",
+        "description": "Replaced relative servers with the absolute deployed service base.",
+        "original": [
+          {
+            "url": "/tester"
+          },
+          {
+            "url": "."
+          }
+        ]
+      },
+      {
+        "kind": "json-schema-type-normalization",
+        "description": "Replaced literal JSON null entries in schema type arrays with the JSON Schema type string null. No response values or raw evidence were changed.",
+        "json_pointers": []
+      }
+    ],
+    "validated_internal_reference_count": 19
+  }
+}

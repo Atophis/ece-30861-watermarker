@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: nginx
+Date: Sat, 21 Nov 2026 16:42:28 GMT
+Content-Type: image/jpeg
+Content-Length: 774
+Connection: keep-alive
+content-disposition: attachment; filename*=UTF-8''input.jpg
+
