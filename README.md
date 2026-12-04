@@ -1,6 +1,12 @@
 # ece-30861
 ECE 30861 class project
 
+## TODO
+Fix the audio watermark
+Implement new imaging watermark
+Make Rulebook
+Update Error Outputs (File Types, Size)
+
 ## We switched from AWS Amplify to AWS Elastic Beanstalk
 This was done so we can use Python to implement our backend.
 Requirements.txt contains only Flask as of now. It will list any third-party Python packages we need to use.
