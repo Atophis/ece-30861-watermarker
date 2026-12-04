@@ -1,6 +1,6 @@
 """Basic content watermarks for one image, audio clip, or video at a time.
 
-Images/video receive an opaque binary pattern in the top-left corner. Audio
+Images receive a Haar wavelet watermark; video retains the visible binary marker. Audio
 receives a 64-bit tone sequence mixed into its first 1.28 seconds; shorter audio
 is padded to fit. These marks are intentionally simple, visible/audible, and
 removable, not cryptographic proof of ownership or AI generation.
@@ -23,6 +23,8 @@ import wave
 import imageio_ffmpeg
 import numpy as np
 from PIL import Image, ImageOps
+
+from wavelet_watermark import apply_wavelet_watermark, detect_wavelet_watermark
 
 
 IMAGE_EXTENSIONS = frozenset({".png", ".jpg", ".jpeg"})
@@ -149,7 +151,7 @@ def _audio_has_watermark(source: Path) -> bool:
 def watermark_bytes(data: bytes, filename: str) -> bytes:
     """Return marked media bytes, keeping the filename's format.
 
-    Images must be at least 8 by 8 pixels. Short audio is padded to 1.28 s.
+    Images require at least 192 opaque 2-by-2 blocks. Short audio is padded to 1.28 s.
     The caller's data and original file are never modified.
     """
     suffix = _suffix(filename)
@@ -182,7 +184,7 @@ def has_watermark(data: bytes, filename: str) -> bool:
     suffix = _suffix(filename)
     try:
         if suffix in IMAGE_EXTENSIONS:
-            return _image_has_watermark(data)
+            return _image_has_wavelet_watermark(data, suffix)
         with tempfile.TemporaryDirectory(prefix="watermark-check-") as directory:
             source = Path(directory) / ("input" + suffix)
             source.write_bytes(data)
@@ -232,7 +234,7 @@ def _marker_cell_size(width: int, height: int) -> int:
 
 
 def _watermark_image(data: bytes, suffix: str) -> bytes:
-    """Put an opaque binary marker in the upper-left corner of an image."""
+    """Apply the Haar watermark and verify it survives output encoding."""
     expected_format = "PNG" if suffix.lower() == ".png" else "JPEG"
     try:
         with Image.open(BytesIO(data)) as source:
@@ -242,17 +244,44 @@ def _watermark_image(data: bytes, suffix: str) -> bytes:
             has_alpha = "A" in oriented.getbands() or "transparency" in oriented.info
             mode = "RGBA" if expected_format == "PNG" and has_alpha else "RGB"
             image = oriented.convert(mode)
-            cell = _marker_cell_size(*image.size)
-            pixels = (_MARKER_BITS * 255).astype(np.uint8)
-            pixels = np.repeat(np.repeat(pixels, cell, axis=0), cell, axis=1)
-            marker = Image.fromarray(pixels).convert(mode)
-            image.paste(marker, (0, 0))
+            image = apply_wavelet_watermark(image.width, image.height, image)
             output = BytesIO()
-            options = {"quality": 95, "subsampling": 0} if expected_format == "JPEG" else {}
+            options = {"quality": 100, "subsampling": 0} if expected_format == "JPEG" else {}
             image.save(output, format=expected_format, **options)
-            return output.getvalue()
+            result = output.getvalue()
+            if not _image_has_wavelet_watermark(result, suffix):
+                raise WatermarkError(
+                    "Image encoding damaged the wavelet watermark. Use PNG input for lossless output."
+                )
+            return result
+    except ValueError as exc:
+        if isinstance(exc, WatermarkError):
+            raise
+        raise WatermarkError(str(exc)) from exc
     except OSError as exc:
         raise WatermarkError("Unable to read or watermark the image.") from exc
+
+
+def _image_has_wavelet_watermark(data: bytes, suffix: str) -> bool:
+    """Detect Haar marks in images; retain legacy marker checks for video."""
+    expected_format = "PNG" if suffix.lower() == ".png" else "JPEG"
+    try:
+        with Image.open(BytesIO(data)) as source:
+            if source.format != expected_format:
+                raise WatermarkError("The image contents do not match its extension.")
+            image = ImageOps.exif_transpose(source)
+            image.load()
+            # A valid image below embedding capacity has no wavelet signature.
+            try:
+                return detect_wavelet_watermark(image.width, image.height, image)["detected"]
+            except ValueError as exc:
+                if "opaque 2-by-2 blocks" in str(exc):
+                    return False
+                raise
+    except (OSError, ValueError) as exc:
+        if isinstance(exc, WatermarkError):
+            raise
+        raise WatermarkError("The file is invalid or could not be decoded.") from exc
 
 
 def _image_has_watermark(data: bytes) -> bool:
@@ -339,4 +368,3 @@ def _video_has_watermark(source: Path) -> bool:
 
 if __name__ == "__main__":
     _main()
-
