@@ -6,6 +6,7 @@ Fix the audio watermark
 Implement new imaging watermark
 Make Rulebook
 Update Error Outputs (File Types, Size)
+File name with multiple ... get correct file function
 
 ## We switched from AWS Amplify to AWS Elastic Beanstalk
 This was done so we can use Python to implement our backend.
